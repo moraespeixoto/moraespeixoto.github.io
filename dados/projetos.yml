@@ -1,4 +1,4 @@
-# Projetos de pesquisa e projetos de dados/codigo.
+# Projetos de pesquisa, de extensao e de dados/codigo.
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 
 pesquisa:
@@ -109,14 +109,6 @@ pesquisa:
     os modelos estimados permitiram acesso ao impacto isolado das características individual dos candidatos
     sobre os resultados de suas campanhas: os votos.'
   publicar: false
-- titulo: 'Pré Vest/UENF: uma iniciativa voluntária para a democratização do ensino superior'
-  agencia: Universidade Estadual do Norte Fluminense Darcy Ribeiro
-  processo: ''
-  periodo: 2014 — 2015
-  situacao: concluido
-  resumo: Projeto de Extensão surgido na decada de 1990 por um grupo de pós-graduandos da UENF com o objetivo
-    de auxiliar alunos de baixo poder aquisitivo a ingressar na Universidade.
-  publicar: false
 - titulo: 'l AS METRÓPOLES E O DIREITO À CIDADE: conhecimento, inovação e ação para o desenvolvimento
     urbano ? Programa de Pesquisa da Rede Observatório das Metrópoles 2015-2020 - CHAMADA PÚBLICA MCTI/CNPQ/CAPES/FAPSNº
     16/2014 - PROGRAMA INCT'
@@ -133,24 +125,6 @@ pesquisa:
     de uma plataforma de conhecimento sobre o tema urbano-metropolitano; e produzir subsídios visando
     contribuir coma formação de políticas públicas e novos padrões de governança metropolitana fundadas
     na justiça social e na democracia.&#10;Situação: Em andamento; Natureza: Pesquisa.'
-  publicar: false
-- titulo: 'Democracia na Escola: eleições e gestão democrática participativa'
-  agencia: ''
-  processo: ''
-  periodo: 2017 — 2019
-  situacao: concluido
-  resumo: O Democracia na Escola tem por objetivo auxiliar, produzir, analisar, debater, acompanhar, formar
-    e avaliar o processo de instituição de mecanismos de participação democrática na gestão escolar, em
-    geral, nos municípios do Estado do Rio de Janeiro e, em particular, de Campos dos Goytacazes. Estabelecer-se-á
-    um grupo interdisciplinar que contará com a cooperação institucional de docentes do Instituto Federal
-    Fluminense (IFF Campos) e da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF) e apoiados
-    pela Secretaria Municipal de Educação de Campos dos Goytacazes com o propósito basilar de participar
-    ativamente do processo de criação e instalação de instrumentos e processos de participação democrática
-    nas escolas municipais, notadamente, eleições para diretores de escolas, conselhos escolares e formação
-    de membros da gestão escolar.&#10;As atividades do projeto objetivam atender a demanda de informações
-    e as análises considerando que existe uma considerável escassez de informações empíricas sobre as
-    características, funcionamento e desempenho das instituições políticas no nível escolar local, assim
-    como da interação da dimensão política com aspectos educacionais.
   publicar: false
 - titulo: 'Economia social da (In)tolerância política: como avaliações da economia, mobilidade social,
     escolaridade, gênero e religião impactam as atitudes democráticas no Brasil contemporâneo'
@@ -321,4 +295,40 @@ codigo:
   resumo: Comportamento político — material da área temática.
   repo: AARE_Comportamento_Politico
   url: ''
+  publicar: true
+extensao:
+- titulo: 'Pré Vest/UENF: uma iniciativa voluntária para a democratização do ensino superior'
+  agencia: Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  processo: ''
+  periodo: 2014 — 2015
+  situacao: concluido
+  resumo: Projeto de Extensão surgido na decada de 1990 por um grupo de pós-graduandos da UENF com o objetivo
+    de auxiliar alunos de baixo poder aquisitivo a ingressar na Universidade.
+  publicar: false
+- titulo: 'Democracia na Escola: eleições e gestão democrática participativa'
+  agencia: ''
+  processo: ''
+  periodo: 2017 — 2019
+  situacao: concluido
+  resumo: O Democracia na Escola tem por objetivo auxiliar, produzir, analisar, debater, acompanhar, formar
+    e avaliar o processo de instituição de mecanismos de participação democrática na gestão escolar, em
+    geral, nos municípios do Estado do Rio de Janeiro e, em particular, de Campos dos Goytacazes. Estabelecer-se-á
+    um grupo interdisciplinar que contará com a cooperação institucional de docentes do Instituto Federal
+    Fluminense (IFF Campos) e da Universidade Estadual do Norte Fluminense Darcy Ribeiro (UENF) e apoiados
+    pela Secretaria Municipal de Educação de Campos dos Goytacazes com o propósito basilar de participar
+    ativamente do processo de criação e instalação de instrumentos e processos de participação democrática
+    nas escolas municipais, notadamente, eleições para diretores de escolas, conselhos escolares e formação
+    de membros da gestão escolar.&#10;As atividades do projeto objetivam atender a demanda de informações
+    e as análises considerando que existe uma considerável escassez de informações empíricas sobre as
+    características, funcionamento e desempenho das instituições políticas no nível escolar local, assim
+    como da interação da dimensão política com aspectos educacionais.
+  publicar: false
+- titulo: 'Pré-Vest/UENF: uma iniciativa voluntária para a democratização do ensino superior'
+  agencia: Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  processo: ''
+  periodo: 2020 —
+  situacao: em andamento
+  resumo: Curso pré-vestibular gratuito, criado em 1995 por estudantes da UENF e mantido por voluntários,
+    que prepara estudantes de baixa renda das regiões Norte e Noroeste Fluminense para o vestibular. Coordeno
+    o projeto desde 2020. São 90 vagas por turma, disputadas por 600 a 1.000 inscritos a cada seleção.
   publicar: true

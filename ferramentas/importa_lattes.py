@@ -19,6 +19,7 @@ A mesclagem preserva o que voce editou a mao — ver ferramentas/comum.py.
 
 from __future__ import annotations
 
+import html
 import re
 import sys
 import zipfile
@@ -53,6 +54,19 @@ NIVEIS = {
     "DE-APERFEICOAMENTO-ESPECIALIZACAO": "tcc",
     "DE-MONOGRAFIA-DE-CONCLUSAO-DE-CURSO-APERFEICOAMENTO-E-ESPECIALIZACAO": "tcc",
 }
+
+# Iniciacao cientifica e TCC de graduacao nao tem tag propria: o Lattes os guarda
+# em OUTRAS-ORIENTACOES-CONCLUIDAS e diz o nivel no atributo NATUREZA. Sem este
+# mapa as 50 orientacoes de graduacao eram descartadas em silencio. "Orientacao
+# de outra natureza" fica de fora de proposito.
+NATUREZA_OUTRAS = {
+    "INICIACAO_CIENTIFICA": "iniciacao",
+    "TRABALHO_DE_CONCLUSAO_DE_CURSO_GRADUACAO": "tcc",
+}
+
+# Orientacoes de cursos fora da area entram com publicar: false — ficam no
+# arquivo, mas fora do site. Casa por trecho do nome do curso, sem acento.
+CURSOS_OCULTOS = ("pedagogia",)
 
 # Siglas que continuam em caixa alta quando um titulo TODO EM MAIUSCULAS e
 # normalizado, e nomes proprios que precisam voltar com inicial maiuscula.
@@ -95,6 +109,9 @@ def atributos(no: ElementTree.Element) -> dict[str, str]:
     for filho in no.iter():
         for chave, valor in filho.attrib.items():
             valor = (valor or "").strip()
+            # O Lattes escapa duas vezes alguns caracteres: o parser desfaz uma
+            # camada e sobrava `&quot;` literal no titulo publicado.
+            valor = html.unescape(valor)
             if valor and chave not in acumulado:
                 acumulado[chave] = valor
     return acumulado
@@ -284,14 +301,19 @@ def extrai_orientacoes(raiz: ElementTree.Element) -> list[dict]:
         tag = no.tag.rsplit("}", 1)[-1]
         if "ORIENTAC" not in tag or "DADOS-BASICOS" in tag or "DETALHAMENTO" in tag:
             continue
-        # O sufixo mais longo que casa manda: "PARA-DOUTORADO" antes de "DE-MESTRADO".
-        casados = [suf for suf in NIVEIS if tag.endswith(suf)]
-        if not casados:
-            continue
-        nivel = NIVEIS[max(casados, key=len)]
+        attrs = atributos(no)
+        if tag == "OUTRAS-ORIENTACOES-CONCLUIDAS":
+            nivel = NATUREZA_OUTRAS.get(attrs.get("NATUREZA", ""))
+            if not nivel:
+                continue
+        else:
+            # O sufixo mais longo que casa manda: "PARA-DOUTORADO" antes de "DE-MESTRADO".
+            casados = [suf for suf in NIVEIS if tag.endswith(suf)]
+            if not casados:
+                continue
+            nivel = NIVEIS[max(casados, key=len)]
         situacao = "em andamento" if "EM-ANDAMENTO" in tag else "concluida"
 
-        attrs = atributos(no)
         # Concluida usa NOME-DO-ORIENTADO; em andamento, NOME-DO-ORIENTANDO.
         orientando = normaliza_nome(
             primeiro(attrs, "NOME-DO-ORIENTADO", "NOME-DO-ORIENTANDO"))
@@ -303,6 +325,7 @@ def extrai_orientacoes(raiz: ElementTree.Element) -> list[dict]:
         instituicao = primeiro(attrs, "NOME-DA-INSTITUICAO", "NOME-INSTITUICAO")
         curso = primeiro(attrs, "NOME-DO-CURSO", "NOME-CURSO")
         programa = " — ".join(x for x in [curso, instituicao] if x)
+        oculto = any(c in comum.chave_titulo(curso) for c in CURSOS_OCULTOS)
 
         registros.append({
             "nivel": nivel,
@@ -313,7 +336,7 @@ def extrai_orientacoes(raiz: ElementTree.Element) -> list[dict]:
             "situacao": situacao,
             "lattes": primeiro(attrs, "NUMERO-ID-ORIENTADO"),
             "url": "",
-            "publicar": True,
+            "publicar": not oculto,
         })
     return registros
 
@@ -333,6 +356,7 @@ def extrai_projetos(raiz: ElementTree.Element) -> list[dict]:
         if fim in ("0", "0000"):  # o Lattes usa 0 para projeto sem termino
             fim = ""
         situacao = "concluido" if fim else "em andamento"
+        natureza = attrs.get("NATUREZA", "")
         periodo = f"{inicio} — {fim}" if (inicio and fim) else (inicio or fim)
         registros.append({
             "titulo": titulo,
@@ -342,6 +366,7 @@ def extrai_projetos(raiz: ElementTree.Element) -> list[dict]:
             "situacao": situacao,
             "resumo": primeiro(attrs, "DESCRICAO-DO-PROJETO"),
             "publicar": False,  # entram desligados: conferir antes de publicar
+            "_natureza": natureza,
         })
     return registros
 
@@ -371,37 +396,36 @@ def main() -> None:
     arquivo = comum.carregar("orientacoes.yml")
     atuais = arquivo.get("orientacoes") or []
     novas = extrai_orientacoes(raiz)
-    # Casam por nome do orientando; se o registro daqui ainda nao tem nome
-    # (semente montada a mao), casam pelo titulo do trabalho.
-    # A chave leva o NIVEL junto com o nome. So o nome nao serve: e comum o
-    # mesmo orientando fazer mestrado e depois doutorado aqui, e a chave por
-    # nome fundia as duas orientacoes em uma. E as chaves so entram quando o
-    # valor existe — senao todo registro sem nome casaria com os outros sem nome.
-    def chaves(o: dict) -> list[str]:
-        nivel = str(o.get("nivel") or "")
-        saida = []
-        if comum.chave_titulo(o.get("orientando")):
-            saida.append(f"nome:{nivel}:" + comum.chave_titulo(o["orientando"]))
-        if comum.chave_titulo(o.get("titulo")):
-            saida.append(f"tit:{nivel}:" + comum.chave_titulo(o["titulo"]))
-        return saida
+    # Chave de casamento: nivel + nome + titulo. So nome + nivel nao serve:
+    # a mesma pessoa faz duas iniciacoes, e as duas viravam uma. So titulo
+    # tambem nao: varios bolsistas de um mesmo projeto entregam o mesmo
+    # titulo, e eram fundidos num so orientando. O titulo sozinho so casa
+    # com semente montada a mao (registro daqui ainda sem nome).
+    def k_nome_tit(o: dict) -> str:
+        nome = comum.chave_titulo(o.get("orientando"))
+        tit = comum.chave_titulo(o.get("titulo"))
+        # Supervisao de pos-doutorado nao tem titulo: casa so pelo nome.
+        return f"{o.get('nivel')}:{nome}:{tit}" if nome else ""
 
-    indice: dict[str, dict] = {}
-    for o in atuais:
-        for k in chaves(o):
-            indice.setdefault(k, o)
+    def k_tit(o: dict) -> str:
+        tit = comum.chave_titulo(o.get("titulo"))
+        return f"{o.get('nivel')}:{tit}" if tit else ""
+
+    por_nome_tit = {k_nome_tit(o): o for o in atuais if k_nome_tit(o)}
+    sementes = {k_tit(o): o for o in atuais
+                if k_tit(o) and not comum.chave_titulo(o.get("orientando"))}
 
     incluidas = completadas = 0
     for nova in novas:
-        alvo = None
-        for k in chaves(nova):
-            alvo = indice.get(k)
-            if alvo is not None:
-                break
+        alvo = por_nome_tit.get(k_nome_tit(nova))
+        semente = False
+        if alvo is None:
+            alvo = sementes.pop(k_tit(nova), None)
+            semente = alvo is not None
         if alvo is None:
             atuais.append(nova)
-            for k in chaves(nova):
-                indice.setdefault(k, nova)
+            if k_nome_tit(nova):
+                por_nome_tit[k_nome_tit(nova)] = nova
             incluidas += 1
             continue
         mudou = False
@@ -411,8 +435,16 @@ def main() -> None:
             if alvo.get(campo) in (None, "", 0):
                 alvo[campo] = valor
                 mudou = True
-        # O Lattes e a fonte autorizada: registro completo entra no ar.
-        if alvo.get("orientando") and not alvo.get("publicar"):
+        # A situacao e o ano sao do Lattes: orientacao que estava em andamento
+        # aqui e la ja aparece concluida passa a concluida, com o ano da defesa.
+        if nova["situacao"] == "concluida" and alvo.get("situacao") != "concluida":
+            alvo["situacao"] = "concluida"
+            alvo["ano"] = nova.get("ano") or alvo.get("ano")
+            mudou = True
+        # Semente montada a mao entra no ar quando o Lattes a completa. Registro
+        # que ja tinha nome e esta com publicar: false foi escondido de
+        # proposito: continua escondido.
+        if semente and alvo.get("orientando") and not alvo.get("publicar"):
             alvo["publicar"] = True
             mudou = True
         completadas += int(mudou)
@@ -422,15 +454,28 @@ def main() -> None:
     print(f"orientacoes  {len(novas)} lidas do Lattes · "
           f"{incluidas} novas · {completadas} completadas · {len(atuais)} no total")
 
-    # projetos
+    # projetos: os de extensao vao para a lista propria. A chave leva o ano de
+    # inicio porque o mesmo projeto volta com outro periodo (o Pre-Vest de
+    # 2014-2015 e o de 2020-atual tem quase o mesmo titulo e eram fundidos).
     arquivo = comum.carregar("projetos.yml")
-    atuais = arquivo.get("pesquisa") or []
     novos = extrai_projetos(raiz)
-    juntos, incluidos, completados = comum.mesclar(atuais, novos)
-    arquivo["pesquisa"] = juntos
+    lotes = {"pesquisa": [], "extensao": []}
+    for n in novos:
+        natureza = n.pop("_natureza", "")
+        lotes["extensao" if natureza == "EXTENSAO" else "pesquisa"].append(n)
+    for lista, lote in lotes.items():
+        atuais = arquivo.get(lista) or []
+        # comum.mesclar casa por tipo + titulo: o ano de inicio faz as vezes
+        # de tipo aqui, e sai antes de salvar.
+        for reg in atuais + lote:
+            reg["tipo"] = str(reg.get("periodo") or "")[:4]
+        juntos, incluidos, completados = comum.mesclar(atuais, lote)
+        for reg in juntos:
+            reg.pop("tipo", None)
+        arquivo[lista] = juntos
+        print(f"{lista:<12} {len(lote)} lidos do Lattes · "
+              f"{incluidos} novos (com publicar: false) · {completados} completados")
     comum.salvar("projetos.yml", arquivo)
-    print(f"projetos     {len(novos)} lidos do Lattes · "
-          f"{incluidos} novos (com publicar: false) · {completados} completados")
 
     print("\nAgora rode:  python3 ferramentas/gera_site.py")
 
