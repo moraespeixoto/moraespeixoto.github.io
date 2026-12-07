@@ -89,6 +89,15 @@ orientacoes:
   lattes: '2315282054349295'
   url: ''
   publicar: true
+- nivel: pos-doutorado
+  ano: 2026
+  orientando: Rafaella Lopes Martins Jaeger
+  titulo: ''
+  programa: Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: em andamento
+  lattes: '2315282054349295'
+  url: ''
+  publicar: true
 - nivel: tcc
   ano: 2025
   orientando: Bruna Gomes de Oliveira
