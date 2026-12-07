@@ -15,8 +15,8 @@ vocabulário de seção) é a mesma do site do
 dados/         o conteúdo — é aqui que você edita
   perfil.yml       nome, bio, vínculo, identificadores, linhas de pesquisa
   publicacoes.yml  artigos, livros, capítulos, dados — com DOI e link
-  orientacoes.yml  teses, dissertações, pós-docs, iniciações
-  projetos.yml     projetos financiados + software e replicação
+  orientacoes.yml  teses, dissertações, pós-docs, iniciações, TCCs
+  projetos.yml     projetos de pesquisa e de extensão + software e replicação
   equipe.yml       o NERD: texto, objetivos e integrantes
 ativos/        CSS e imagens copiados para a raiz na geração
   fotos/           retratos dos integrantes do NERD
@@ -80,6 +80,16 @@ tratamentos que o script R do site do NERD faz:
 - **Autores** saem no nome de citação (`PEIXOTO, VITOR`), como no site do NERD.
 - **Nomes de orientandos** em caixa alta viram caixa de título, com as
   preposições em minúscula.
+- **Iniciação científica e TCC de graduação** não têm tag própria no XML: vêm
+  em `OUTRAS-ORIENTACOES-CONCLUIDAS`, com o nível no atributo `NATUREZA`.
+  "Orientação de outra natureza" fica de fora.
+- **Cursos fora da área** (hoje, Pedagogia — lista `CURSOS_OCULTOS` no topo do
+  importador) entram com `publicar: false`: ficam no arquivo, fora do site.
+- **Projetos de extensão** vão para o bloco `extensao` de `projetos.yml`, e não
+  para `pesquisa`. O mesmo projeto com outro período (o Pré-Vest de 2014–2015 e
+  o de 2020 em diante) fica como dois registros.
+- **Entidades HTML escapadas duas vezes** no Lattes (`&quot;`) voltam a ser o
+  caractere.
 
 Erros de digitação que estão no próprio Lattes o importador não inventa de
 corrigir — ele os reproduz fielmente. Um exemplo hoje visível: a tese de Ralph
@@ -115,8 +125,12 @@ As duas ferramentas de coleta seguem a mesma regra, em `ferramentas/comum.py`:
 - nenhum registro é apagado.
 
 Publicações casam por DOI normalizado e, na falta dele, por título sem acento e
-sem pontuação. Orientações casam pelo nome do orientando e, quando o registro
-daqui ainda não tem nome, pelo título do trabalho.
+sem pontuação. Orientações casam por nível + nome do orientando + título do
+trabalho (supervisão de pós-doutorado, que não tem título, casa só pelo nome);
+quando o registro daqui ainda não tem nome, pelo título. Duas exceções à regra
+de só preencher campo vazio: orientação que está "em andamento" aqui e já
+aparece concluída no Lattes passa a concluída, com o ano da defesa; e registro
+com `publicar: false` continua escondido.
 
 Os arquivos são reescritos pelo `yaml.safe_dump`, que **não preserva
 comentários**: só o cabeçalho de cada arquivo é reemitido. Anotações que precisam
@@ -124,13 +138,12 @@ durar vão aqui no README, não no meio dos dados.
 
 ## O campo `publicar`
 
-`publicar: false` esconde um registro do site sem apagá-lo do arquivo. Hoje o
-único uso é em `projetos.yml`: os projetos que vieram do Lattes entram
-desligados, porque a lista curada de projetos é a do site do NERD. Ligue os que
-fizerem sentido.
+`publicar: false` esconde um registro do site sem apagá-lo do arquivo. Os
+projetos que vieram do Lattes entram desligados, porque a lista curada de
+projetos é a do site do NERD; ligue os que fizerem sentido. As orientações de
+cursos fora da área (TCCs de Pedagogia) também ficam desligadas.
 
-Publicações e orientações estão todas no ar — vieram do Lattes, que é a fonte
-autorizada.
+As publicações estão todas no ar — vieram do Lattes, que é a fonte autorizada.
 
 ## Um ponto a conferir em `dados/perfil.yml`
 

@@ -4,11 +4,78 @@
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 
 orientacoes:
+- nivel: tcc
+  ano: 2026
+  orientando: Ana Luiza Matias Bastos
+  titulo: 'Associativismo e participação política entre os pescadores artesanais da Bacia de Campos: Uma
+    análise a partir do Censo Pescarte'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2026
+  orientando: Ana Luiza Matias Bastos
+  titulo: Análise de indicadores do PEA-Pescarte
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: mestrado
+  ano: 2026
+  orientando: Beatriz Siqueira Rodrigues
+  titulo: Representação feminina e produção legislativa na Assembleia Legislativa do Estado do Rio de
+    Janeiro (2018-2026)
+  programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: em andamento
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2026
+  orientando: Cleo Mota Crespo
+  titulo: O efeito das cotas eleitorais de gênero no apoio à democracia na América Latina
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: em andamento
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: mestrado
   ano: 2026
   orientando: Felipe Jose Lima Nascimento
   titulo: Transparencia nas Camaras Municipais do Estado do Rio de Janeiro
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2026
+  orientando: Isadora Maria Gutierrez Mendonça
+  titulo: A política de cotas de gênero nas eleições para deputados estaduais no Rio de Janeiro (2022
+    a 2026)
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2026
+  orientando: Luma Ferreira Boechat
+  titulo: 'Bolsonarismo e política local: o combate à pandemia e os reflexos no PNI'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2026
+  orientando: Luma Ferreira Boechat
+  titulo: 'Vacinação como estratégia de comunicação política: Uma análise de autoridades políticas brasileiras
+    nas redes sociais em 2023'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: ''
   url: ''
@@ -22,12 +89,51 @@ orientacoes:
   lattes: '2315282054349295'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2025
+  orientando: Bruna Gomes de Oliveira
+  titulo: Impactos das políticas públicas na redução das desigualdades e superação da pobreza nos municípios
+    limítrofes à Bacia de Campos
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2025
+  orientando: Davi Athaydes Leite
+  titulo: 'Consumo de informação e apoio à democracia no Brasil: Uma análise das diferenças de gênero
+    em 2022'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: iniciacao
   ano: 2025
-  orientando: Luma Ferreira Boechat
-  titulo: 'Bolsonarismo e política local: o combate à pandemia e os reflexos no PNI'
+  orientando: Kaio Ribeiro Barbara
+  titulo: 'Bolsonarismo e política local: o combate à pandemia e os reflexos no Plano Nacional de Vacinação
+    (PNI) nos municípios'
   programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
-  situacao: em andamento
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2025
+  orientando: Kaio Ribeiro Bárbara
+  titulo: 'Royalties do petróleo e financiamento de políticas públicas: O gasto das rendas petrolíferas'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2025
+  orientando: Myllena Peres Souza da Rocha
+  titulo: Reeleição em municípios petro dependentes no Brasil sob o ponto de vista longitudinal (2008-2020)
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
   lattes: ''
   url: ''
   publicar: true
@@ -40,6 +146,15 @@ orientacoes:
   lattes: '6717255818088404'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2024
+  orientando: Leyza Helena de Souza Barreto
+  titulo: Os avanços e desafios da gestão democrática no período pós- pandemia no que tange ao ensino-aprendizagem
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: doutorado
   ano: 2024
   orientando: Rafael Soares Salles
@@ -69,6 +184,33 @@ orientacoes:
   lattes: '8178088513307546'
   url: ''
   publicar: true
+- nivel: iniciacao
+  ano: 2023
+  orientando: Bruna Gomes de Oliveira
+  titulo: Análise crítica do Censo e produção de indicadores sociais da Pesca na bacia de Campos
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2023
+  orientando: Fanny Pacheco Miranda
+  titulo: "\x93Educação no Sistema Prisional Brasileiro: uma oportunidade de ressocialização?"
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: tcc
+  ano: 2023
+  orientando: Flavia da Silva Peixoto e Silva
+  titulo: 'Homeschooling (Educação domiciliar): prós e contras'
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: doutorado
   ano: 2023
   orientando: Gisele Braga Bastos
@@ -80,6 +222,54 @@ orientacoes:
   lattes: '1675744772217864'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2023
+  orientando: Grayce Keller de Souza Ribeiro
+  titulo: 'A‬ ‭importância‬ ‭da‬ ‭parceria‬ ‭família‬ ‭e‬ ‭escola‬ ‭na‬ ‭qualidade‬ ‭do‬‭processo‬ ‭de‬
+    ‭aprendizagem‬ ‭das‬ ‭crianças: ‬ ‭uma‬ ‭análise‬ ‭sobre‬ ‭a‬ ‭Escola‬ ‭Municipalizada‬ ‭Capitão‬
+    ‭João‬ ‭Bueno'
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: tcc
+  ano: 2023
+  orientando: Karen França Dutra De Mello
+  titulo: Gestão, liderança e clima escolar
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: tcc
+  ano: 2023
+  orientando: Kelly Cristina da Silva Satolo
+  titulo: Gestão escolar democrática
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2023
+  orientando: Maurício Pessanha Rangel
+  titulo: Produção de Indicadores Socioeconômicos e Políticos do PEA/Pescarte
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2023
+  orientando: Myllena Peres Souza da Rocha
+  titulo: 'Reeleição de prefeitos: UMA ANÁLISE DAS ELEIÇÕES PARA OS EXECUTIVOS MUNICIPAIS DO BRASIL (1996
+    a 2020)'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: pos-doutorado
   ano: 2023
   orientando: Nelson Lellis Ramos Rodrigues
@@ -89,6 +279,34 @@ orientacoes:
   lattes: ''
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2022
+  orientando: Anny Teixeira Gomes Junqueira
+  titulo: 'Educação formal: A percepção da sala de aula como espaço para o lúdico na educação infantil
+    na escola estadual municipalizada manoel gomes da silva lemos'
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2022
+  orientando: Davi Athaydes Leite
+  titulo: A influência de fatores como gênero e classe social nas atitudes políticas dos eleitores brasileiros
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2022
+  orientando: Fabiane Filomena Marques Dias
+  titulo: 'Gestão democrática no espaço escolar: A interação entre família e escola.'
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: doutorado
   ano: 2022
   orientando: Jheniffer Vieira de Almeida
@@ -96,6 +314,24 @@ orientacoes:
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: '1477388811747167'
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2022
+  orientando: Marcelo Alexander Gomes de Souza
+  titulo: Gestao escolar
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2022
+  orientando: Pedro Elias Barreto Caetano
+  titulo: Municípios petro-dependentes e o gasto público com políticas sociais (2008 - 2022)
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
   url: ''
   publicar: true
 - nivel: mestrado
@@ -128,11 +364,76 @@ orientacoes:
   lattes: '9433034841064768'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2022
+  orientando: Tatiana Curcio de Oliveira de Melo
+  titulo: 'O Ensino Religioso no Municipio de Miracema: Histórias Não Contadas'
+  programa: Licenciatura Pedagogia EAD — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2021
+  orientando: Lara Bernardo de Oliveira
+  titulo: Indicadores sociais do Censo da Pesca PEA-PESCARTE
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2021
+  orientando: Marcos Paulo de Almeida Caldas
+  titulo: 'Petro-Rendas e gasto social: qual é o impacto das rendas oriundas de indenizações petrolíferas
+    no financiamento de políticas sociais nos municípios?'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2021
+  orientando: Paula Regis Cordeiro de Araujo
+  titulo: Análise quantitativa e produção de indicadores para o projeto pescarte - EA
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: pos-doutorado
   ano: 2020
   orientando: Cleinton Roberto Perpeto de Souza
   titulo: ''
   programa: Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2020
+  orientando: Cristine Tesch Felippe
+  titulo: A gestão democrática e integradora na escola
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2020
+  orientando: Fernanda da Silva Souza
+  titulo: 'Petro-Rendas e gasto social: qual é o impacto das rendas oriundas de indenizações petrolíferas
+    no financiamento de políticas sociais nos municípios?'
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2020
+  orientando: Géssica da Silva dos Santos
+  titulo: Uma análise quantitativa multidimensional dos acidentes de trânsito em Campos dos Goytacazes
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: ''
   url: ''
@@ -146,6 +447,15 @@ orientacoes:
   lattes: '6717255818088404'
   url: ''
   publicar: true
+- nivel: iniciacao
+  ano: 2020
+  orientando: Matheus Virginio Harduim Machado
+  titulo: Municípios petro-rentistas e o gasto público com políticas sociais
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: pos-doutorado
   ano: 2020
   orientando: Patricia de Oliveira Burlamaqui
@@ -155,6 +465,70 @@ orientacoes:
   lattes: ''
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2020
+  orientando: Paulo Cesar De Freitas
+  titulo: A música como ferramenta pedagógica
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2020
+  orientando: Sulianne Rosa Basilío
+  titulo: Acidentes de trânsito e os reflexos no Sistema Único de Saúde (SUS) em Campos dos Goytacazes
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2020
+  orientando: Tatiana Bazani Araujo
+  titulo: Alfabetização e letramento na educação infantil
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: iniciacao
+  ano: 2019
+  orientando: Ana Beatriz Severo Xavier
+  titulo: Competição Eleitoral e Desenvolvimento Socioeconomico nos Municípios Brasileiros
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2019
+  orientando: Ana Beatriz Severo Xavier
+  titulo: Mais dinheiro é mais educação? Uma análise do investimento dos Governos Locais em Educação e
+    o desempenho em indicadores socioeconômicos
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2019
+  orientando: Claudio Marcio Grassini
+  titulo: 'A Gestão Democrática e a participação da comunidade para a escola: A escolha do diretor'
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: tcc
+  ano: 2019
+  orientando: Fabrício de Souza Lima
+  titulo: A Importância dos Jogos na Sala de Aula como Recurso Pedagógico no Processo de Aprendizagem
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: mestrado
   ano: 2019
   orientando: Fernanda Valadão Escudini
@@ -162,6 +536,35 @@ orientacoes:
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: '6943968710161382'
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2019
+  orientando: Joao Gabriel RIbeiro Pessanha Leal
+  titulo: 'Política Pública e Habitação: A correlação entre o déficit habitacional e o Programa Minha
+    Casa, Minha Vida nos Municípios brasileiros'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2019
+  orientando: João Gabriel Ribeiro Pessanha Leal
+  titulo: "Rendas Petrolíferas e o SUS: o impacto da crise econômica no provimento do Sistema Único de\
+    \ Saúde nos municípios do Estado do Rio de Janeiro (2013 \x96 2017)"
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2019
+  orientando: Larissa Martins Marques
+  titulo: Os impactos dos obstáculos à participação das mulheres no sistema político brasileiro
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
   url: ''
   publicar: true
 - nivel: pos-doutorado
@@ -173,6 +576,25 @@ orientacoes:
   lattes: ''
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2019
+  orientando: Wandrea Peres Machado
+  titulo: 'Pedagogos em atuação na reinserção social: práticas em contextos educacionais'
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
+- nivel: tcc
+  ano: 2018
+  orientando: Carla Rúbia Paixão Manhães
+  titulo: 'Os desafios na aplicação das políticas públicas nas bases educacionais do município de Campos
+    dos Goytacazes: Programa Saúde na Escola e Creches'
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: doutorado
   ano: 2018
   orientando: Cesária Catarina Carvalho Ribeiro de Maria Souza
@@ -183,6 +605,15 @@ orientacoes:
   lattes: '4635062331128943'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2018
+  orientando: Cintia Berriel de Oliveira
+  titulo: Percepção de violência entre educadores das escolas públicas de São Fidelis
+  programa: Pedagogia — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: false
 - nivel: mestrado
   ano: 2018
   orientando: Maycon Rohen Linhares
@@ -191,6 +622,24 @@ orientacoes:
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: '5042299287962915'
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2017
+  orientando: Géssica da Silva Santos
+  titulo: Produção de Indicadores para o Projeto Pescart
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2017
+  orientando: Géssica da Silva dos Santos
+  titulo: Análise quantitativa e produção de indicadores para o projeto PESCARTE
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
   url: ''
   publicar: true
 - nivel: mestrado
@@ -220,11 +669,30 @@ orientacoes:
   lattes: '2448367819150686'
   url: ''
   publicar: true
+- nivel: tcc
+  ano: 2016
+  orientando: Amanda Rodrigues Silva
+  titulo: Gasto Público Municipal em Educação Básica e Desempenho Escolar
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: doutorado
   ano: 2016
   orientando: Carmem Brito Leal
   titulo: Uma abordagem sócio-histórica do movimento de pescadores e pescadoras artesanais Brasil (mpp)
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2016
+  orientando: Maycon Rohen Linhares
+  titulo: 'Máquina política nos municípios Brasileiros: Uma análise do emprego e do gasto público de 2000
+    a 2016'
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: ''
   url: ''
@@ -248,6 +716,62 @@ orientacoes:
   lattes: '7979240471545017'
   url: ''
   publicar: true
+- nivel: iniciacao
+  ano: 2015
+  orientando: Gabriel Tisse da Silva
+  titulo: 'Os Partidos Políticos e as Mulheres: A questão da Competição Eleitoral e da Sub-Representação'
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2014
+  orientando: Edson Filipe dos Santos Coutinho
+  titulo: Uma proposta de estudo sobre as relações entre as concepções das classes sociais e os conceitos
+    de sociedade na teoria social
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2014
+  orientando: Nelson Luis Motta Goulart
+  titulo: 'Competição eleitoral e desenvolvimento socioeconômico: Uma análise das eleições municipais
+    2012'
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2013
+  orientando: Nelson Luis Motta Goulart
+  titulo: Competição Eleitoral Muncipal
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: tcc
+  ano: 2013
+  orientando: Weverthon Barbosa Machado
+  titulo: Percepções de mobilidade social e comportamento político nas eleições presidenciais de 2010
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2012
+  orientando: Amanda Rodrigues Silva
+  titulo: Competição Eleitoral e Desenvolvimento Socioeconômico nos Municípios Brasileiros
+  programa: Administração Pública — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
 - nivel: mestrado
   ano: 2012
   orientando: Cesária Catarina Carvalho Ribeiro de Maria Souza
@@ -263,6 +787,33 @@ orientacoes:
   orientando: João Balbi
   titulo: 'Financiamento nas Eleições Municipais no Brasil: uma análise das campanhas de 2012.'
   programa: Sociologia Política — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2012
+  orientando: Maycon Rohen Linhares
+  titulo: Competição Eleitoral e Desenvolvimento Socioeconômico nos Municípios Brasileiros
+  programa: Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2011
+  orientando: Nelson Luis Motta Goulart
+  titulo: Competição Eleitoral e Desenvolvimento Socioeconômico nos Municípios Brasileiros
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
+  situacao: concluida
+  lattes: ''
+  url: ''
+  publicar: true
+- nivel: iniciacao
+  ano: 2011
+  orientando: Weverthon Barbosa Machado
+  titulo: Mobilidade e Voto nas Eleições Presidenciais
+  programa: Ciências Sociais — Universidade Estadual do Norte Fluminense Darcy Ribeiro
   situacao: concluida
   lattes: ''
   url: ''

@@ -409,7 +409,9 @@ def pagina_inicio(perfil, pubs, projetos, equipe) -> str:
     publicados = [p for p in pubs if not fora_do_geral(p)]
     destaques = [p for p in publicados if p.get("destaque")][:4]
     if not destaques:
-        destaques = publicados[:4]
+        # Texto de jornal entra na lista de publicacoes, mas nao toma o lugar
+        # de artigo e capitulo entre os quatro destaques da home.
+        destaques = [p for p in publicados if p.get("tipo") != "relatorio"][:4]
     lista_destaques = "".join(item_publicacao(p) for p in destaques)
 
     codigo_destaque = [c for c in publicaveis(projetos.get("codigo")) if c.get("destaque")]
@@ -590,7 +592,7 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
 <ul class="vp-lista" style="margin-top:20px">{"".join(linhas)}</ul>
 </div>""")
 
-    lead = "Teses, dissertações, pós-doutorados e iniciações científicas."
+    lead = "Teses, dissertações, pós-doutorados, iniciações científicas e trabalhos de conclusão de curso."
     return cabecalho_pagina("Formação", "Orientações", lead) + \
         f'<div class="vp-wrap vp-secao">{"".join(secoes)}</div>'
 
@@ -598,9 +600,7 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
 def pagina_projetos(perfil, projetos) -> str:
     github = perfil.get("ids", {}).get("github", "")
 
-    pesquisa = publicaveis(projetos.get("pesquisa"))
-    cartoes_pesquisa = []
-    for p in pesquisa:
+    def cartao_projeto(p) -> str:
         meta = " · ".join(x for x in [e(p.get("agencia")), e(p.get("processo")),
                                       e(p.get("periodo"))] if x)
         tag = "" if p.get("situacao") == "concluido" else \
@@ -609,11 +609,21 @@ def pagina_projetos(perfil, projetos) -> str:
         # Sem agencia nem processo o <p> saia vazio e deixava um degrau entre o
         # titulo e o resumo — visivel so no cartao que nao tem financiamento.
         linha_meta = f'<p class="vp-fraco">{meta}</p>' if meta else ""
-        cartoes_pesquisa.append(f"""<div class="vp-card vp-card-teal">
+        return f"""<div class="vp-card vp-card-teal">
 <h3>{e(p.get("titulo"))}{tag}</h3>
 {linha_meta}
 {resumo}
-</div>""")
+</div>"""
+
+    cartoes_pesquisa = [cartao_projeto(p) for p in publicaveis(projetos.get("pesquisa"))]
+    cartoes_extensao = [cartao_projeto(p) for p in publicaveis(projetos.get("extensao"))]
+    secao_extensao = ""
+    if cartoes_extensao:
+        secao_extensao = f"""<div class="vp-wrap vp-secao">
+<span class="vp-kicker">Projetos de extensão</span>
+<h2>A universidade aberta à comunidade</h2>
+<div class="vp-grade-2" style="margin-top:28px">{"".join(cartoes_extensao)}</div>
+</div>"""
 
     codigo = publicaveis(projetos.get("codigo"))
     cartoes_codigo = []
@@ -642,13 +652,14 @@ def pagina_projetos(perfil, projetos) -> str:
 </div>
 </div>"""
 
-    lead = "Projetos financiados e o código que sai deles."
+    lead = "Projetos de pesquisa e de extensão, e o código que sai deles."
     return cabecalho_pagina("Pesquisa", "Projetos", lead) + f"""
 <div class="vp-wrap vp-secao">
 <span class="vp-kicker">Projetos de pesquisa</span>
 <h2>Financiamento e agenda</h2>
 <div class="vp-grade-2" style="margin-top:28px">{"".join(cartoes_pesquisa)}</div>
 </div>
+{secao_extensao}
 {secao_codigo}"""
 
 

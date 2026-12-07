@@ -42,7 +42,7 @@ CABECALHOS = {
 # situacao (concluida|em andamento), lattes (so o numero do ID), publicar.
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 """,
-    "projetos.yml": """# Projetos de pesquisa e projetos de dados/codigo.
+    "projetos.yml": """# Projetos de pesquisa, de extensao e de dados/codigo.
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 """,
 }

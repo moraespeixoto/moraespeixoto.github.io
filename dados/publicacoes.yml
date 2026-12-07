@@ -6,6 +6,16 @@
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 
 publicacoes:
+- tipo: preprint
+  ano: 2026
+  titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v1, depositado em 04/09/2026
+  doi: 10.31235/osf.io/b29kg_v1
+  url: https://osf.io/preprints/socarxiv/b29kg_v1
+  fonte: manual
+  publicar: true
 - tipo: artigo
   ano: 2026
   titulo: 'O rebojo da fome: insegurança alimentar e nutricional entre pescadores artesanais da Bacia
@@ -15,6 +25,70 @@ publicacoes:
   detalhe: v. 30, p. 251
   doi: 10.18764/2178-2865v30n1e28015
   url: https://www.periodicoseletronicos.ufma.br/index.php/rppublica/article/view/28015/14960
+  fonte: lattes
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Off-Cycle Political Turnover and the School Bureaucracy: Quasi-Experimental Evidence from Brazil''s
+    Supplementary Elections'
+  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
+  veiculo: SSRN
+  detalhe: depositado em 28/07/2026
+  doi: 10.2139/ssrn.7107658
+  url: https://ssrn.com/abstract=7107658
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Os três corpos de uma eleição: eleitorado, candidaturas e eleitos no Brasil (1998-2026)'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v1, depositado em 05/09/2026
+  doi: 10.31235/osf.io/57xp6_v1
+  url: https://osf.io/preprints/socarxiv/57xp6_v1
+  fonte: manual
+  publicar: true
+- tipo: capitulo
+  ano: 2026
+  titulo: 'Participação eleitoral nas eleições de 2024 no Rio de Janeiro: os impactos do emprego e renda
+    no comparecimento eleitoral'
+  autores: PEIXOTO, VÍTOR; JAEGER, R. L. M.; LEITE, D. A.; OLIVEIRA, B. G.
+  veiculo: Eleições e poder local
+  detalhe: 'Niterói: Unaná, p. 192-213'
+  doi: ''
+  url: https://www.editorauana.com.br/pensamento
+  fonte: lattes
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Political Instability and Bureaucratic Resilience: The Protective Role of Performance-based
+    Transfers in Brazilian Social Assistance'
+  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
+  veiculo: SSRN
+  detalhe: depositado em 25/07/2026
+  doi: 10.2139/ssrn.7079720
+  url: https://ssrn.com/abstract=7079720
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Political Instability and the Provision of Public Goods: Quasi-Experimental Evidence from Supplementary
+    Elections on Brazilian Primary Health Care'
+  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
+  veiculo: SSRN
+  detalhe: depositado em 30/06/2026
+  doi: 10.2139/ssrn.7009639
+  url: https://ssrn.com/abstract=7009639
+  fonte: manual
+  publicar: true
+- tipo: relatorio
+  ano: 2026
+  titulo: 'Rio de Janeiro: uma disputa em um ambiente volátil'
+  autores: VIEIRA, S. M.; PEIXOTO, VITOR
+  veiculo: Nexo Jornal
+  detalhe: ''
+  doi: ''
+  url: ''
   fonte: lattes
   publicar: true
 - tipo: artigo
@@ -533,8 +607,7 @@ publicacoes:
   publicar: true
 - tipo: capitulo
   ano: 2019
-  titulo: Os &quot;Nem Nem&quot; na População de Pescadores Artesanais dos Municípios Confrontantes à
-    Bacia de Campos
+  titulo: Os "Nem Nem" na População de Pescadores Artesanais dos Municípios Confrontantes à Bacia de Campos
   autores: PEIXOTO, VITOR; BELO, D. C.; DOS SANTOS, G. S.
   veiculo: Trabalho e Pesca no Litoral Fluminense
   detalhe: p. 287-293
@@ -1325,57 +1398,4 @@ publicacoes:
   doi: ''
   url: ''
   fonte: lattes
-  publicar: true
-- tipo: preprint
-  ano: 2026
-  titulo: 'Os três corpos de uma eleição: eleitorado, candidaturas e eleitos no Brasil (1998-2026)'
-  autores: PEIXOTO, Vitor de Moraes
-  veiculo: SocArXiv
-  detalhe: v1, depositado em 05/09/2026
-  doi: 10.31235/osf.io/57xp6_v1
-  url: https://osf.io/preprints/socarxiv/57xp6_v1
-  fonte: manual
-  publicar: true
-- tipo: preprint
-  ano: 2026
-  titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
-  autores: PEIXOTO, Vitor de Moraes
-  veiculo: SocArXiv
-  detalhe: v1, depositado em 04/09/2026
-  doi: 10.31235/osf.io/b29kg_v1
-  url: https://osf.io/preprints/socarxiv/b29kg_v1
-  fonte: manual
-  publicar: true
-- tipo: preprint
-  ano: 2026
-  titulo: 'Political Instability and the Provision of Public Goods: Quasi-Experimental Evidence
-    from Supplementary Elections on Brazilian Primary Health Care'
-  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
-  veiculo: SSRN
-  detalhe: depositado em 30/06/2026
-  doi: 10.2139/ssrn.7009639
-  url: https://ssrn.com/abstract=7009639
-  fonte: manual
-  publicar: true
-- tipo: preprint
-  ano: 2026
-  titulo: 'Political Instability and Bureaucratic Resilience: The Protective Role of Performance-based
-    Transfers in Brazilian Social Assistance'
-  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
-  veiculo: SSRN
-  detalhe: depositado em 25/07/2026
-  doi: 10.2139/ssrn.7079720
-  url: https://ssrn.com/abstract=7079720
-  fonte: manual
-  publicar: true
-- tipo: preprint
-  ano: 2026
-  titulo: 'Off-Cycle Political Turnover and the School Bureaucracy: Quasi-Experimental Evidence
-    from Brazil''s Supplementary Elections'
-  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
-  veiculo: SSRN
-  detalhe: depositado em 28/07/2026
-  doi: 10.2139/ssrn.7107658
-  url: https://ssrn.com/abstract=7107658
-  fonte: manual
   publicar: true
