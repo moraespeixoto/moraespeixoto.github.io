@@ -83,12 +83,22 @@ publicacoes:
   publicar: true
 - tipo: relatorio
   ano: 2026
-  titulo: 'Rio de Janeiro: uma disputa em um ambiente volátil'
-  autores: VIEIRA, S. M.; PEIXOTO, VITOR
+  titulo: 'Rio de Janeiro: a virada que as pesquisas não viram'
+  autores: VIEIRA, Soraia Marcelino; PEIXOTO, VITOR
   veiculo: Nexo Jornal
-  detalhe: ''
+  detalhe: Debate, 17/10/2026
   doi: ''
-  url: ''
+  url: https://www.nexojornal.com.br/debate/2026/10/17/douglas-ruas-pl-governador-rj-eleicoes-eduardo-paes
+  fonte: manual
+  publicar: true
+- tipo: relatorio
+  ano: 2026
+  titulo: 'Rio de Janeiro: uma disputa num ambiente volátil'
+  autores: VIEIRA, Soraia Marcelino; PEIXOTO, VITOR
+  veiculo: Nexo Jornal
+  detalhe: Debate, 14/08/2026
+  doi: ''
+  url: https://www.nexojornal.com.br/debate/2026/08/14/pesquisa-governador-rj-candidatos-eduardo-paes-claudio-castro
   fonte: lattes
   publicar: true
 - tipo: artigo
