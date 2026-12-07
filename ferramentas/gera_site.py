@@ -586,13 +586,20 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
 <p class="vp-veiculo">{e(o.get("programa"))}</p>
 </div>
 </li>""")
+        # Pos-doutorado nao e orientacao: o pesquisador ja e doutor, e o
+        # docente o supervisiona.
+        def rotulo_qtd(nivel, n):
+            if nivel == "pos-doutorado":
+                return "supervisão" if n == 1 else "supervisões"
+            return "orientação" if n == 1 else "orientações"
+
         secoes.append(f"""<div style="margin-top:44px">
 <span class="vp-kicker">{e(ROTULO_NIVEL.get(nivel, nivel.title()))}</span>
-<h2>{len(itens)} {"orientação" if len(itens) == 1 else "orientações"}</h2>
+<h2>{len(itens)} {rotulo_qtd(nivel, len(itens))}</h2>
 <ul class="vp-lista" style="margin-top:20px">{"".join(linhas)}</ul>
 </div>""")
 
-    lead = "Teses, dissertações, pós-doutorados, iniciações científicas e trabalhos de conclusão de curso."
+    lead = "Teses, dissertações, iniciações científicas e trabalhos de conclusão de curso, e as supervisões de pós-doutorado."
     return cabecalho_pagina("Formação", "Orientações", lead) + \
         f'<div class="vp-wrap vp-secao">{"".join(secoes)}</div>'
 
