@@ -621,7 +621,7 @@ def pagina_projetos(perfil, projetos) -> str:
     if cartoes_extensao:
         secao_extensao = f"""<div class="vp-wrap vp-secao">
 <span class="vp-kicker">Projetos de extensão</span>
-<h2>A universidade aberta à comunidade</h2>
+<h2>Atuação em projeto de extensão universitária</h2>
 <div class="vp-grade-2" style="margin-top:28px">{"".join(cartoes_extensao)}</div>
 </div>"""
 
