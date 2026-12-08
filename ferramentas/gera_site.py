@@ -771,9 +771,6 @@ def pagina_projetos(perfil, projetos) -> str:
 
     def cartao_projeto(p) -> str:
         periodo = str(p.get("periodo") or "").strip()
-        # "2026 —" com o traco no ar parecia um campo cortado.
-        if periodo.endswith("—"):
-            periodo = "desde " + periodo.rstrip("— ").strip()
         meta = " · ".join(x for x in [e(p.get("agencia")), e(p.get("processo")),
                                       e(periodo)] if x)
         tag = "" if p.get("situacao") == "concluido" else \
