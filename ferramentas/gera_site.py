@@ -262,7 +262,6 @@ SCRIPT_FILTRO = r"""<script>
   var botoes = document.querySelectorAll("[data-filtro]");
   var itens = document.querySelectorAll("[data-tipo]");
   var grupos = document.querySelectorAll("[data-grupo-ano]");
-  var anos = document.querySelectorAll("[data-ir-ano]");
   var busca = document.getElementById("vp-busca");
   var aviso = document.getElementById("vp-resultado");
   if (!botoes.length) return;
@@ -288,13 +287,9 @@ SCRIPT_FILTRO = r"""<script>
       item.hidden = !mostra;
       if (mostra) n += 1;
     });
-    // O ano sem nenhum item visivel some, e o atalho para ele tambem.
+    // O ano sem nenhum item visivel some.
     grupos.forEach(function (g) {
-      var vazio = !g.querySelector("[data-tipo]:not([hidden])");
-      g.hidden = vazio;
-      anos.forEach(function (a) {
-        if (a.getAttribute("data-ir-ano") === g.getAttribute("data-grupo-ano")) a.hidden = vazio;
-      });
+      g.hidden = !g.querySelector("[data-tipo]:not([hidden])");
     });
     if (aviso) {
       aviso.textContent = termos.length || alvo !== "todos"
@@ -632,20 +627,19 @@ def pagina_publicacoes(perfil, pubs) -> str:
             f'<span class="vp-qtd">{contagem[t]}</span></button>'
         )
 
-    # Um grupo por ano, com <h2> e ancora: a lista passa de cem itens, e o
-    # indice de anos no topo leva direto ao ponto. Ano ausente vai para o fim.
+    # Um grupo por ano, com <h2> e ancora (publicacoes.html#a2019). Ano
+    # ausente vai para o fim.
     por_ano: dict[str, list] = {}
     for p in pubs:
         ano = p.get("ano")
         chave = str(ano) if ano and str(ano) != "0" else "s/d"
         por_ano.setdefault(chave, []).append(p)
-    grupos, atalhos = [], []
+    grupos = []
     for chave, lista in por_ano.items():
         ancora = "sd" if chave == "s/d" else f"a{chave}"
         # Ano so com preprint comeca escondido, como os proprios itens.
         so_fora = all(fora_do_geral(p) for p in lista)
         oculto = " hidden" if so_fora else ""
-        atalhos.append(f'<a href="#{ancora}" data-ir-ano="{e(chave)}"{oculto}>{e(chave)}</a>')
         grupos.append(f"""<section class="vp-grupo-ano" id="{ancora}" data-grupo-ano="{e(chave)}"{oculto}>
 <h2 class="vp-ano-titulo">{e(chave)}</h2>
 <ul class="vp-lista">{"".join(item_publicacao(p, com_ano=False) for p in lista)}</ul>
@@ -670,7 +664,6 @@ def pagina_publicacoes(perfil, pubs) -> str:
 <label class="vp-busca-rotulo" for="vp-busca">Buscar</label>
 <input class="vp-busca" id="vp-busca" type="search" placeholder="Título, coautor, periódico…" autocomplete="off">
 <div class="vp-filtros" role="group" aria-label="Filtrar por tipo">{"".join(filtros)}</div>
-<nav class="vp-anos" aria-label="Ir para o ano">{"".join(atalhos)}</nav>
 <p class="vp-resultado" id="vp-resultado" role="status" aria-live="polite"></p>
 </div>
 {"".join(grupos)}

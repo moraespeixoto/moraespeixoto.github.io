@@ -2705,7 +2705,6 @@
 <label class="vp-busca-rotulo" for="vp-busca">Buscar</label>
 <input class="vp-busca" id="vp-busca" type="search" placeholder="Título, coautor, periódico…" autocomplete="off">
 <div class="vp-filtros" role="group" aria-label="Filtrar por tipo"><button class="vp-filtro" type="button" data-filtro="todos" aria-pressed="true">Tudo <span class="vp-qtd">129</span></button><button class="vp-filtro" type="button" data-filtro="artigo" aria-pressed="false">Artigos <span class="vp-qtd">51</span></button><button class="vp-filtro" type="button" data-filtro="livro" aria-pressed="false">Livros <span class="vp-qtd">1</span></button><button class="vp-filtro" type="button" data-filtro="capitulo" aria-pressed="false">Capítulos <span class="vp-qtd">19</span></button><button class="vp-filtro" type="button" data-filtro="evento" aria-pressed="false">Trabalhos em eventos <span class="vp-qtd">54</span></button><button class="vp-filtro" type="button" data-filtro="preprint" aria-pressed="false">Preprints <span class="vp-qtd">5</span></button><button class="vp-filtro" type="button" data-filtro="relatorio" aria-pressed="false">Relatórios <span class="vp-qtd">4</span></button></div>
-<nav class="vp-anos" aria-label="Ir para o ano"><a href="#a2026" data-ir-ano="2026">2026</a><a href="#a2025" data-ir-ano="2025">2025</a><a href="#a2024" data-ir-ano="2024">2024</a><a href="#a2023" data-ir-ano="2023">2023</a><a href="#a2022" data-ir-ano="2022">2022</a><a href="#a2021" data-ir-ano="2021">2021</a><a href="#a2020" data-ir-ano="2020">2020</a><a href="#a2019" data-ir-ano="2019">2019</a><a href="#a2018" data-ir-ano="2018">2018</a><a href="#a2017" data-ir-ano="2017">2017</a><a href="#a2016" data-ir-ano="2016">2016</a><a href="#a2015" data-ir-ano="2015">2015</a><a href="#a2014" data-ir-ano="2014">2014</a><a href="#a2013" data-ir-ano="2013">2013</a><a href="#a2012" data-ir-ano="2012">2012</a><a href="#a2011" data-ir-ano="2011">2011</a><a href="#a2010" data-ir-ano="2010">2010</a><a href="#a2009" data-ir-ano="2009">2009</a><a href="#a2008" data-ir-ano="2008">2008</a><a href="#a2007" data-ir-ano="2007">2007</a><a href="#a2006" data-ir-ano="2006">2006</a><a href="#a2005" data-ir-ano="2005">2005</a><a href="#a2000" data-ir-ano="2000">2000</a></nav>
 <p class="vp-resultado" id="vp-resultado" role="status" aria-live="polite"></p>
 </div>
 <section class="vp-grupo-ano" id="a2026" data-grupo-ano="2026">
@@ -3772,7 +3771,6 @@ Código e conteúdo em <a href="https://github.com/moraespeixoto/moraespeixoto.g
   var botoes = document.querySelectorAll("[data-filtro]");
   var itens = document.querySelectorAll("[data-tipo]");
   var grupos = document.querySelectorAll("[data-grupo-ano]");
-  var anos = document.querySelectorAll("[data-ir-ano]");
   var busca = document.getElementById("vp-busca");
   var aviso = document.getElementById("vp-resultado");
   if (!botoes.length) return;
@@ -3798,13 +3796,9 @@ Código e conteúdo em <a href="https://github.com/moraespeixoto/moraespeixoto.g
       item.hidden = !mostra;
       if (mostra) n += 1;
     });
-    // O ano sem nenhum item visivel some, e o atalho para ele tambem.
+    // O ano sem nenhum item visivel some.
     grupos.forEach(function (g) {
-      var vazio = !g.querySelector("[data-tipo]:not([hidden])");
-      g.hidden = vazio;
-      anos.forEach(function (a) {
-        if (a.getAttribute("data-ir-ano") === g.getAttribute("data-grupo-ano")) a.hidden = vazio;
-      });
+      g.hidden = !g.querySelector("[data-tipo]:not([hidden])");
     });
     if (aviso) {
       aviso.textContent = termos.length || alvo !== "todos"
