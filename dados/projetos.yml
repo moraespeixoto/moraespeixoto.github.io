@@ -16,18 +16,18 @@ pesquisa:
     (PNI) nos municípios'
   agencia: FAPERJ
   processo: APQ1 E-26/210.358/2024
-  periodo: 2024 —
-  situacao: em andamento
+  periodo: 2024 — 2026
+  situacao: concluido
   resumo: Investiga os impactos do bolsonarismo nas políticas locais de combate à pandemia de Covid-19
     e seus reflexos no Plano Nacional de Imunização (PNI) nos municípios brasileiros. Analisa como o alinhamento
     político-ideológico dos governos municipais com o governo federal influenciou a adesão às campanhas
     de vacinação, avaliando as consequências sanitárias e políticas dessas dinâmicas no nível local.
   publicar: true
 - titulo: Economia social da (in)tolerância política
-  agencia: ''
+  agencia: UENF
   processo: ''
-  periodo: ''
-  situacao: em andamento
+  periodo: 2018 — 2020
+  situacao: concluido
   resumo: Como avaliações da economia, mobilidade social, escolaridade, gênero e religião impactam as
     atitudes democráticas no Brasil contemporâneo. Produz análises sobre as percepções econômicas e seus
     impactos sobre tolerância política ao longo dos últimos quatro ciclos eleitorais, e sobre como variáveis
@@ -38,7 +38,7 @@ pesquisa:
     de petróleo'
   agencia: FAPERJ
   processo: E-26/210-545/2019
-  periodo: 2019 — 2023
+  periodo: 2019 — 2022
   situacao: concluido
   resumo: 'Investiga padrões partidários de gastos públicos em municípios petro-rentistas em dois contextos
     econômicos: de abundância e de crises severas de recursos. Constrói indicadores e testa modelos econométricos
@@ -140,8 +140,8 @@ pesquisa:
     escolaridade, gênero e religião impactam as atitudes democráticas no Brasil contemporâneo'
   agencia: Universidade Estadual do Norte Fluminense Darcy Ribeiro
   processo: ''
-  periodo: '2018'
-  situacao: em andamento
+  periodo: 2018 — 2020
+  situacao: concluido
   resumo: Este projeto visa produzir análises acerca das avaliações e percepções econômicas e seus impactos
     sobre um conjunto de atitudes e comportamentos individuais conhecidos por tolerância política ao longo
     dos últimos quatro ciclos eleitorais. Além disso, busca compreender como as variáveis sociológicas
@@ -154,8 +154,8 @@ pesquisa:
     da UENF.'
   agencia: Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do RJ
   processo: ''
-  periodo: '2019'
-  situacao: em andamento
+  periodo: 2019 — 2021
+  situacao: concluido
   resumo: O Programa de Pós-graduação em Sociologia Política da UENF ? PPGSP, recomendado pela CAPES e
     iniciado em 2007 nos níveis de mestrado e doutorado, tem como objetivo a formação de pesquisadores/as
     qualificados para atuarem em ensino e pesquisa no Brasil e no exterior. A produção de conhecimento
