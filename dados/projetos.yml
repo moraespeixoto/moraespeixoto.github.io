@@ -2,6 +2,16 @@
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 
 pesquisa:
+- titulo: 'Recuperação e resistência: bolsonarismo e a retomada da cobertura vacinal no Brasil (2012–2025)'
+  agencia: UENF
+  processo: PAPIC, Edital ProPPG 15/2026
+  periodo: 2026 —
+  situacao: em andamento
+  resumo: Examina a queda da cobertura vacinal no Brasil a partir de 2012 e a retomada recente, município
+    a município. Pergunta onde a recuperação avançou e onde encontrou resistência, e em que medida o voto
+    no bolsonarismo explica essas diferenças, controlando por fatores socioeconômicos e pela oferta de
+    serviços de saúde.
+  publicar: true
 - titulo: 'Bolsonarismo e política local: o combate à pandemia e os reflexos no Plano Nacional de Vacinação
     (PNI) nos municípios'
   agencia: FAPERJ
@@ -49,14 +59,14 @@ pesquisa:
 - titulo: Financiamento de campanhas eleitorais no Brasil
   agencia: FAPERJ
   processo: APQ3 E-26/112.214/2013
-  periodo: 2013 —
+  periodo: 2013 — 2014
   situacao: concluido
   resumo: ''
   publicar: true
 - titulo: Competição eleitoral nos municípios brasileiros
   agencia: FAPERJ
   processo: E-26/111-677/2011
-  periodo: 2011 —
+  periodo: 2011 — 2013
   situacao: concluido
   resumo: Projeto que deu início às atividades do NERD, em 2011.
   publicar: true
