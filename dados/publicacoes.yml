@@ -81,7 +81,7 @@ publicacoes:
   url: https://ssrn.com/abstract=7009639
   fonte: manual
   publicar: true
-- tipo: relatorio
+- tipo: jornal
   ano: 2026
   titulo: 'Rio de Janeiro: a virada que as pesquisas não viram'
   autores: VIEIRA, Soraia Marcelino; PEIXOTO, VITOR
@@ -91,7 +91,7 @@ publicacoes:
   url: https://www.nexojornal.com.br/debate/2026/10/17/douglas-ruas-pl-governador-rj-eleicoes-eduardo-paes
   fonte: manual
   publicar: true
-- tipo: relatorio
+- tipo: jornal
   ano: 2026
   titulo: 'Rio de Janeiro: uma disputa num ambiente volátil'
   autores: VIEIRA, Soraia Marcelino; PEIXOTO, VITOR
@@ -1060,11 +1060,11 @@ publicacoes:
   url: http://www.kas.de/brasilien/pt/publications/41328/
   fonte: lattes
   publicar: true
-- tipo: relatorio
+- tipo: jornal
   ano: 2014
   titulo: A criminalização da participação política
   autores: PEIXOTO, VITOR
-  veiculo: Valor Economico
+  veiculo: Valor Econômico
   detalhe: ''
   doi: ''
   url: http://www.valor.com.br/politica/3402768/criminalizacao-da-participacao-politica
@@ -1121,11 +1121,11 @@ publicacoes:
   url: http://www.opiniaopublica.ufmg.br/emdebate/EDmarco2014.pdf
   fonte: lattes
   publicar: true
-- tipo: relatorio
+- tipo: jornal
   ano: 2014
   titulo: Oligarquias locais e eleições presidenciais
   autores: PEIXOTO, VITOR
-  veiculo: Valor Economico
+  veiculo: Valor Econômico
   detalhe: ''
   doi: ''
   url: http://www.valor.com.br/politica/3604252/oligarquias-locais-e-eleicoes-presidenciais

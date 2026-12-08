@@ -35,7 +35,7 @@ TIPOS = {
     "LIVRO-PUBLICADO-OU-ORGANIZADO": "livro",
     "CAPITULO-DE-LIVRO-PUBLICADO": "capitulo",
     "TRABALHO-EM-EVENTOS": "evento",
-    "TEXTO-EM-JORNAL-OU-REVISTA": "relatorio",
+    "TEXTO-EM-JORNAL-OU-REVISTA": "jornal",
 }
 
 # Sufixo da tag de orientacao -> nivel. A situacao NAO sai daqui: vem de

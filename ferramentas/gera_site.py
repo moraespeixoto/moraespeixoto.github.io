@@ -50,6 +50,7 @@ ROTULO_TIPO = {
     "evento": "Trabalhos em eventos",
     "preprint": "Preprints",
     "dados": "Dados e software",
+    "jornal": "Artigos em jornais",
     "relatorio": "Relatórios",
 }
 
@@ -517,7 +518,7 @@ def pagina_inicio(perfil, pubs, projetos, equipe) -> str:
     if not destaques:
         # Texto de jornal entra na lista de publicacoes, mas nao toma o lugar
         # de artigo e capitulo entre os quatro destaques da home.
-        destaques = [p for p in publicados if p.get("tipo") != "relatorio"][:4]
+        destaques = [p for p in publicados if p.get("tipo") not in ("relatorio", "jornal")][:4]
     lista_destaques = "".join(item_publicacao(p) for p in destaques)
 
     codigo_destaque = [c for c in publicaveis(projetos.get("codigo")) if c.get("destaque")]
@@ -911,7 +912,8 @@ def pagina_nerd(perfil, equipe) -> str:
 
 TIPO_LD = {"artigo": "ScholarlyArticle", "capitulo": "Chapter", "livro": "Book",
            "evento": "ScholarlyArticle", "preprint": "ScholarlyArticle",
-           "dados": "Dataset", "relatorio": "Article"}
+           "dados": "Dataset", "relatorio": "Report",
+           "jornal": "OpinionNewsArticle"}
 
 
 def publicacoes_ld(perfil: dict, pubs: list) -> dict:

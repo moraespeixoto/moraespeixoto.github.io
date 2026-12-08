@@ -33,7 +33,7 @@ CABECALHOS = {
     "publicacoes.yml": """# Publicacoes. Mantido pelas ferramentas de coleta; edicao a mao e preservada.
 #   python3 ferramentas/importa_lattes.py CURRICULO.xml
 #   python3 ferramentas/coleta_publicacoes.py
-# Campos: tipo (artigo|livro|capitulo|evento|preprint|dados|relatorio),
+# Campos: tipo (artigo|livro|capitulo|evento|preprint|dados|relatorio|jornal),
 # doi (so o sufixo), url, publicar (false esconde sem apagar), fonte.
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 """,
