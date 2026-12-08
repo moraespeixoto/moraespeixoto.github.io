@@ -9,9 +9,16 @@
 <meta property="og:title" content="O NERD · Vitor de Moraes Peixoto">
 <meta property="og:description" content="Pesquisa sobre a evolução política e eleitoral dos municípios brasileiros — e sua relação com o desenvolvimento.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vitor de Moraes Peixoto">
+<meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://moraespeixoto.github.io/nerd.html">
 <meta property="og:url" content="https://moraespeixoto.github.io/nerd.html">
-<link rel="icon" href="fav.png">
+<meta property="og:image" content="https://moraespeixoto.github.io/fotos/vitor.jpg">
+<meta property="og:image:alt" content="Vitor de Moraes Peixoto">
+<link rel="icon" type="image/png" sizes="32x32" href="fav-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
 <script>
 (function () {
   try {
@@ -22,22 +29,25 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<a class="vp-pular" href="#conteudo">Pular para o conteúdo</a>
 <nav class="vp-nav">
 <div class="vp-wrap vp-nav-int">
 <a class="vp-marca" href="index.html">Vitor Peixoto</a>
+<div class="vp-nav-links">
 <a class="vp-link" href="index.html">Início</a>
 <a class="vp-link" href="publicacoes.html">Publicações</a>
 <a class="vp-link" href="orientacoes.html">Orientações</a>
 <a class="vp-link" href="projetos.html">Projetos</a>
 <a class="vp-link" href="nerd.html" aria-current="page">O NERD</a>
-<button class="vp-tema" type="button" id="vp-tema" aria-label="Alternar tema claro e escuro">tema</button>
+</div>
+<button class="vp-tema" type="button" id="vp-tema" aria-pressed="false" title="Alternar tema claro e escuro">Tema escuro</button>
 </div>
 </nav>
-<main>
+<main id="conteudo">
 <div class="vp-hero">
 <div class="vp-wrap vp-secao">
 <span class="vp-kicker">Grupo de pesquisa</span>
@@ -65,8 +75,8 @@ tendo em conta a considerável escassez de informações empíricas sobre as
 características, o funcionamento e o desempenho das instituições políticas no
 nível municipal, bem como a interação da dimensão política com o desenvolvimento
 socioeconômico.</p></div>
-<figure style="margin:26px 0 0">
-<img src="nerd_diagrama_venn.png" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
+<figure class="vp-figura">
+<img src="nerd_diagrama_venn.webp" width="447" height="460" loading="lazy" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
 <figcaption class="vp-fraco" style="margin-top:8px">As três dimensões que o núcleo cruza.</figcaption>
 </figure>
 <p style="margin-top:18px"><a class="vp-btn vp-btn-claro" href="https://vpeixoto1981.gitlab.io/nerd_site/" target="_blank" rel="noopener noreferrer">Site do núcleo &rarr;</a></p>
@@ -89,7 +99,7 @@ socioeconômico.</p></div>
 <span class="vp-kicker">Equipe</span>
 <h2>11 integrantes</h2>
 <div class="vp-grade-3" style="margin-top:28px"><div class="vp-membro">
-<div class="vp-avatar vp-avatar-vazio" aria-hidden="true">VP</div>
+<img class="vp-avatar" src="fotos/mini/vitor.jpg" width="60" height="60" alt="Vitor de Moraes Peixoto" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Coordenador</span>
 <h3><a href="http://lattes.cnpq.br/4676437210734787" target="_blank" rel="noopener noreferrer">Vitor de Moraes Peixoto</a></h3>
@@ -109,7 +119,7 @@ Laboratório de Estudos do Estado e da Sociedade Civil</p>
 <div class="vp-contato"><a href="mailto:renatobs@gmail.com">renatobs@gmail.com</a><a href="http://lattes.cnpq.br/4208615645719699" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/jaeger.jpg" alt="Rafaella Lopes Martins Jaeger" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/jaeger.jpg" width="60" height="60" alt="Rafaella Lopes Martins Jaeger" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Pesquisadora</span>
 <h3><a href="http://lattes.cnpq.br/2315282054349295" target="_blank" rel="noopener noreferrer">Rafaella Lopes Martins Jaeger</a></h3>
@@ -119,7 +129,7 @@ Pesquisa em comportamento político</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/2315282054349295" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/gisele_bastos.jpg" alt="Gisele Braga Bastos" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/gisele_bastos.jpg" width="60" height="60" alt="Gisele Braga Bastos" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Pós-doutoranda</span>
 <h3><a href="http://lattes.cnpq.br/1675744772217864" target="_blank" rel="noopener noreferrer">Gisele Braga Bastos</a></h3>
@@ -129,7 +139,7 @@ Supervisora de pesquisas do Projeto de Educação Ambiental PEA Pescarte</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/1675744772217864" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/oliveira.jpg" alt="Bruna Gomes de Oliveira" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/oliveira.jpg" width="60" height="60" alt="Bruna Gomes de Oliveira" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Pesquisadora</span>
 <h3><a href="http://lattes.cnpq.br/4350243662618415" target="_blank" rel="noopener noreferrer">Bruna Gomes de Oliveira</a></h3>
@@ -139,7 +149,7 @@ Políticas públicas, desigualdades sociais e educação ambiental</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/4350243662618415" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/salles.jpg" alt="Rafael Soares Salles" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/salles.jpg" width="60" height="60" alt="Rafael Soares Salles" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Doutorando</span>
 <h3><a href="http://lattes.cnpq.br/6781198318316057" target="_blank" rel="noopener noreferrer">Rafael Soares Salles</a></h3>
@@ -149,7 +159,7 @@ Sociologia da Educação, Ciência Política e comportamento eleitoral</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/6781198318316057" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/rodrigues.jpg" alt="Beatriz Siqueira Rodrigues" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/rodrigues.jpg" width="60" height="60" alt="Beatriz Siqueira Rodrigues" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Mestranda</span>
 <h3><a href="http://lattes.cnpq.br/9885290748903091" target="_blank" rel="noopener noreferrer">Beatriz Siqueira Rodrigues</a></h3>
@@ -159,7 +169,7 @@ Integrante do Observatório das Instituições Políticas e Democracia</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/9885290748903091" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/leite.jpg" alt="Davi Athaydes Leite" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/leite.jpg" width="60" height="60" alt="Davi Athaydes Leite" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Mestrando</span>
 <h3><a href="http://lattes.cnpq.br/3330422519524119" target="_blank" rel="noopener noreferrer">Davi Athaydes Leite</a></h3>
@@ -169,7 +179,7 @@ Análise de dados de survey e metodologia quantitativa</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/3330422519524119" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/barbara.jpg" alt="Kaio Ribeiro Bárbara" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/barbara.jpg" width="60" height="60" alt="Kaio Ribeiro Bárbara" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Mestrando</span>
 <h3><a href="http://lattes.cnpq.br/0767320078391304" target="_blank" rel="noopener noreferrer">Kaio Ribeiro Bárbara</a></h3>
@@ -179,7 +189,7 @@ Métodos quantitativos aplicados à Ciência Política</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/0767320078391304" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/boechat.jpg" alt="Luma Ferreira Boechat" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/boechat.jpg" width="60" height="60" alt="Luma Ferreira Boechat" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Iniciação Científica</span>
 <h3><a href="http://lattes.cnpq.br/2875363257153784" target="_blank" rel="noopener noreferrer">Luma Ferreira Boechat</a></h3>
@@ -189,7 +199,7 @@ Laboratório de Estudo da Sociedade Civil e do Estado (LESCE)</p>
 <div class="vp-contato"><a href="http://lattes.cnpq.br/2875363257153784" target="_blank" rel="noopener noreferrer">Lattes</a></div>
 </div>
 </div><div class="vp-membro">
-<img class="vp-avatar" src="fotos/ana_bastos.jpg" alt="Ana Luiza Bastos" loading="lazy">
+<img class="vp-avatar" src="fotos/mini/ana_bastos.jpg" width="60" height="60" alt="Ana Luiza Bastos" loading="lazy">
 <div class="vp-membro-texto">
 <span class="vp-papel">Iniciação Científica</span>
 <h3><a href="http://lattes.cnpq.br/1582164406217076" target="_blank" rel="noopener noreferrer">Ana Luiza Bastos</a></h3>
@@ -199,16 +209,6 @@ Laboratório de Estudo da Sociedade Civil e do Estado (LESCE)</p>
 </div>
 </div></div>
 </div>
-</div>
-
-<div class="vp-wrap vp-secao">
-<span class="vp-kicker">Onde</span>
-<h2>Localização</h2>
-<p class="vp-fraco" style="white-space:pre-line; margin-top:14px">Universidade Estadual do Norte Fluminense Darcy Ribeiro
-Centro de Ciências do Homem — CCH — Sala 108-B
-Av. Alberto Lamego, 2000 — Parque Califórnia
-Campos dos Goytacazes — RJ — CEP 28013-602
-Tel. (22) 2739-7040</p>
 </div>
 </main>
 <footer class="vp-rodape">
@@ -240,14 +240,23 @@ Código e conteúdo em <a href="https://github.com/moraespeixoto/moraespeixoto.g
   var raiz = document.documentElement;
   var botao = document.getElementById("vp-tema");
   if (!botao) return;
+  function escuroAgora() {
+    var t = raiz.getAttribute("data-tema");
+    if (t) return t === "escuro";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  // O rotulo diz o que o clique faz; aria-pressed diz se o escuro esta ligado.
+  function rotula() {
+    var escuro = escuroAgora();
+    botao.textContent = escuro ? "Tema claro" : "Tema escuro";
+    botao.setAttribute("aria-pressed", String(escuro));
+  }
+  rotula();
   botao.addEventListener("click", function () {
-    var escuro = raiz.getAttribute("data-tema") === "escuro";
-    if (!raiz.getAttribute("data-tema")) {
-      escuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    var novo = escuro ? "claro" : "escuro";
+    var novo = escuroAgora() ? "claro" : "escuro";
     raiz.setAttribute("data-tema", novo);
     try { localStorage.setItem("vp-tema", novo); } catch (erro) { /* idem */ }
+    rotula();
   });
 })();
 </script>

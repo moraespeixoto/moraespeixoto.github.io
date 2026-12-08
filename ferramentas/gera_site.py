@@ -11,6 +11,8 @@ no HTML.
 from __future__ import annotations
 
 import html
+import json
+import re
 import shutil
 import sys
 from datetime import date
@@ -134,7 +136,11 @@ def avatar(membro: dict) -> str:
     foto = str(membro.get("foto") or "").strip()
     nome = str(membro.get("nome") or "").strip()
     if foto:
-        return (f'<img class="vp-avatar" src="fotos/{e(foto)}" '
+        # O cartao mostra 60px; a miniatura de 120px (tela de alta densidade)
+        # pesa um decimo do original. Sem miniatura, cai no original.
+        mini = ATIVOS / "fotos" / "mini" / foto
+        src = f"fotos/mini/{foto}" if mini.exists() else f"fotos/{foto}"
+        return (f'<img class="vp-avatar" src="{e(src)}" width="60" height="60" '
                 f'alt="{e(nome)}" loading="lazy">')
     # Primeiro e ultimo nome, ignorando preposicoes: "Vitor de Moraes Peixoto"
     # vira VP, e nao VM.
@@ -176,8 +182,10 @@ def navbar(perfil: dict, atual: str) -> str:
     return f"""<nav class="vp-nav">
 <div class="vp-wrap vp-nav-int">
 <a class="vp-marca" href="index.html">{e(perfil.get("nome_curto") or perfil.get("nome"))}</a>
+<div class="vp-nav-links">
 {chr(10).join(links)}
-<button class="vp-tema" type="button" id="vp-tema" aria-label="Alternar tema claro e escuro">tema</button>
+</div>
+<button class="vp-tema" type="button" id="vp-tema" aria-pressed="false" title="Alternar tema claro e escuro">Tema escuro</button>
 </div>
 </nav>"""
 
@@ -228,53 +236,132 @@ SCRIPT_TEMA = """<script>
   var raiz = document.documentElement;
   var botao = document.getElementById("vp-tema");
   if (!botao) return;
+  function escuroAgora() {
+    var t = raiz.getAttribute("data-tema");
+    if (t) return t === "escuro";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  // O rotulo diz o que o clique faz; aria-pressed diz se o escuro esta ligado.
+  function rotula() {
+    var escuro = escuroAgora();
+    botao.textContent = escuro ? "Tema claro" : "Tema escuro";
+    botao.setAttribute("aria-pressed", String(escuro));
+  }
+  rotula();
   botao.addEventListener("click", function () {
-    var escuro = raiz.getAttribute("data-tema") === "escuro";
-    if (!raiz.getAttribute("data-tema")) {
-      escuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    }
-    var novo = escuro ? "claro" : "escuro";
+    var novo = escuroAgora() ? "claro" : "escuro";
     raiz.setAttribute("data-tema", novo);
     try { localStorage.setItem("vp-tema", novo); } catch (erro) { /* idem */ }
+    rotula();
   });
 })();
 </script>"""
 
-SCRIPT_FILTRO = """<script>
+SCRIPT_FILTRO = r"""<script>
 (function () {
   var botoes = document.querySelectorAll("[data-filtro]");
   var itens = document.querySelectorAll("[data-tipo]");
+  var grupos = document.querySelectorAll("[data-grupo-ano]");
+  var anos = document.querySelectorAll("[data-ir-ano]");
+  var busca = document.getElementById("vp-busca");
+  var aviso = document.getElementById("vp-resultado");
   if (!botoes.length) return;
+  var alvo = "todos";
+  // Sem acento e em minusculas, para "eleicao" achar "Eleição".
+  function plano(t) {
+    return (t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  }
+  itens.forEach(function (item) { item.setAttribute("data-texto", plano(item.textContent)); });
+  function aplica() {
+    var termos = plano(busca ? busca.value : "").split(/\s+/).filter(Boolean);
+    var n = 0;
+    itens.forEach(function (item) {
+      // "todos" quer dizer "todos os publicados": o que esta marcado como
+      // fora do geral (preprint) so aparece pelo filtro proprio.
+      var mostra = alvo === "todos"
+        ? item.getAttribute("data-fora-do-geral") !== "1"
+        : item.getAttribute("data-tipo") === alvo;
+      if (mostra && termos.length) {
+        var texto = item.getAttribute("data-texto");
+        mostra = termos.every(function (t) { return texto.indexOf(t) !== -1; });
+      }
+      item.hidden = !mostra;
+      if (mostra) n += 1;
+    });
+    // O ano sem nenhum item visivel some, e o atalho para ele tambem.
+    grupos.forEach(function (g) {
+      var vazio = !g.querySelector("[data-tipo]:not([hidden])");
+      g.hidden = vazio;
+      anos.forEach(function (a) {
+        if (a.getAttribute("data-ir-ano") === g.getAttribute("data-grupo-ano")) a.hidden = vazio;
+      });
+    });
+    if (aviso) {
+      aviso.textContent = termos.length || alvo !== "todos"
+        ? (n === 1 ? "1 item encontrado." : n + " itens encontrados.")
+        : "";
+    }
+  }
   botoes.forEach(function (botao) {
     botao.addEventListener("click", function () {
-      var alvo = botao.getAttribute("data-filtro");
+      alvo = botao.getAttribute("data-filtro");
       botoes.forEach(function (b) {
         b.setAttribute("aria-pressed", String(b === botao));
       });
-      itens.forEach(function (item) {
-        // "todos" quer dizer "todos os publicados": o que esta marcado como
-        // fora do geral (preprint) so aparece pelo filtro proprio.
-        var mostra = alvo === "todos"
-          ? item.getAttribute("data-fora-do-geral") !== "1"
-          : item.getAttribute("data-tipo") === alvo;
-        item.hidden = !mostra;
-      });
+      aplica();
     });
   });
+  if (busca) busca.addEventListener("input", aplica);
 })();
 </script>"""
 
 
+def json_ld(dados: dict) -> str:
+    """Bloco schema.org. `</` escapado para o JSON nao fechar o <script>."""
+    texto = json.dumps(dados, ensure_ascii=False, indent=1).replace("</", "<\\/")
+    return f'<script type="application/ld+json">\n{texto}\n</script>'
+
+
+def pessoa_ld(perfil: dict) -> dict:
+    base = str(perfil.get("site_url") or "").rstrip("/")
+    sameas = [p.get("url") for p in (perfil.get("perfis") or [])
+              if str(p.get("url") or "").startswith("http")]
+    pessoa = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": perfil.get("nome"),
+        "jobTitle": perfil.get("titulo"),
+        "affiliation": {"@type": "CollegeOrUniversity",
+                        "name": perfil.get("instituicao")},
+        "sameAs": sameas,
+    }
+    if base:
+        pessoa["url"] = base + "/"
+        if perfil.get("foto"):
+            pessoa["image"] = f"{base}/fotos/{perfil['foto']}"
+    if perfil.get("email"):
+        pessoa["email"] = f"mailto:{perfil['email']}"
+    return pessoa
+
+
 def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
-           corpo: str, scripts: str = "") -> str:
+           corpo: str, scripts: str = "", dados_ld: str = "") -> str:
     nome = perfil.get("nome", "")
-    titulo_completo = nome if arquivo == "index.html" else f"{titulo} · {nome}"
+    # Na home o titulo diz quem e e de onde: e o que aparece na aba e na busca.
+    titulo_completo = (f"{nome} · {perfil.get('titulo_aba')}"
+                       if arquivo == "index.html" and perfil.get("titulo_aba")
+                       else nome if arquivo == "index.html" else f"{titulo} · {nome}")
     base = str(perfil.get("site_url") or "").rstrip("/")
     canonical = ""
     if base:
         endereco = base + "/" + ("" if arquivo == "index.html" else arquivo)
         canonical = (f'<link rel="canonical" href="{e(endereco)}">\n'
                      f'<meta property="og:url" content="{e(endereco)}">')
+        # Sem og:image o link colado em WhatsApp, e-mail ou rede social sai sem
+        # rosto. A foto e quadrada, o que pede o cartao "summary".
+        if perfil.get("foto"):
+            canonical += (f'\n<meta property="og:image" content="{e(base)}/fotos/{e(perfil["foto"])}">'
+                          f'\n<meta property="og:image:alt" content="{e(nome)}">')
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -285,18 +372,24 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 <meta name="author" content="{e(nome)}">
 <meta property="og:title" content="{e(titulo_completo)}">
 <meta property="og:description" content="{e(descricao)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"profile" if arquivo == "index.html" else "website"}">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{e(nome)}">
+<meta name="twitter:card" content="summary">
 {canonical}
-<link rel="icon" href="fav.png">
+<link rel="icon" type="image/png" sizes="32x32" href="fav-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+{dados_ld}
 {SCRIPT_TEMA_CEDO}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<a class="vp-pular" href="#conteudo">Pular para o conteúdo</a>
 {navbar(perfil, arquivo)}
-<main>
+<main id="conteudo">
 {corpo}
 </main>
 {rodape(perfil)}
@@ -345,7 +438,18 @@ def links_publicacao(pub: dict) -> str:
     return f'<div class="vp-links">{"".join(partes)}</div>'
 
 
-def item_publicacao(pub: dict) -> str:
+# As grafias do proprio nome que o Lattes produz: "PEIXOTO, VITOR",
+# "PEIXOTO, VÍTOR", "PEIXOTO, Vitor de Moraes", "DE MORAES PEIXOTO, Vitor".
+NOME_PROPRIO = re.compile(r"(?:DE MORAES )?PEIXOTO,\s*V[IÍ]TOR(?: DE MORAES)?", re.IGNORECASE)
+
+
+def autores_html(autores) -> str:
+    """Escapa a lista de autores e poe o proprio nome em negrito."""
+    texto = e(autores)
+    return NOME_PROPRIO.sub(lambda m: f"<strong>{m.group(0)}</strong>", texto)
+
+
+def item_publicacao(pub: dict, com_ano: bool = True) -> str:
     ano = pub.get("ano") or ""
     ano_txt = e(ano) if ano and str(ano) != "0" else "s/d"
     titulo = e(pub.get("titulo"))
@@ -363,14 +467,17 @@ def item_publicacao(pub: dict) -> str:
             junto = f"{junto}, {detalhe}" if junto else detalhe
         linha_veiculo = f'<p class="vp-veiculo">{junto}</p>'
 
-    autores = e(pub.get("autores"))
+    autores = autores_html(pub.get("autores"))
     linha_autores = f'<p class="vp-autores">{autores}</p>' if autores else ""
 
     marca = ' data-fora-do-geral="1" hidden' if fora_do_geral(pub) else ""
-    return f"""<li class="vp-item" data-tipo="{e(pub.get("tipo") or "artigo")}"{marca}>
-<div class="vp-ano">{ano_txt}</div>
-<div>
-<p class="vp-item-titulo">{titulo_html}</p>
+    # Na pagina de publicacoes o ano ja esta no cabecalho do grupo; repetir em
+    # cada item so ocupava uma coluna.
+    classe = "vp-item" if com_ano else "vp-item vp-item-sem-ano"
+    coluna_ano = f'<div class="vp-ano">{ano_txt}</div>\n' if com_ano else ""
+    return f"""<li class="{classe}" data-tipo="{e(pub.get("tipo") or "artigo")}"{marca}>
+{coluna_ano}<div>
+<h3 class="vp-item-titulo">{titulo_html}</h3>
 {linha_autores}
 {linha_veiculo}
 {links_publicacao(pub)}
@@ -401,10 +508,14 @@ def pagina_inicio(perfil, pubs, projetos, equipe) -> str:
         f'<p>{e(l.get("texto"))}</p></div>'
         for l in lista_linhas
     )
-    # Quatro por fileira, exceto quando sobraria um cartao sozinho na ultima
-    # (5, 9, ...) — nesses casos tres por fileira fecha melhor.
-    colunas = 3 if len(lista_linhas) % 4 == 1 else 4
-    grade_linhas = f"vp-grade-{min(colunas, max(len(lista_linhas), 1))}"
+    # Quatro por fileira; com cinco, tres em cima e dois mais largos embaixo
+    # (vp-grade-5), em vez de uma fileira de tres com um buraco na segunda.
+    n_linhas = len(lista_linhas)
+    if n_linhas == 5:
+        grade_linhas = "vp-grade-5"
+    else:
+        colunas = 3 if n_linhas % 4 == 1 else 4
+        grade_linhas = f"vp-grade-{min(colunas, max(n_linhas, 1))}"
 
     publicados = [p for p in pubs if not fora_do_geral(p)]
     destaques = [p for p in publicados if p.get("destaque")][:4]
@@ -510,15 +621,35 @@ def pagina_publicacoes(perfil, pubs) -> str:
             tipos.append(t)
     ordem = [t for t in ROTULO_TIPO if t in tipos] + [t for t in tipos if t not in ROTULO_TIPO]
 
-    filtros = ['<button class="vp-filtro" type="button" data-filtro="todos" aria-pressed="true">Tudo</button>']
+    publicados = [p for p in pubs if not fora_do_geral(p)]
+    contagem = {t: sum(1 for p in pubs if (p.get("tipo") or "artigo") == t) for t in ordem}
+    filtros = ['<button class="vp-filtro" type="button" data-filtro="todos" aria-pressed="true">'
+               f'Tudo <span class="vp-qtd">{len(publicados)}</span></button>']
     for t in ordem:
         filtros.append(
             f'<button class="vp-filtro" type="button" data-filtro="{e(t)}" '
-            f'aria-pressed="false">{e(ROTULO_TIPO.get(t, t.title()))}</button>'
+            f'aria-pressed="false">{e(ROTULO_TIPO.get(t, t.title()))} '
+            f'<span class="vp-qtd">{contagem[t]}</span></button>'
         )
 
-    itens = "".join(item_publicacao(p) for p in pubs)
-    publicados = [p for p in pubs if not fora_do_geral(p)]
+    # Um grupo por ano, com <h2> e ancora: a lista passa de cem itens, e o
+    # indice de anos no topo leva direto ao ponto. Ano ausente vai para o fim.
+    por_ano: dict[str, list] = {}
+    for p in pubs:
+        ano = p.get("ano")
+        chave = str(ano) if ano and str(ano) != "0" else "s/d"
+        por_ano.setdefault(chave, []).append(p)
+    grupos, atalhos = [], []
+    for chave, lista in por_ano.items():
+        ancora = "sd" if chave == "s/d" else f"a{chave}"
+        # Ano so com preprint comeca escondido, como os proprios itens.
+        so_fora = all(fora_do_geral(p) for p in lista)
+        oculto = " hidden" if so_fora else ""
+        atalhos.append(f'<a href="#{ancora}" data-ir-ano="{e(chave)}"{oculto}>{e(chave)}</a>')
+        grupos.append(f"""<section class="vp-grupo-ano" id="{ancora}" data-grupo-ano="{e(chave)}"{oculto}>
+<h2 class="vp-ano-titulo">{e(chave)}</h2>
+<ul class="vp-lista">{"".join(item_publicacao(p, com_ano=False) for p in lista)}</ul>
+</section>""")
     n_doi = sum(1 for p in publicados if str(p.get("doi") or "").strip())
     n_fora = len(pubs) - len(publicados)
 
@@ -534,10 +665,29 @@ def pagina_publicacoes(perfil, pubs) -> str:
                  "fora da contagem acima.")
 
     return cabecalho_pagina("Produção", "Publicações", lead) + f"""
-<div class="vp-wrap vp-secao">
-<div class="vp-filtros">{"".join(filtros)}</div>
-<ul class="vp-lista">{itens}</ul>
+<div class="vp-wrap vp-secao vp-secao-pub">
+<div class="vp-ferramentas">
+<label class="vp-busca-rotulo" for="vp-busca">Buscar</label>
+<input class="vp-busca" id="vp-busca" type="search" placeholder="Título, coautor, periódico…" autocomplete="off">
+<div class="vp-filtros" role="group" aria-label="Filtrar por tipo">{"".join(filtros)}</div>
+<nav class="vp-anos" aria-label="Ir para o ano">{"".join(atalhos)}</nav>
+<p class="vp-resultado" id="vp-resultado" role="status" aria-live="polite"></p>
+</div>
+{"".join(grupos)}
 </div>"""
+
+
+def programa_curto(programa, instituicao) -> str:
+    """Tira o nome da instituicao do proprio site, que se repetia em quase
+    todas as linhas: "Sociologia Política — UENF por extenso" vira
+    "Sociologia Política". Outra instituicao continua por extenso."""
+    texto = str(programa or "").strip()
+    inst = str(instituicao or "").strip()
+    if inst and texto == inst:
+        return ""
+    if inst and texto.endswith(" — " + inst):
+        return texto[: -len(" — " + inst)]
+    return texto
 
 
 def pagina_orientacoes(perfil, orientacoes) -> str:
@@ -559,14 +709,17 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
     ordem = [n for n in ORDEM_NIVEL if n in grupos] + \
             [n for n in grupos if n not in ORDEM_NIVEL]
 
-    secoes = []
+    secoes, indice = [], []
     for nivel in ordem:
         itens = sorted(grupos[nivel], key=lambda o: (-(o.get("ano") or 0),
                                                      str(o.get("orientando") or "")))
         linhas = []
         for o in itens:
             ano = o.get("ano") or 0
-            ano_txt = e(ano) if ano else "&mdash;"
+            andamento = o.get("situacao") != "concluida"
+            # Na orientacao em andamento o ano e o de inicio; sem o "desde" ele
+            # se lia como ano de defesa.
+            ano_txt = (f"desde {e(ano)}" if andamento else e(ano)) if ano else "&mdash;"
             nome = e(o.get("orientando")) or "<em>nome a preencher</em>"
             lattes = url_lattes(o.get("lattes"))
             if lattes:
@@ -577,13 +730,15 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
                 titulo = f'<a href="{e(url)}"{fora(url)}>{titulo}</a>'
             tag = "" if o.get("situacao") == "concluida" else \
                 '<span class="vp-tag">em andamento</span>'
-            linha_titulo = f'<p class="vp-autores">{titulo}</p>' if titulo else ""
+            linha_titulo = f'<p class="vp-tese">{titulo}</p>' if titulo else ""
+            programa = programa_curto(o.get("programa"), perfil.get("instituicao"))
+            linha_programa = f'<p class="vp-veiculo">{e(programa)}</p>' if programa else ""
             linhas.append(f"""<li class="vp-item">
 <div class="vp-ano">{ano_txt}</div>
 <div>
 <p class="vp-item-titulo">{nome}{tag}</p>
 {linha_titulo}
-<p class="vp-veiculo">{e(o.get("programa"))}</p>
+{linha_programa}
 </div>
 </li>""")
         # Pos-doutorado nao e orientacao: o pesquisador ja e doutor, e o
@@ -593,23 +748,31 @@ def pagina_orientacoes(perfil, orientacoes) -> str:
                 return "supervisão" if n == 1 else "supervisões"
             return "orientação" if n == 1 else "orientações"
 
-        secoes.append(f"""<div style="margin-top:44px">
-<span class="vp-kicker">{e(ROTULO_NIVEL.get(nivel, nivel.title()))}</span>
+        rotulo = ROTULO_NIVEL.get(nivel, nivel.title())
+        indice.append(f'<a href="#{e(nivel)}">{e(rotulo)} <span class="vp-qtd">{len(itens)}</span></a>')
+        secoes.append(f"""<section class="vp-grupo-nivel" id="{e(nivel)}">
+<span class="vp-kicker">{e(rotulo)}</span>
 <h2>{len(itens)} {rotulo_qtd(nivel, len(itens))}</h2>
 <ul class="vp-lista" style="margin-top:20px">{"".join(linhas)}</ul>
-</div>""")
+</section>""")
 
-    lead = "Teses, dissertações, iniciações científicas e trabalhos de conclusão de curso, e as supervisões de pós-doutorado."
+    lead = ("Teses, dissertações, iniciações científicas e trabalhos de conclusão "
+            "de curso, e as supervisões de pós-doutorado. Salvo indicação, todas "
+            f"na {perfil.get('instituicao')}.")
     return cabecalho_pagina("Formação", "Orientações", lead) + \
-        f'<div class="vp-wrap vp-secao">{"".join(secoes)}</div>'
+        f"""<div class="vp-wrap vp-secao">
+<nav class="vp-anos vp-indice" aria-label="Ir para o nível">{"".join(indice)}</nav>
+{"".join(secoes)}
+</div>"""
 
 
 def pagina_projetos(perfil, projetos) -> str:
     github = perfil.get("ids", {}).get("github", "")
 
     def cartao_projeto(p) -> str:
+        periodo = str(p.get("periodo") or "").strip()
         meta = " · ".join(x for x in [e(p.get("agencia")), e(p.get("processo")),
-                                      e(p.get("periodo"))] if x)
+                                      e(periodo)] if x)
         tag = "" if p.get("situacao") == "concluido" else \
             '<span class="vp-tag">em andamento</span>'
         resumo = f'<p style="margin-top:10px">{e(p.get("resumo"))}</p>' if p.get("resumo") else ""
@@ -641,7 +804,7 @@ def pagina_projetos(perfil, projetos) -> str:
             links.append(f'<a class="vp-ext" href="{e(c["url"])}"{fora(c["url"])}>site</a>')
         if repo and github:
             links.append(f'<a class="vp-ext" href="https://github.com/{e(github)}/{e(repo)}"'
-                         f' target="_blank" rel="noopener noreferrer">codigo</a>')
+                         f' target="_blank" rel="noopener noreferrer">código</a>')
         bloco = f'<div class="vp-links">{"".join(links)}</div>' if links else ""
         cartoes_codigo.append(f"""<div class="vp-card">
 <h3>{e(c.get("nome"))}</h3>
@@ -718,8 +881,6 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
-    endereco = "\n".join(str(l) for l in (perfil.get("endereco") or []))
-
     return cabecalho_pagina(
         "Grupo de pesquisa",
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
@@ -731,8 +892,8 @@ def pagina_nerd(perfil, equipe) -> str:
 <span class="vp-kicker">O núcleo</span>
 <h2>De onde vem e o que faz</h2>
 <div style="margin-top:18px">{paragrafos(nucleo.get("texto"))}</div>
-<figure style="margin:26px 0 0">
-<img src="nerd_diagrama_venn.png" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
+<figure class="vp-figura">
+<img src="nerd_diagrama_venn.webp" width="447" height="460" loading="lazy" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
 <figcaption class="vp-fraco" style="margin-top:8px">As três dimensões que o núcleo cruza.</figcaption>
 </figure>
 {site_nucleo}
@@ -752,13 +913,36 @@ def pagina_nerd(perfil, equipe) -> str:
 <h2>{len(cartoes)} integrantes</h2>
 <div class="vp-grade-3" style="margin-top:28px">{"".join(cartoes)}</div>
 </div>
-</div>
-
-<div class="vp-wrap vp-secao">
-<span class="vp-kicker">Onde</span>
-<h2>Localização</h2>
-<p class="vp-fraco" style="white-space:pre-line; margin-top:14px">{e(endereco)}</p>
 </div>"""
+
+
+TIPO_LD = {"artigo": "ScholarlyArticle", "capitulo": "Chapter", "livro": "Book",
+           "evento": "ScholarlyArticle", "preprint": "ScholarlyArticle",
+           "dados": "Dataset", "relatorio": "Article"}
+
+
+def publicacoes_ld(perfil: dict, pubs: list) -> dict:
+    """Lista schema.org das publicacoes, para buscadores academicos."""
+    autor = {"@type": "Person", "name": perfil.get("nome")}
+    if perfil.get("site_url"):
+        autor["url"] = str(perfil["site_url"]).rstrip("/") + "/"
+    obras = []
+    for i, p in enumerate(pubs, 1):
+        obra = {"@type": TIPO_LD.get(p.get("tipo") or "artigo", "CreativeWork"),
+                "name": p.get("titulo"), "author": autor}
+        if p.get("ano"):
+            obra["datePublished"] = str(p["ano"])
+        if p.get("veiculo"):
+            obra["isPartOf"] = {"@type": "CreativeWork", "name": p["veiculo"]}
+        doi = str(p.get("doi") or "").strip().replace("https://doi.org/", "")
+        if doi:
+            obra["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": doi}
+            obra["url"] = f"https://doi.org/{doi}"
+        elif p.get("url"):
+            obra["url"] = p["url"]
+        obras.append({"@type": "ListItem", "position": i, "item": obra})
+    return {"@context": "https://schema.org", "@type": "ItemList",
+            "name": f"Publicações de {perfil.get('nome')}", "itemListElement": obras}
 
 
 # --------------------------------------------------------------------------- #
@@ -781,10 +965,12 @@ def main() -> None:
     escritos = {
         "index.html": pagina(perfil, "index.html", "Início",
                              perfil.get("resumo", ""),
-                             pagina_inicio(perfil, pubs, projetos, equipe)),
+                             pagina_inicio(perfil, pubs, projetos, equipe),
+                             dados_ld=json_ld(pessoa_ld(perfil))),
         "publicacoes.html": pagina(perfil, "publicacoes.html", "Publicações",
                                    f"Publicações de {perfil.get('nome')}, com DOI e link.",
-                                   pagina_publicacoes(perfil, pubs), SCRIPT_FILTRO),
+                                   pagina_publicacoes(perfil, pubs), SCRIPT_FILTRO,
+                                   dados_ld=json_ld(publicacoes_ld(perfil, pubs))),
         "orientacoes.html": pagina(perfil, "orientacoes.html", "Orientações",
                                    f"Orientações de {perfil.get('nome')}.",
                                    pagina_orientacoes(perfil, orientacoes)),
