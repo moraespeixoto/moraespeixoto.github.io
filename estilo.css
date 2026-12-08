@@ -31,14 +31,19 @@
      abaixo dos 4,5:1 da WCAG AA. Ele continua sendo a cor de acento em bordas,
      filetes e no anel de foco, onde contraste de texto nao se aplica; onde ha
      LETRA entram os dois tokens abaixo, que sao o mesmo tom mais fundo. */
-  --vp-laranja-txt:    #C8480C;
-  --vp-btn-fundo:      #CF4B0C;
-  --vp-btn-fundo-alto: #A93D0A;
+  /* Revisao de contraste (dez/2026): #C8480C dava 4,25:1 sobre --vp-sup e o
+     botao ficava em 4,50:1 cravado. Um ponto mais fundos: 5,16 e 5,46. */
+  --vp-laranja-txt:    #B23F0A;
+  --vp-btn-fundo:      #B8430B;
+  --vp-btn-fundo-alto: #97360A;
   --vp-btn-ink:        #FFFFFF;
   --vp-sobre-teal:     #FFFFFF;
 
   --vp-fonte: "Source Sans 3", "Source Sans Pro", -apple-system,
               BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Serifa so nos titulos (nome, secoes, titulos de obra): o texto corrido
+     continua na Source Sans 3. */
+  --vp-serifa: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
   --vp-mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
               Menlo, Consolas, monospace;
 }
@@ -123,6 +128,7 @@ h1, h2, h3, h4 {
   margin: 0;
   line-height: 1.15;
 }
+h1, h2 { font-family: var(--vp-serifa); font-weight: 600; letter-spacing: -0.01em; }
 h1 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.08; }
 h2 { font-size: clamp(25px, 2.4vw, 33px); max-width: 22em; }
 h3 { font-size: 20px; }
@@ -132,13 +138,25 @@ p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
 a { color: var(--vp-teal-esc); text-decoration: none; }
-a:hover, a:focus-visible { color: var(--vp-laranja-txt); text-decoration: underline; }
+a:hover { color: var(--vp-laranja-txt); text-decoration: underline; }
+/* O foco de teclado sublinha e ganha o anel, mas NAO troca a cor: trocar
+   pintava o texto do botao laranja de laranja (1,05:1, ilegivel). */
+a:focus-visible { text-decoration: underline; }
 
 code, kbd { font-family: var(--vp-mono); font-size: 0.9em; }
 
 img { max-width: 100%; height: auto; }
 
 :focus-visible { outline: 2px solid var(--vp-laranja); outline-offset: 2px; }
+
+/* Atalho de teclado para pular a navegacao: so aparece quando recebe foco. */
+.vp-pular {
+  position: absolute; left: 12px; top: -60px; z-index: 50;
+  background: var(--vp-card); color: var(--vp-teal-esc);
+  border: 2px solid var(--vp-laranja); border-radius: 8px;
+  padding: 8px 14px; font-weight: 600;
+}
+.vp-pular:focus { top: 10px; }
 
 /* --- estrutura ------------------------------------------------------------ */
 
@@ -195,7 +213,7 @@ img { max-width: 100%; height: auto; }
   margin-right: auto;
   font-size: 17px;
 }
-.vp-marca:hover { color: var(--vp-teal); text-decoration: none; }
+.vp-marca:hover { color: var(--vp-teal-esc); text-decoration: none; }
 .vp-nav a.vp-link {
   color: var(--vp-texto);
   font-size: 15.5px;
@@ -203,7 +221,8 @@ img { max-width: 100%; height: auto; }
   padding: 6px 0;
   border-bottom: 2px solid transparent;
 }
-.vp-nav a.vp-link:hover { color: var(--vp-teal); text-decoration: none; }
+.vp-nav-links { display: flex; align-items: center; gap: 18px; }
+.vp-nav a.vp-link:hover { color: var(--vp-teal-esc); text-decoration: none; }
 .vp-nav a.vp-link[aria-current="page"] {
   color: var(--vp-tinta);
   border-bottom-color: var(--vp-laranja);
@@ -216,10 +235,11 @@ img { max-width: 100%; height: auto; }
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  padding: 3px 12px;
+  padding: 4px 13px;
+  min-height: 32px;
   line-height: 1.5;
 }
-.vp-tema:hover { color: var(--vp-teal); border-color: var(--vp-teal); }
+.vp-tema:hover { color: var(--vp-teal-esc); border-color: var(--vp-teal); }
 
 /* --- hero ----------------------------------------------------------------- */
 
@@ -295,7 +315,9 @@ img { max-width: 100%; height: auto; }
 .vp-btn-laranja { background: var(--vp-btn-fundo); color: var(--vp-btn-ink); }
 .vp-btn-laranja:hover { background: var(--vp-btn-fundo-alto); color: var(--vp-btn-ink); }
 .vp-btn-claro { background: var(--vp-card); color: var(--vp-teal-esc); border-color: var(--vp-borda2); }
-.vp-btn-claro:hover { border-color: var(--vp-teal); color: var(--vp-teal); }
+.vp-btn-claro:hover { border-color: var(--vp-teal); color: var(--vp-laranja-txt); }
+/* O foco generico de link nao muda a cor; aqui a regra so fixa a tinta. */
+.vp-btn-laranja:focus-visible { color: var(--vp-btn-ink); }
 .vp-btn-nu { color: var(--vp-teal-esc); }
 .vp-btn-nu:hover { color: var(--vp-laranja-txt); }
 
@@ -312,13 +334,26 @@ img { max-width: 100%; height: auto; }
   color: var(--vp-texto);
   background: var(--vp-card);
 }
-.vp-perfis a:hover { border-color: var(--vp-teal); color: var(--vp-teal); text-decoration: none; }
+.vp-perfis a:hover { border-color: var(--vp-teal); color: var(--vp-teal-esc); text-decoration: none; }
 
 /* --- grades e cartoes ----------------------------------------------------- */
 
 .vp-grade-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
 .vp-grade-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
 .vp-grade-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+/* Cinco cartoes: tres em cima, dois mais largos embaixo, sem buraco. */
+.vp-grade-5 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; }
+.vp-grade-5 > * { grid-column: span 2; }
+.vp-grade-5 > :nth-child(n+4) { grid-column: span 3; }
+
+/* Diagrama do NERD: ilustracao de fundo claro, entao ganha moldura de cartao
+   e cantos arredondados — no tema escuro deixa de ser um quadrado solto. */
+.vp-figura { margin: 26px 0 0; }
+.vp-figura img {
+  display: block; border-radius: 12px;
+  border: 1px solid var(--vp-borda); background: var(--vp-card);
+  padding: 10px; max-width: 420px; width: 100%;
+}
 
 .vp-card {
   background: var(--vp-card);
@@ -345,8 +380,35 @@ img { max-width: 100%; height: auto; }
   font-weight: 600;
   padding: 5px 15px;
 }
-.vp-filtro:hover { border-color: var(--vp-teal); color: var(--vp-teal); }
-.vp-filtro[aria-pressed="true"] { background: var(--vp-teal); border-color: var(--vp-teal); color: var(--vp-sobre-teal); }
+.vp-filtro:hover { border-color: var(--vp-teal); color: var(--vp-teal-esc); }
+/* Fundo --vp-teal-esc: branco sobre --vp-teal dava 4,08:1; aqui 6,17:1. */
+.vp-filtro[aria-pressed="true"] { background: var(--vp-teal-esc); border-color: var(--vp-teal-esc); color: var(--vp-sobre-teal); }
+.vp-qtd { font-family: var(--vp-mono); font-size: 12px; font-weight: 500; opacity: 0.8; margin-left: 2px; }
+
+/* Busca, filtros e indice de anos ficam juntos no topo da lista. */
+.vp-ferramentas { margin: 6px 0 12px; }
+.vp-busca-rotulo { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-teal-esc); margin-bottom: 6px; }
+.vp-busca {
+  width: 100%; max-width: 520px;
+  font: inherit; font-size: 16px;
+  color: var(--vp-tinta); background: var(--vp-card);
+  border: 1px solid var(--vp-borda2); border-radius: 8px;
+  padding: 9px 14px;
+}
+.vp-busca:focus { border-color: var(--vp-teal); }
+.vp-busca::placeholder { color: var(--vp-fraco); }
+.vp-anos { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; font-family: var(--vp-mono); font-size: 14px; }
+.vp-anos a { padding: 3px 0; }
+.vp-resultado { margin: 12px 0 0; font-size: 15px; color: var(--vp-fraco); min-height: 1px; }
+.vp-resultado:empty { margin: 0; }
+
+.vp-grupo-ano { scroll-margin-top: 76px; }
+.vp-ano-titulo {
+  font-family: var(--vp-mono); font-weight: 500; font-size: 22px; letter-spacing: 0;
+  color: var(--vp-teal-esc);
+  margin: 40px 0 4px; padding-bottom: 6px;
+}
+.vp-grupo-ano .vp-lista .vp-item:first-child { border-top-color: var(--vp-borda2); }
 
 .vp-lista { list-style: none; margin: 0; padding: 0; }
 .vp-item {
@@ -365,7 +427,14 @@ img { max-width: 100%; height: auto; }
   color: var(--vp-teal-esc);
   padding-top: 2px;
 }
-.vp-item-titulo { font-size: 18px; font-weight: 700; color: var(--vp-tinta); margin: 0 0 4px; line-height: 1.3; }
+.vp-item-titulo { font-family: var(--vp-serifa); font-size: 19px; font-weight: 600; color: var(--vp-tinta); margin: 0 0 4px; line-height: 1.3; }
+.vp-item-sem-ano { grid-template-columns: minmax(0, 1fr); }
+.vp-autores strong { color: var(--vp-tinta); font-weight: 600; }
+/* Titulo do trabalho orientado: sob o nome, em italico discreto. */
+.vp-tese { font-size: 15.5px; color: var(--vp-texto); margin: 0 0 2px; font-style: italic; }
+.vp-grupo-nivel { scroll-margin-top: 76px; }
+.vp-grupo-nivel + .vp-grupo-nivel { margin-top: 56px; }
+.vp-indice { margin: 0 0 36px; font-family: var(--vp-fonte); font-size: 15.5px; font-weight: 600; gap: 6px 22px; }
 .vp-item-titulo a { color: inherit; }
 .vp-item-titulo a:hover { color: var(--vp-laranja-txt); }
 .vp-autores { font-size: 15px; color: var(--vp-texto); margin: 0 0 2px; }
@@ -437,7 +506,8 @@ img { max-width: 100%; height: auto; }
 .vp-membro h3 { font-size: 17px; margin-bottom: 2px; }
 .vp-membro .vp-papel { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--vp-teal-esc); }
 .vp-membro .vp-vinculo { font-size: 14.5px; color: var(--vp-fraco); margin: 8px 0 0; white-space: pre-line; line-height: 1.45; }
-.vp-membro .vp-contato { margin-top: 10px; font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 10px; }
+.vp-membro .vp-contato { margin-top: 8px; font-size: 13.5px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.vp-membro .vp-contato a { padding: 3px 0; }
 
 /* --- caixa de codigo ------------------------------------------------------ */
 
@@ -467,7 +537,8 @@ img { max-width: 100%; height: auto; }
 .vp-rodape-titulo { margin: 0 0 8px; font-size: 13px; font-weight: 700; line-height: 1.15; letter-spacing: 0.09em; text-transform: uppercase; color: var(--vp-teal-esc); }
 .vp-rodape p { margin: 0; white-space: pre-line; line-height: 1.55; }
 .vp-rodape ul { list-style: none; margin: 0; padding: 0; }
-.vp-rodape li { margin-bottom: 3px; }
+.vp-rodape li { margin-bottom: 6px; }
+.vp-rodape li a { display: inline-block; padding: 2px 0; }
 .vp-rodape-fim { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--vp-borda); font-size: 13.5px; }
 
 /* --- responsivo ----------------------------------------------------------- */
@@ -476,6 +547,9 @@ img { max-width: 100%; height: auto; }
   .vp-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 46px; }
   .vp-grade-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vp-grade-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vp-grade-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vp-grade-5 > *, .vp-grade-5 > :nth-child(n+4) { grid-column: auto; }
+  .vp-grade-5 > :first-child { grid-column: 1 / -1; }
   .vp-rodape-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -488,14 +562,28 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .vp-secao { padding-top: 42px; padding-bottom: 42px; }
-  .vp-grade-2, .vp-grade-3, .vp-grade-4 { grid-template-columns: minmax(0, 1fr); }
+  .vp-grade-2, .vp-grade-3, .vp-grade-4, .vp-grade-5 { grid-template-columns: minmax(0, 1fr); }
+  .vp-grade-5 > :first-child { grid-column: auto; }
   .vp-item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .vp-ano { padding-top: 0; }
-  .vp-nav-int { min-height: 0; padding-top: 10px; padding-bottom: 10px; gap: 12px; }
-  .vp-marca { width: 100%; margin-right: 0; }
+  /* No celular a barra deixa de ser fixa (fixa e em tres linhas, ocupava 18%
+     da tela durante toda a rolagem) e cabe em duas linhas: marca e tema em
+     cima, links embaixo, rolando de lado quando nao cabem. */
+  .vp-nav { position: static; }
+  .vp-nav-int { min-height: 0; padding-top: 8px; padding-bottom: 0; gap: 0 12px; flex-wrap: wrap; }
+  .vp-marca { margin-right: auto; }
+  .vp-tema { order: 2; }
+  .vp-nav-links {
+    order: 3; width: 100%; gap: 12px;
+    overflow-x: auto; white-space: nowrap; scrollbar-width: none;
+    padding: 4px 0 2px;
+  }
+  .vp-nav-links::-webkit-scrollbar { display: none; }
+  .vp-nav a.vp-link { font-size: 14.5px; }
+  .vp-grupo-ano, .vp-grupo-nivel { scroll-margin-top: 12px; }
 }
 
 @media print {
-  .vp-nav, .vp-filtros, .vp-cta, .vp-tema { display: none !important; }
+  .vp-nav, .vp-filtros, .vp-cta, .vp-tema, .vp-ferramentas, .vp-indice, .vp-pular { display: none !important; }
   body { background: #fff; font-size: 12pt; }
 }
