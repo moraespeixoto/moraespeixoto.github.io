@@ -452,7 +452,7 @@ publicacoes:
 - tipo: capitulo
   ano: 2022
   titulo: 'O ocaso Fluminense: partidos e competição eleitoral no Rio de Janeiro'
-  autores: PEIXOTO, VITOR
+  autores: PEIXOTO, Vitor
   veiculo: Sistemas Partidários, Partidos e Eleições 1998 - 2018
   detalhe: ''
   doi: ''
@@ -463,6 +463,41 @@ publicacoes:
   editora: Ed. da PUC Goiás
   cidade: Goiânia
   isbn: '9786589488002'
+  pagina: peixoto-2022-ocaso-fluminense
+  palavras_chave:
+  - Rio de Janeiro
+  - sistema partidário
+  - competição eleitoral
+  - volatilidade eleitoral
+  - ALERJ
+  - abstenção
+  resumo: 'O capítulo descreve a competição partidária no estado do Rio de Janeiro entre 1998 e 2018 com
+    os principais indicadores da ciência política: comparecimento e abstenção, votos brancos e nulos,
+    volatilidade eleitoral, número efetivo de partidos, desproporcionalidade e fragmentação da Assembleia
+    Legislativa (ALERJ). O caso fluminense chama a atenção pela fraqueza do PT e do PSDB, que organizaram
+    a disputa nacional depois de 1988, pela alta competitividade nas eleições para a ALERJ e pela circulação
+    dos partidos no governo do estado. O comparecimento caiu desde 2002 até cerca de 76% em 2018, e os
+    votos nulos para governador cresceram de forma contínua no período. A volatilidade é moderada nas
+    eleições proporcionais (entre 25% e 35%) e alta nas eleições para governador (entre 50% e 75%), movida
+    pelas migrações partidárias e pela circulação das elites. A distribuição de cadeiras é bastante proporcional,
+    com desproporcionalidade em torno de 10% na ALERJ e 15% na Câmara dos Deputados. O capítulo conclui
+    que a crise política do estado não nasce da lógica do sistema partidário: os sinais de fadiga e a
+    hiperfragmentação também aparecem em outras unidades da federação. Sua origem está em fatores exógenos,
+    como a queda dos royalties do petróleo, a crise fiscal e a ação da Lava-Jato, que desarticulou a aliança
+    entre PMDB e PT e abriu espaço para outsiders levados pelo bolsonarismo.'
+  resumo_en: 'This chapter describes party competition in the state of Rio de Janeiro from 1998 to 2018
+    using the standard indicators of political science: turnout and abstention, blank and invalid votes,
+    electoral volatility, the effective number of parties, disproportionality and the fragmentation of
+    the State Legislative Assembly (ALERJ). Rio stands out for the weakness of PT and PSDB, the parties
+    that structured national competition after 1988, for highly competitive ALERJ elections, and for the
+    rotation of parties in the state government. Turnout fell from 2002 onwards to about 76% in 2018,
+    and invalid votes for governor rose steadily. Volatility is moderate in proportional elections (25%
+    to 35%) and high in gubernatorial races (50% to 75%), driven by party switching and elite rotation.
+    Seat allocation is largely proportional, with disproportionality of about 10% for ALERJ and 15% for
+    the Chamber of Deputies. The chapter concludes that the state''s political crisis does not stem from
+    the logic of its party system, since signs of fatigue and hyper-fragmentation are also found in other
+    states. Its roots are exogenous: the fall in oil royalties, the fiscal crisis and the Lava-Jato investigations,
+    which dismantled the PMDB–PT alliance and opened the way for outsiders carried by bolsonarismo.'
 - tipo: artigo
   ano: 2022
   titulo: Participação e avaliação de projetos de Educação Ambiental nos municípios limítrofes à bacia
