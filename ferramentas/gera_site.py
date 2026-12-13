@@ -983,6 +983,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     autores_cit = [_autor_citacao(a) for a in autores]
     paginas = re.search(r"p\.\s*(\d+)\s*-\s*(\d+)", str(pub.get("detalhe") or ""))
     numero = re.search(r"n\.\s*(\w+)", str(pub.get("detalhe") or ""))
+    volume = re.search(r"\bv\.\s*(\w+)", str(pub.get("detalhe") or ""))
     pdf = str(pub.get("pdf") or "").strip()
     pdf_abs = "" if not pdf else (pdf if pdf.startswith("http") or not base else f"{base}/{pdf}")
     endereco = f"{base}/{pub['pagina']}.html" if base else ""
@@ -998,6 +999,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
               livro if capitulo else (pub.get("periodico") or pub.get("veiculo"))),
              ("citation_isbn", pub.get("isbn") or ""),
              ("citation_publisher", pub.get("editora") or ""),
+             ("citation_volume", volume.group(1) if volume else ""),
              ("citation_issue", numero.group(1) if numero else ""),
              ("citation_firstpage", paginas.group(1) if paginas else ""),
              ("citation_lastpage", paginas.group(2) if paginas else ""),
@@ -1019,8 +1021,12 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
                        if capitulo else
                        {"@type": "PublicationIssue",
                         "issueNumber": numero.group(1) if numero else None,
-                        "isPartOf": {"@type": "Periodical",
-                                     "name": pub.get("periodico") or pub.get("veiculo")}})}
+                        "isPartOf": {"@type": "PublicationVolume",
+                                     "volumeNumber": volume.group(1) if volume else None,
+                                     "isPartOf": {"@type": "Periodical",
+                                     "name": pub.get("periodico") or pub.get("veiculo")}}})}
+    if not capitulo and not volume:
+        ld["isPartOf"]["isPartOf"] = ld["isPartOf"]["isPartOf"]["isPartOf"]
     if paginas:
         ld["pageStart"], ld["pageEnd"] = paginas.group(1), paginas.group(2)
     if doi:
@@ -1056,6 +1062,8 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
         cit += "."
     else:
         cit += f". {e(pub.get('titulo'))}. <em>{e(pub.get('periodico') or pub.get('veiculo'))}</em>"
+        if volume:
+            cit += f", v. {e(volume.group(1))}"
         if numero:
             cit += f", n. {e(numero.group(1))}"
         if paginas:
