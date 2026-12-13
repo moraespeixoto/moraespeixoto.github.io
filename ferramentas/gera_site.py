@@ -348,6 +348,10 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
                        if arquivo == "index.html" and perfil.get("titulo_aba")
                        else nome if arquivo == "index.html" else f"{titulo} · {nome}")
     base = str(perfil.get("site_url") or "").rstrip("/")
+    # Codigo do Google Search Console (campo google_verificacao em perfil.yml).
+    cod = str(perfil.get("google_verificacao") or "").strip()
+    verificacao = (f'<meta name="google-site-verification" content="{e(cod)}">'
+                   if cod and arquivo == "index.html" else "")
     canonical = ""
     if base:
         endereco = base + "/" + ("" if arquivo == "index.html" else arquivo)
@@ -366,6 +370,7 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 <title>{e(titulo_completo)}</title>
 <meta name="description" content="{e(descricao)}">
 <meta name="author" content="{e(nome)}">
+{verificacao}
 <meta property="og:title" content="{e(titulo_completo)}">
 <meta property="og:description" content="{e(descricao)}">
 <meta property="og:type" content="{"profile" if arquivo == "index.html" else "website"}">
@@ -944,6 +949,26 @@ def publicacoes_ld(perfil: dict, pubs: list) -> dict:
 # montagem
 # --------------------------------------------------------------------------- #
 
+def escreve_robots_sitemap(perfil: dict) -> None:
+    """robots.txt libera tudo e aponta o sitemap; o sitemap lista as cinco
+    paginas. Ambos saem de site_url em perfil.yml; sem ele, nao ha o que
+    escrever (o sitemap exige endereco absoluto)."""
+    base = str(perfil.get("site_url") or "").rstrip("/")
+    if not base:
+        return
+    (SAIDA / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    hoje = date.today().isoformat()
+    urls = "".join(
+        f"  <url>\n    <loc>{html.escape(base + '/' + ('' if arq == 'index.html' else arq))}</loc>\n"
+        f"    <lastmod>{hoje}</lastmod>\n  </url>\n"
+        for arq, _ in PAGINAS)
+    (SAIDA / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}</urlset>\n", encoding="utf-8")
+
+
 def main() -> None:
     perfil = ler("perfil.yml")
     pubs_raw = ler("publicacoes.yml").get("publicacoes") or []
@@ -987,6 +1012,7 @@ def main() -> None:
         elif ativo.is_dir():  # ativos/fotos/ e afins
             shutil.copytree(ativo, SAIDA / ativo.name, dirs_exist_ok=True)
     (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
+    escreve_robots_sitemap(perfil)
 
     ocultos_pub = len(pubs_raw) - len(pubs)
     ocultos_ori = len(orientacoes_raw) - len(orientacoes)

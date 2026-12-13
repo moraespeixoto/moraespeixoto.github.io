@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moraespeixoto.github.io/sitemap.xml
