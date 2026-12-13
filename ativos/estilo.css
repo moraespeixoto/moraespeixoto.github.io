@@ -593,5 +593,6 @@ img { max-width: 100%; height: auto; }
 .vp-artigo h2 { margin-top: 28px; }
 .vp-artigo-citacao { padding: 14px 16px; border-left: 3px solid var(--vp-teal-esc); background: var(--vp-fundo-alt, rgba(0,0,0,.03)); font-size: 15.5px; }
 .vp-artigo-chaves { font-size: 15px; }
+.vp-artigo-resumo p { text-align: justify; hyphens: auto; }
 .vp-hero .vp-links { align-items: center; gap: 12px; }
 .vp-artigo-nota { margin-top: 24px; font-size: 15px; color: var(--vp-fraco); }
