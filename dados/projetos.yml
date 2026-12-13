@@ -341,4 +341,9 @@ extensao:
   resumo: Curso pré-vestibular gratuito, criado em 1995 por estudantes da UENF e mantido por voluntários,
     que prepara estudantes de baixa renda das regiões Norte e Noroeste Fluminense para o vestibular. Coordeno
     o projeto desde 2020. São 90 vagas por turma, disputadas por 600 a 1.000 inscritos a cada seleção.
+  links:
+  - rotulo: Instagram
+    url: https://www.instagram.com/prevestuenf/
+  - rotulo: Página na UENF
+    url: https://uenf.br/extensao/cursos-e-eventos/pre-vest-uenf/
   publicar: true

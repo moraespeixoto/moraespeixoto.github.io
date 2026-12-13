@@ -8,6 +8,67 @@
 publicacoes:
 - tipo: preprint
   ano: 2026
+  titulo: 'Erosão pela Demanda: Bolsonarismo e o Colapso da Cobertura Vacinal Infantil no Brasil'
+  autores: PEIXOTO, Vitor de Moraes; LEITE, Davi Athaydes
+  veiculo: SciELO Preprints
+  detalhe: ''
+  doi: 10.1590/scielopreprints.16738
+  url: https://doi.org/10.1590/scielopreprints.16738
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Produção científica de um programa de educação ambiental no licenciamento federal: Análise
+    bibliométrica do PEA-Pescarte'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v1
+  doi: 10.31235/osf.io/kqy2t_v1
+  url: https://doi.org/10.31235/osf.io/kqy2t_v1
+  fonte: manual
+  publicar: true
+- tipo: artigo
+  ano: 2025
+  titulo: Uma luta, várias frentes
+  autores: VIANNA, Marcelo; BASTOS, Gisele Braga; PEIXOTO, Vitor de Moraes
+  veiculo: 'Terceiro Milênio: Revista Crítica de Sociologia e Política'
+  detalhe: v. 28, p. 13-29
+  doi: 10.59901/2358-6516/v28n1a1
+  url: https://doi.org/10.59901/2358-6516/v28n1a1
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2024
+  titulo: Desigualdade de gênero no acesso ao Seguro Defeso entre pescadores artesanais
+  autores: PEIXOTO, Vitor de Moraes; OLIVEIRA, Bruna Gomes de; LEITE, Davi Athaydes
+  veiculo: SciELO Preprints
+  detalhe: ''
+  doi: 10.1590/scielopreprints.9126
+  url: https://doi.org/10.1590/scielopreprints.9126
+  fonte: manual
+  publicar: true
+- tipo: evento
+  ano: 2012
+  titulo: 'Impacto dos gastos de campanhas nas eleições legislativas de 2010: uma análise quantitativa'
+  autores: PEIXOTO, Vitor
+  veiculo: 8º Encontro da Associação Brasileira de Ciência Política (ABCP)
+  detalhe: ''
+  doi: ''
+  url: ''
+  fonte: manual
+  publicar: true
+- tipo: artigo
+  ano: 2007
+  titulo: As bases municipais da votação de Lula em 2006
+  autores: NICOLAU, Jairo; PEIXOTO, Vitor
+  veiculo: Cadernos do Fórum Nacional (Instituto Nacional de Altos Estudos)
+  detalhe: n. 6, p. 15-25
+  doi: 10.5281/zenodo.22648683
+  url: https://doi.org/10.5281/zenodo.22648683
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
   titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
   autores: PEIXOTO, Vitor de Moraes
   veiculo: SocArXiv
@@ -155,7 +216,7 @@ publicacoes:
   publicar: true
 - tipo: artigo
   ano: 2024
-  titulo: Governaça Eleitoral e sua credibilidade
+  titulo: 'Governança eleitoral e sua credibilidade institucional: uma análise do caso brasileiro'
   autores: CRESPO, RALPH ANDRE; PEIXOTO, VÍTOR
   veiculo: Revista direitos fundamentais & democracia (UniBrasil)
   detalhe: v. 29, p. 114-141

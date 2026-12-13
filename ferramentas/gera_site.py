@@ -778,10 +778,16 @@ def pagina_projetos(perfil, projetos) -> str:
         # Sem agencia nem processo o <p> saia vazio e deixava um degrau entre o
         # titulo e o resumo — visivel so no cartao que nao tem financiamento.
         linha_meta = f'<p class="vp-fraco">{meta}</p>' if meta else ""
+        # `links:` em projetos.yml: lista de {rotulo, url}, como botoes no pe.
+        links = "".join(
+            f'<a class="vp-ext" href="{e(l.get("url"))}"{fora(l.get("url"))}>{e(l.get("rotulo"))}</a>'
+            for l in (p.get("links") or []) if l.get("url"))
+        bloco_links = f'<div class="vp-links">{links}</div>' if links else ""
         return f"""<div class="vp-card vp-card-teal">
 <h3>{e(p.get("titulo"))}{tag}</h3>
 {linha_meta}
 {resumo}
+{bloco_links}
 </div>"""
 
     cartoes_pesquisa = [cartao_projeto(p) for p in publicaveis(projetos.get("pesquisa"))]
