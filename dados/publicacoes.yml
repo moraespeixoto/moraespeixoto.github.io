@@ -1659,13 +1659,28 @@ publicacoes:
 - tipo: evento
   ano: 2007
   titulo: 'Uma Disputa em Três Tempos: Análise das Bases Municipais das Eleições Presidenciais de 2006'
-  autores: NICOLAU, Jairo M.; PEIXOTO, VITOR
+  autores: NICOLAU, Jairo M.; PEIXOTO, Vitor
   veiculo: 31 Encontro Anual da ANPOCS
-  detalhe: ''
+  detalhe: p. 1-24
   doi: ''
-  url: http://201.48.149.89/anpocs/arquivos/15_10_2007_10_46_27.pdf
+  url: ''
   fonte: lattes
   publicar: true
+  pagina: nicolau-peixoto-2007-disputa-tres-tempos
+  pdf: pdf/NICOLAU-PEIXOTO-2007-disputa-tres-tempos-eleicoes-2006.pdf
+  resumo: >
+    O artigo analisa a variação da votação entre os municípios brasileiros nas
+    eleições presidenciais de 2006, examinando se o voto dos dois principais
+    candidatos está associado às características demográficas e socioeconômicas
+    das cidades, ao partido que controla a prefeitura e aos recursos do Programa
+    Bolsa Família. Compara o padrão de 2002 com o de 2006 e identifica dois
+    padrões distintos na votação de Lula: em 2002, o desempenho melhora com os
+    indicadores sociais; em 2006, a votação é maior nos municípios com menor
+    desenvolvimento social, com forte clivagem regional (Nordeste e Norte), e
+    Lula perde nos dois turnos na Região Sul. Os resultados indicam que o grau
+    de desenvolvimento social, os valores do Bolsa Família e a região do
+    município explicam parte importante da variação dos votos na disputa
+    presidencial.
 - tipo: evento
   ano: 2006
   titulo: 'Inovação institucional e processo de decisório: a gênese da ANATEL, ANEEL e ANP'
