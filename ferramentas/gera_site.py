@@ -981,6 +981,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     paginas = re.search(r"p\.\s*(\d+)\s*-\s*(\d+)", str(pub.get("detalhe") or ""))
     numero = re.search(r"n\.\s*(\w+)", str(pub.get("detalhe") or ""))
     pdf = str(pub.get("pdf") or "").strip()
+    pdf_abs = pdf if pdf.startswith("http") or not base else f"{base}/{pdf}"
     endereco = f"{base}/{pub['pagina']}.html" if base else ""
     resumo = str(pub.get("resumo") or "").strip()
     chaves = pub.get("palavras_chave") or []
@@ -994,7 +995,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
              ("citation_firstpage", paginas.group(1) if paginas else ""),
              ("citation_lastpage", paginas.group(2) if paginas else ""),
              ("citation_doi", doi),
-             ("citation_pdf_url", pdf),
+             ("citation_pdf_url", pdf_abs),
              ("citation_abstract_html_url", endereco),
              ("citation_language", pub.get("idioma") or "pt")]
     meta += [("citation_keywords", k) for k in chaves]
@@ -1021,7 +1022,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     if endereco:
         ld["url"] = endereco
     if pdf:
-        ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf,
+        ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf_abs,
                           "encodingFormat": "application/pdf"}
 
     # Citacao sugerida (ABNT simplificada)
@@ -1044,9 +1045,13 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     if doi:
         botoes.append(f'<a class="vp-ext" href="https://doi.org/{e(doi)}"{fora("https://doi.org/")}>doi:{e(doi)}</a>')
     resumo_html = paragrafos(resumo) if resumo else ""
+    resumo_en = str(pub.get("resumo_en") or "").strip()
+    resumo_en_html = (f'<h2>Abstract</h2>\n<div lang="en">{paragrafos(resumo_en)}</div>'
+                      if resumo_en else "")
     chaves_html = (f'<p class="vp-artigo-chaves"><strong>Palavras-chave:</strong> '
                    f'{e("; ".join(chaves))}</p>') if chaves else ""
-    nota = paragrafos(str(pub.get("nota") or "")) if pub.get("nota") else ""
+    nota = (f'<div class="vp-artigo-nota">{paragrafos(str(pub["nota"]))}</div>'
+            if pub.get("nota") else "")
     detalhe = e(pub.get("detalhe"))
     corpo = f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
@@ -1061,6 +1066,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
 <h2>Resumo</h2>
 {resumo_html}
 {chaves_html}
+{resumo_en_html}
 {nota}
 <h2>Como citar</h2>
 <p class="vp-artigo-citacao">{cit}</p>
