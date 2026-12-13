@@ -1398,14 +1398,40 @@ publicacoes:
   publicar: true
 - tipo: artigo
   ano: 2014
-  titulo: Financiamento de Campanhas nas Eleições Legislativas Brasileiras em 2010
-  autores: PEIXOTO, VITOR
+  titulo: Financiamento de campanhas nas eleições legislativas brasileiras em 2010
+  autores: PEIXOTO, Vitor
   veiculo: Em Debate (Belo Horizonte)
-  detalhe: v. 6, p. 36-54
+  detalhe: v. 6, n. 1, p. 36-54
   doi: ''
   url: http://www.opiniaopublica.ufmg.br/emdebate/EDmarco2014.pdf
   fonte: lattes
   publicar: true
+  periodico: 'Em Debate: Periódico de Opinião Pública e Conjuntura Política'
+  editora: Grupo de Pesquisa Opinião Pública, Marketing Político e Comportamento Eleitoral (UFMG)
+  pdf: pdf/PEIXOTO-2014-financiamento-campanhas-eleicoes-legislativas-2010.pdf
+  pagina: peixoto-2014-financiamento-campanhas-2010
+  palavras_chave:
+  - financiamento de campanha
+  - reforma eleitoral
+  - comportamento eleitoral
+  resumo: 'O objetivo deste paper é produzir uma análise sistemática acerca do impacto dos gastos de campanhas
+    sobre os votos nas eleições proporcionais de 2010. Tendo como unidade de análise as candidaturas individuais
+    aos cargos de Deputado Federal e Estadual (distrital), analisam-se os efeitos das variáveis que influenciam
+    os desempenhos eleitorais, tais como gênero, idade, ocupação, partido, estado civil, escolaridade
+    e, principalmente, os montantes de recursos de campanhas declarados ao TSE. Por meio da análise econométrica
+    clássica (OLS), pode-se estimar com nitidez os efeitos destas variáveis num contexto multidimensional,
+    dito de outra forma, os modelos estimados permitiram acesso ao impacto isolado das características
+    individuais dos candidatos sobre os resultados de suas campanhas: os votos.'
+  resumo_en: 'The objective of this paper is to produce a systematic analysis of the impact of campaign
+    expenses on votes in the 2010 elections. Having as unit of analysis individual candidacies for the
+    positions of Congressman and State Representative (district), it analyzes the effects of variables
+    that influence electoral performance, such as gender, age, occupation, party, marital status, education
+    and, especially, the amount of campaign resources declared to the TSE. By classical econometric analysis
+    (OLS), we can clearly evaluate the effects of these variables in a multidimensional context; in other
+    words, the estimated models allowed access to the isolated impact of individual candidate characteristics
+    on the results of their campaigns: the votes.'
+  nota: O PDF reúne a capa, o expediente e o sumário do número (Ano VI, n. 1, março de 2014) e as páginas
+    do artigo. O resumo e o abstract são os publicados no periódico.
 - tipo: jornal
   ano: 2014
   titulo: Oligarquias locais e eleições presidenciais
