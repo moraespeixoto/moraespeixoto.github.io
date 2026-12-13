@@ -1075,7 +1075,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
         botoes.append(f'<a class="vp-ext" href="https://doi.org/{e(doi)}"{fora("https://doi.org/")}>doi:{e(doi)}</a>')
     resumo_html = paragrafos(resumo) if resumo else ""
     resumo_en = str(pub.get("resumo_en") or "").strip()
-    resumo_en_html = (f'<h2>Abstract</h2>\n<div lang="en">{paragrafos(resumo_en)}</div>'
+    resumo_en_html = (f'<h2>Abstract</h2>\n<div class="vp-artigo-resumo" lang="en">{paragrafos(resumo_en)}</div>'
                       if resumo_en else "")
     chaves_html = (f'<p class="vp-artigo-chaves"><strong>Palavras-chave:</strong> '
                    f'{e("; ".join(chaves))}</p>') if chaves else ""
@@ -1103,7 +1103,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
 </div>
 <div class="vp-wrap vp-secao"><div class="vp-artigo">
 <h2>Resumo</h2>
-{resumo_html}
+<div class="vp-artigo-resumo">{resumo_html}</div>
 {chaves_html}
 {resumo_en_html}
 {nota}
