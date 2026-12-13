@@ -1,7 +1,7 @@
 # Publicacoes. Mantido pelas ferramentas de coleta; edicao a mao e preservada.
 #   python3 ferramentas/importa_lattes.py CURRICULO.xml
 #   python3 ferramentas/coleta_publicacoes.py
-# Campos: tipo (artigo|livro|capitulo|evento|preprint|dados|relatorio),
+# Campos: tipo (artigo|livro|capitulo|evento|preprint|dados|relatorio|jornal),
 # doi (so o sufixo), url, publicar (false esconde sem apagar), fonte.
 # Ver README.md. Comentarios no meio deste arquivo se perdem na proxima coleta.
 
@@ -78,19 +78,19 @@ publicacoes:
   - geografia eleitoral
   - voto municipal
   - IDH
-  resumo: 'O artigo analisa a votação de Luiz Inácio Lula da Silva nos 5.565 municípios brasileiros
-    nos dois turnos da eleição presidencial de 2006, em comparação com a de 2002. São examinadas quatro
-    dimensões da estrutura municipal: tamanho do eleitorado, região, desenvolvimento social (IDHM-Renda
-    e outros indicadores socioeconômicos) e recursos per capita do Programa Bolsa Família. Os resultados
-    revelam uma inversão do perfil da votação: em 2002, o desempenho de Lula melhorava levemente nos
-    municípios mais prósperos; em 2006, foi melhor nos municípios menores e mais pobres (r = −0,75 entre
-    IDHM-Renda e votação no primeiro turno) e naqueles que receberam mais recursos do Bolsa Família (r
-    = 0,72). Em uma regressão linear, região, IDHM-Renda e gasto per capita do Bolsa Família explicam
-    63% da variação municipal da votação no primeiro turno; mantidos constantes os demais fatores, cada
-    R$ 100 per capita do programa se associa a cerca de 3 pontos percentuais a mais de votos para Lula.'
+  resumo: 'O artigo analisa a votação de Luiz Inácio Lula da Silva nos 5.565 municípios brasileiros nos
+    dois turnos da eleição presidencial de 2006, em comparação com a de 2002. São examinadas quatro dimensões
+    da estrutura municipal: tamanho do eleitorado, região, desenvolvimento social (IDHM-Renda e outros
+    indicadores socioeconômicos) e recursos per capita do Programa Bolsa Família. Os resultados revelam
+    uma inversão do perfil da votação: em 2002, o desempenho de Lula melhorava levemente nos municípios
+    mais prósperos; em 2006, foi melhor nos municípios menores e mais pobres (r = −0,75 entre IDHM-Renda
+    e votação no primeiro turno) e naqueles que receberam mais recursos do Bolsa Família (r = 0,72). Em
+    uma regressão linear, região, IDHM-Renda e gasto per capita do Bolsa Família explicam 63% da variação
+    municipal da votação no primeiro turno; mantidos constantes os demais fatores, cada R$ 100 per capita
+    do programa se associa a cerca de 3 pontos percentuais a mais de votos para Lula.'
   resumo_en: 'This article analyses the vote for Luiz Inácio Lula da Silva across Brazil''s 5,565 municipalities
-    in both rounds of the 2006 presidential election, compared with 2002. It examines four dimensions of
-    municipal structure: electorate size, region, social development (income HDI and other socioeconomic
+    in both rounds of the 2006 presidential election, compared with 2002. It examines four dimensions
+    of municipal structure: electorate size, region, social development (income HDI and other socioeconomic
     indicators) and per capita spending of the Bolsa Família conditional cash transfer programme. The
     results reveal a reversal in the geography of Lula''s vote: in 2002 his performance was slightly better
     in more prosperous municipalities, whereas in 2006 it was strongest in smaller and poorer municipalities
@@ -99,11 +99,10 @@ publicacoes:
     explain 63% of the municipal variation in the first-round vote; holding the other factors constant,
     each additional R$ 100 per capita of the programme is associated with about 3 percentage points more
     votes for Lula.'
-  nota: 'Publicado em: VELLOSO, João Paulo dos Reis (coord.). Quem elegeu Lula? As forças e fatores
-    políticos que levaram aos 60 milhões de votos. Cadernos Fórum Nacional, n. 6. Rio de Janeiro: INAE,
-    fev. 2007. Texto apresentado no I Fórum Especial Internet (Rio de Janeiro, 25 a 29 de janeiro
-    de 2007). O volume traz também comentários de Maria Celina D''Araujo e Lucia Hippolito sobre este
-    texto.'
+  nota: 'Publicado em: VELLOSO, João Paulo dos Reis (coord.). Quem elegeu Lula? As forças e fatores políticos
+    que levaram aos 60 milhões de votos. Cadernos Fórum Nacional, n. 6. Rio de Janeiro: INAE, fev. 2007.
+    Texto apresentado no I Fórum Especial Internet (Rio de Janeiro, 25 a 29 de janeiro de 2007). O volume
+    traz também comentários de Maria Celina D''Araujo e Lucia Hippolito sobre este texto.'
 - tipo: preprint
   ano: 2026
   titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
@@ -302,6 +301,11 @@ publicacoes:
   url: https://oficinamunicipal.org.br/portfolio/principios-da-democracia-serie-cidadania-e-politica-livro-01/
   fonte: lattes
   publicar: true
+  organizadores: José Mario Brasiliense Carneiro; Gustavo Adolfo Pedrosa Daltro Santos; Raphael Borella;
+    Eder dos Santos Brito
+  editora: Konrad Adenauer Stiftung
+  cidade: São Paulo
+  isbn: '9788589739078'
 - tipo: artigo
   ano: 2023
   titulo: 'A impugnação do registro de candidatura no direito eleitoral brasileiro: uma análise para além
@@ -339,11 +343,15 @@ publicacoes:
   autores: PEIXOTO, VITOR; LEAL, J. G. R. P.; MARQUES, L. M.
   veiculo: 'Política local no estado do Rio de Janeiro: disputa partidária e comportamento político nas
     eleições municipais de 2020'
-  detalhe: p. 1-391
+  detalhe: ''
   doi: ''
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Felipe Borba e Argelina Cheibub Figueiredo
+  editora: EdUERJ
+  cidade: Rio de Janeiro
+  isbn: '9786587949727'
 - tipo: artigo
   ano: 2022
   titulo: 'Eleição proporcional em 2020: uma anÃ¡lise do desempenho feminino nos municÃ­pios brasileiros'
@@ -369,21 +377,29 @@ publicacoes:
   titulo: O novo sistema partidário eleitoral veio para ficar?
   autores: KERBAUY, M. T. M.; PEIXOTO, VITOR; MELO, P. V.; MARQUES, L. M.
   veiculo: Eleições municipais na pandemia
-  detalhe: p. 1-351
+  detalhe: ''
   doi: ''
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Antonio Lavareda e Helcimara Telles
+  editora: Editora FGV
+  cidade: Rio de Janeiro
+  isbn: '9786556521473'
 - tipo: capitulo
   ano: 2022
   titulo: 'O ocaso Fluminense: partidos e competição eleitoral no Rio de Janeiro'
   autores: PEIXOTO, VITOR
   veiculo: Sistemas Partidários, Partidos e Eleições 1998 - 2018
-  detalhe: p. 1-408
+  detalhe: ''
   doi: ''
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Denise Paiva; Pedro A. Pietrafesa
+  editora: Ed. da PUC Goiás
+  cidade: Goiânia
+  isbn: '9786589488002'
 - tipo: artigo
   ano: 2022
   titulo: Participação e avaliação de projetos de Educação Ambiental nos municípios limítrofes à bacia
@@ -554,6 +570,9 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
 - tipo: capitulo
   ano: 2019
   titulo: Análise quali-quanti e Produção de Indicadores do Projeto PEA-Pescarte
@@ -564,6 +583,11 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Márcio Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  edicao: '2'
+  isbn: '9788589479578'
 - tipo: artigo
   ano: 2019
   titulo: Análise socioeconômica e caracterização familiar dos pescadores artesanais dos municípios confrontantes
@@ -597,6 +621,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Márcio Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9788589479561'
 - tipo: artigo
   ano: 2019
   titulo: 'Capital Social e associativismo dos pescadores artesanais de municípios limítrofes à Bacia
@@ -628,6 +656,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Márcio Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9788589479554'
 - tipo: evento
   ano: 2019
   titulo: Economia e Intolerância Política no Brasil conemporâneo.
@@ -683,6 +715,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Gerson Tavares do Carmo
+  editora: Brasil Multicultural
+  cidade: Campos dos Goytacazes
+  isbn: '9788556350848'
 - tipo: evento
   ano: 2019
   titulo: O impacto das avalições sobre economia na tolerância política.
@@ -723,6 +759,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9788589479561'
 - tipo: artigo
   ano: 2019
   titulo: 'Os ministros juristas do TSE: uma análise da escolha de advogados para atuarem como ministros
@@ -745,6 +785,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Geraldo Timóteo
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9788589479561'
 - tipo: artigo
   ano: 2019
   titulo: 'Pastoral da pesca: Trajetória e desafios na organização dos/as pescadores artesanais do Brasil'
@@ -850,6 +894,7 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  isbn: '9788547317652'
 - tipo: evento
   ano: 2018
   titulo: 'Gasto por Aluno dos Municípios Brasileiros: Uma análise do Gasto Municipal com Educação e o
@@ -915,6 +960,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Nelson Lellis; Fábio Py
+  editora: Terceira Via
+  cidade: São Paulo
+  isbn: '9788593349492'
 - tipo: evento
   ano: 2018
   titulo: 'Políticas públicas de expansão no ensino superior: A correspondência entre as formações e ocupações
@@ -947,6 +996,10 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Luciana Fernandes Veiga;Ednaldo Aparecido Ribeiro;Éder Rodrigo Gimenes
+  editora: CPOP
+  cidade: Curitiba
+  isbn: '9788552992028'
 - tipo: evento
   ano: 2018
   titulo: Uma Análise Socioeconômica e Caracterização Familiar dos Pescadores Artesanais dos Municípios
@@ -1150,14 +1203,19 @@ publicacoes:
   publicar: true
 - tipo: capitulo
   ano: 2015
-  titulo: 'Sistema Político Brasileiro: uma introdução'
+  titulo: Agências reguladoras no Brasil
   autores: NUNES, Edson.; RIBEIRO, Leandro Molhano; PEIXOTO, VITOR
-  veiculo: Agencias Reguladoras no Brasil
+  veiculo: 'Sistema político brasileiro: uma introdução'
   detalhe: p. 220-236
   doi: ''
   url: http://www.kas.de/brasilien/pt/publications/41328/
   fonte: lattes
   publicar: true
+  organizadores: Lucia Avelar; Antonio Cintra
+  editora: Konrad Adnauer/UNESP
+  cidade: São Paulo
+  edicao: '3'
+  isbn: '9788575041864'
 - tipo: jornal
   ano: 2014
   titulo: A criminalização da participação política
@@ -1292,6 +1350,8 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: AZEVEDO,Sergio de; RIBEIRO, Luiz Cesar Q.; SANTOS JUNIOR, Orlando Alves dos.
+  editora: Letra Capital
 - tipo: evento
   ano: 2012
   titulo: Onde estão os grotões? Competição eleitoral nos municipios brasileiros
@@ -1342,6 +1402,9 @@ publicacoes:
   url: ''
   fonte: lattes
   publicar: true
+  organizadores: Silvana Krause; Humberto Dantas; Luis Felipe Miguel
+  editora: ADENAUER
+  cidade: Rio de Janeiro
 - tipo: evento
   ano: 2010
   titulo: Financiamento de Campanhas e Competição Eleitoral nos Municípios Brasileiros
@@ -1423,6 +1486,11 @@ publicacoes:
   url: http://www.adenauer.org.br/index.asp
   fonte: lattes
   publicar: true
+  organizadores: Lúcia Avelar; Antônio Octávio Cintra
+  editora: Editora Unesp e Konrad Adenauer
+  cidade: Brasília
+  edicao: '2'
+  isbn: '9788571397538'
 - tipo: evento
   ano: 2007
   titulo: 'Coligações Eleitorais no Brasil: uma análise de consistência ideológica'
