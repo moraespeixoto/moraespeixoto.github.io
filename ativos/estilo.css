@@ -587,3 +587,10 @@ img { max-width: 100%; height: auto; }
   .vp-nav, .vp-filtros, .vp-cta, .vp-tema, .vp-ferramentas, .vp-indice, .vp-pular { display: none !important; }
   body { background: #fff; font-size: 12pt; }
 }
+
+/* pagina propria de um artigo */
+.vp-artigo { max-width: 760px; }
+.vp-artigo h2 { margin-top: 28px; }
+.vp-artigo-citacao { padding: 14px 16px; border-left: 3px solid var(--vp-teal-esc); background: var(--vp-fundo-alt, rgba(0,0,0,.03)); font-size: 15.5px; }
+.vp-artigo-chaves { font-size: 15px; }
+.vp-hero .vp-links { align-items: center; gap: 12px; }

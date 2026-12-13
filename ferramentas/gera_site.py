@@ -341,7 +341,8 @@ def pessoa_ld(perfil: dict) -> dict:
 
 
 def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
-           corpo: str, scripts: str = "", dados_ld: str = "") -> str:
+           corpo: str, scripts: str = "", dados_ld: str = "",
+           cabeca_extra: str = "") -> str:
     nome = perfil.get("nome", "")
     # Na home o titulo diz quem e e de onde: e o que aparece na aba e na busca.
     titulo_completo = (f"{nome} · {perfil.get('titulo_aba')}"
@@ -381,6 +382,7 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 <link rel="icon" type="image/png" sizes="32x32" href="fav-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 {dados_ld}
+{cabeca_extra}
 {SCRIPT_TEMA_CEDO}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,6 +420,8 @@ def cabecalho_pagina(kicker: str, titulo: str, lead: str = "") -> str:
 
 def links_publicacao(pub: dict) -> str:
     partes = []
+    if pub.get("pagina"):
+        partes.append(f'<a class="vp-ext" href="{e(pub["pagina"])}.html">página do artigo</a>')
     doi = str(pub.get("doi") or "").strip()
     if doi:
         doi = doi.replace("https://doi.org/", "").replace("http://dx.doi.org/", "")
@@ -955,7 +959,118 @@ def publicacoes_ld(perfil: dict, pubs: list) -> dict:
 # montagem
 # --------------------------------------------------------------------------- #
 
-def escreve_robots_sitemap(perfil: dict) -> None:
+# --------------------------------------------------------------------------- #
+# pagina propria de um artigo (campo `pagina:` em publicacoes.yml)
+# --------------------------------------------------------------------------- #
+
+def _autor_citacao(nome: str) -> str:
+    """'NICOLAU, Jairo' -> 'Nicolau, Jairo' (o Scholar espera Sobrenome, Nome)."""
+    nome = nome.strip()
+    if "," in nome:
+        sob, pre = [x.strip() for x in nome.split(",", 1)]
+        return f"{sob.title() if sob.isupper() else sob}, {pre}"
+    return nome
+
+
+def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
+    """Devolve (corpo, cabeca_extra com etiquetas citation_* e JSON-LD, descricao)."""
+    base = str(perfil.get("site_url") or "").rstrip("/")
+    doi = str(pub.get("doi") or "").replace("https://doi.org/", "").strip()
+    autores = [a.strip() for a in str(pub.get("autores") or "").split(";") if a.strip()]
+    autores_cit = [_autor_citacao(a) for a in autores]
+    paginas = re.search(r"p\.\s*(\d+)\s*-\s*(\d+)", str(pub.get("detalhe") or ""))
+    numero = re.search(r"n\.\s*(\w+)", str(pub.get("detalhe") or ""))
+    pdf = str(pub.get("pdf") or "").strip()
+    endereco = f"{base}/{pub['pagina']}.html" if base else ""
+    resumo = str(pub.get("resumo") or "").strip()
+    chaves = pub.get("palavras_chave") or []
+
+    meta = [("citation_title", pub.get("titulo"))]
+    meta += [("citation_author", a) for a in autores_cit]
+    meta += [("citation_publication_date", str(pub.get("ano") or "")),
+             ("citation_journal_title", pub.get("periodico") or pub.get("veiculo")),
+             ("citation_publisher", pub.get("editora") or ""),
+             ("citation_issue", numero.group(1) if numero else ""),
+             ("citation_firstpage", paginas.group(1) if paginas else ""),
+             ("citation_lastpage", paginas.group(2) if paginas else ""),
+             ("citation_doi", doi),
+             ("citation_pdf_url", pdf),
+             ("citation_abstract_html_url", endereco),
+             ("citation_language", pub.get("idioma") or "pt")]
+    meta += [("citation_keywords", k) for k in chaves]
+    etiquetas = "\n".join(f'<meta name="{n}" content="{e(v)}">' for n, v in meta if v)
+
+    ld = {"@context": "https://schema.org", "@type": "ScholarlyArticle",
+          "headline": pub.get("titulo"), "name": pub.get("titulo"),
+          "author": [{"@type": "Person", "name": a} for a in autores_cit],
+          "datePublished": str(pub.get("ano") or ""),
+          "inLanguage": pub.get("idioma") or "pt-BR",
+          "isPartOf": {"@type": "PublicationIssue",
+                       "issueNumber": numero.group(1) if numero else None,
+                       "isPartOf": {"@type": "Periodical",
+                                    "name": pub.get("periodico") or pub.get("veiculo")}}}
+    if paginas:
+        ld["pageStart"], ld["pageEnd"] = paginas.group(1), paginas.group(2)
+    if doi:
+        ld["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": doi}
+        ld["sameAs"] = f"https://doi.org/{doi}"
+    if resumo:
+        ld["abstract"] = resumo
+    if chaves:
+        ld["keywords"] = ", ".join(chaves)
+    if endereco:
+        ld["url"] = endereco
+    if pdf:
+        ld["encoding"] = {"@type": "MediaObject", "contentUrl": pdf,
+                          "encodingFormat": "application/pdf"}
+
+    # Citacao sugerida (ABNT simplificada)
+    def abnt(a):
+        sob, _, pre = a.partition(",")
+        return f"{sob.strip().upper()}, {pre.strip()}"
+    cit = "; ".join(abnt(a) for a in autores_cit)
+    cit += f". {pub.get('titulo')}. <em>{e(pub.get('periodico') or pub.get('veiculo'))}</em>"
+    if numero:
+        cit += f", n. {e(numero.group(1))}"
+    if paginas:
+        cit += f", p. {e(paginas.group(1))}-{e(paginas.group(2))}"
+    cit += f", {e(pub.get('ano'))}."
+    if doi:
+        cit += f' DOI: <a href="https://doi.org/{e(doi)}">{e(doi)}</a>.'
+
+    botoes = []
+    if pdf:
+        botoes.append(f'<a class="vp-btn vp-btn-laranja" href="{e(pdf)}"{fora(pdf)}>Baixar o PDF</a>')
+    if doi:
+        botoes.append(f'<a class="vp-ext" href="https://doi.org/{e(doi)}"{fora("https://doi.org/")}>doi:{e(doi)}</a>')
+    resumo_html = paragrafos(resumo) if resumo else ""
+    chaves_html = (f'<p class="vp-artigo-chaves"><strong>Palavras-chave:</strong> '
+                   f'{e("; ".join(chaves))}</p>') if chaves else ""
+    nota = paragrafos(str(pub.get("nota") or "")) if pub.get("nota") else ""
+    detalhe = e(pub.get("detalhe"))
+    corpo = f"""<div class="vp-hero">
+<div class="vp-wrap vp-secao">
+<span class="vp-kicker">Artigo · {e(pub.get("ano"))}</span>
+<h1>{e(pub.get("titulo"))}</h1>
+<p class="vp-lead">{autores_html("; ".join(autores))}</p>
+<p class="vp-veiculo"><em>{e(pub.get("periodico") or pub.get("veiculo"))}</em>{", " + detalhe if detalhe else ""}</p>
+<div class="vp-links">{"".join(botoes)}</div>
+</div>
+</div>
+<div class="vp-wrap vp-secao"><div class="vp-artigo">
+<h2>Resumo</h2>
+{resumo_html}
+{chaves_html}
+{nota}
+<h2>Como citar</h2>
+<p class="vp-artigo-citacao">{cit}</p>
+<p><a href="publicacoes.html">← Todas as publicações</a></p>
+</div></div>"""
+    descricao = (resumo[:155] + "…") if len(resumo) > 160 else (resumo or str(pub.get("titulo")))
+    return corpo, etiquetas + "\n" + json_ld(ld), descricao
+
+
+def escreve_robots_sitemap(perfil: dict, extras=()) -> None:
     """robots.txt libera tudo e aponta o sitemap; o sitemap lista as cinco
     paginas. Ambos saem de site_url em perfil.yml; sem ele, nao ha o que
     escrever (o sitemap exige endereco absoluto)."""
@@ -968,7 +1083,7 @@ def escreve_robots_sitemap(perfil: dict) -> None:
     urls = "".join(
         f"  <url>\n    <loc>{html.escape(base + '/' + ('' if arq == 'index.html' else arq))}</loc>\n"
         f"    <lastmod>{hoje}</lastmod>\n  </url>\n"
-        for arq, _ in PAGINAS)
+        for arq in [a for a, _ in PAGINAS] + list(extras))
     (SAIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -1008,6 +1123,15 @@ def main() -> None:
                             pagina_nerd(perfil, equipe)),
     }
 
+    artigos = []
+    for pub in pubs:
+        if pub.get("pagina"):
+            corpo, cabeca, desc = pagina_artigo(perfil, pub)
+            arq = f"{pub['pagina']}.html"
+            escritos[arq] = pagina(perfil, arq, str(pub.get("titulo")), desc, corpo,
+                                   cabeca_extra=cabeca)
+            artigos.append(arq)
+
     for nome, conteudo in escritos.items():
         (SAIDA / nome).write_text(conteudo, encoding="utf-8")
 
@@ -1018,7 +1142,7 @@ def main() -> None:
         elif ativo.is_dir():  # ativos/fotos/ e afins
             shutil.copytree(ativo, SAIDA / ativo.name, dirs_exist_ok=True)
     (SAIDA / ".nojekyll").write_text("", encoding="utf-8")
-    escreve_robots_sitemap(perfil)
+    escreve_robots_sitemap(perfil, artigos)
 
     ocultos_pub = len(pubs_raw) - len(pubs)
     ocultos_ori = len(orientacoes_raw) - len(orientacoes)
