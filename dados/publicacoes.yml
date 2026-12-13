@@ -61,12 +61,49 @@ publicacoes:
   ano: 2007
   titulo: As bases municipais da votação de Lula em 2006
   autores: NICOLAU, Jairo; PEIXOTO, Vitor
-  veiculo: Cadernos do Fórum Nacional (Instituto Nacional de Altos Estudos)
+  veiculo: Cadernos Fórum Nacional (Instituto Nacional de Altos Estudos)
   detalhe: n. 6, p. 15-25
   doi: 10.5281/zenodo.22648683
   url: https://doi.org/10.5281/zenodo.22648683
   fonte: manual
   publicar: true
+  pagina: nicolau-peixoto-2007-bases-municipais-lula
+  periodico: Cadernos Fórum Nacional
+  editora: Instituto Nacional de Altos Estudos (INAE)
+  pdf: pdf/NICOLAU-PEIXOTO-2007-bases-municipais-votacao-Lula-2006.pdf
+  palavras_chave:
+  - Lula
+  - eleição presidencial de 2006
+  - Bolsa Família
+  - geografia eleitoral
+  - voto municipal
+  - IDH
+  resumo: 'O artigo analisa a votação de Luiz Inácio Lula da Silva nos 5.565 municípios brasileiros
+    nos dois turnos da eleição presidencial de 2006, em comparação com a de 2002. São examinadas quatro
+    dimensões da estrutura municipal: tamanho do eleitorado, região, desenvolvimento social (IDHM-Renda
+    e outros indicadores socioeconômicos) e recursos per capita do Programa Bolsa Família. Os resultados
+    revelam uma inversão do perfil da votação: em 2002, o desempenho de Lula melhorava levemente nos
+    municípios mais prósperos; em 2006, foi melhor nos municípios menores e mais pobres (r = −0,75 entre
+    IDHM-Renda e votação no primeiro turno) e naqueles que receberam mais recursos do Bolsa Família (r
+    = 0,72). Em uma regressão linear, região, IDHM-Renda e gasto per capita do Bolsa Família explicam
+    63% da variação municipal da votação no primeiro turno; mantidos constantes os demais fatores, cada
+    R$ 100 per capita do programa se associa a cerca de 3 pontos percentuais a mais de votos para Lula.'
+  resumo_en: 'This article analyses the vote for Luiz Inácio Lula da Silva across Brazil''s 5,565 municipalities
+    in both rounds of the 2006 presidential election, compared with 2002. It examines four dimensions of
+    municipal structure: electorate size, region, social development (income HDI and other socioeconomic
+    indicators) and per capita spending of the Bolsa Família conditional cash transfer programme. The
+    results reveal a reversal in the geography of Lula''s vote: in 2002 his performance was slightly better
+    in more prosperous municipalities, whereas in 2006 it was strongest in smaller and poorer municipalities
+    (r = −0.75 between income HDI and the first-round vote) and in those that received more Bolsa Família
+    funds (r = 0.72). In a linear regression, region, income HDI and Bolsa Família spending per capita
+    explain 63% of the municipal variation in the first-round vote; holding the other factors constant,
+    each additional R$ 100 per capita of the programme is associated with about 3 percentage points more
+    votes for Lula.'
+  nota: 'Publicado em: VELLOSO, João Paulo dos Reis (coord.). Quem elegeu Lula? As forças e fatores
+    políticos que levaram aos 60 milhões de votos. Cadernos Fórum Nacional, n. 6. Rio de Janeiro: INAE,
+    fev. 2007. Texto apresentado no I Fórum Especial Internet (Rio de Janeiro, 25 a 29 de janeiro
+    de 2007). O volume traz também comentários de Maria Celina D''Araujo e Lucia Hippolito sobre este
+    texto.'
 - tipo: preprint
   ano: 2026
   titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
