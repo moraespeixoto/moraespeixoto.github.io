@@ -149,13 +149,48 @@ publicacoes:
   ano: 2026
   titulo: 'Participação eleitoral nas eleições de 2024 no Rio de Janeiro: os impactos do emprego e renda
     no comparecimento eleitoral'
-  autores: JAEGER, R. L. M.; LEITE, D. A.; OLIVEIRA, B. G.; PEIXOTO, VÍTOR
-  veiculo: Eleições e poder local
-  detalhe: 'Niterói: Unaná, p. 192-213'
+  autores: JAEGER, Rafaella; LEITE, Davi Athaydes; OLIVEIRA, Bruna Gomes; PEIXOTO, Vitor
+  veiculo: Eleições e poder local no estado do Rio de Janeiro
+  detalhe: p. 192-215
   doi: ''
   url: https://www.editorauana.com.br/_files/ugd/dbb126_6106a97cd810452c91d4fcbedcdefeff.pdf
   fonte: lattes
   publicar: true
+  organizadores: Tayná Paolino; Mayra Goulart
+  editora: Editora Uaná; LAPPCOM-UFRJ
+  cidade: Niterói
+  isbn: '9786584417052'
+  pagina: jaeger-et-al-2026-participacao-eleitoral-rj
+  pdf: https://www.editorauana.com.br/_files/ugd/dbb126_6106a97cd810452c91d4fcbedcdefeff.pdf
+  palavras_chave:
+  - participação eleitoral
+  - abstenção
+  - voto branco e nulo
+  - eleições municipais de 2024
+  - Rio de Janeiro
+  - emprego e renda
+  resumo: 'O capítulo investiga se fatores econômicos, como emprego e renda, ajudam a explicar o comparecimento
+    eleitoral e o voto inválido (brancos e nulos) nos municípios do estado do Rio de Janeiro nas eleições
+    municipais de 2024, que registraram abstenção de 30,5%. Combinando resultados do TSE com dados municipais
+    do IBGE (população, rendimento médio, ensino superior, proporção de mulheres, localização) e da RAIS
+    (emprego), a análise descreve o comparecimento, cruza o voto inválido com porte, renda e emprego e
+    estima modelos de regressão. O porte populacional é o fator mais consistente: municípios maiores concentram
+    mais votos inválidos, em linha com Speck e Peixoto (2022). A renda não tem associação estatisticamente
+    significativa nem com o comparecimento nem com o voto inválido, e o emprego só tem efeito, pequeno,
+    sobre o voto inválido para vereador. Os resultados sugerem que o afastamento eleitoral está menos
+    ligado a condições materiais diretas e mais a fatores contextuais, como o distanciamento institucional
+    em ambientes urbanos densos.'
+  resumo_en: 'This chapter examines whether economic factors, such as employment and income, help explain
+    turnout and invalid voting (blank and null ballots) across the municipalities of Rio de Janeiro state
+    in the 2024 municipal elections, when abstention reached 30.5%. Combining electoral results from the
+    Superior Electoral Court (TSE) with municipal data from IBGE (population, average income, higher education,
+    share of women, location) and RAIS (employment), the analysis describes turnout, relates invalid voting
+    to municipal size, income and employment, and estimates regression models. Population size is the
+    most consistent factor: larger municipalities concentrate more invalid votes, in line with Speck and
+    Peixoto (2022). Income shows no statistically significant association with either turnout or invalid
+    voting, and employment has only a small effect on invalid voting for city council. The results suggest
+    that electoral disengagement is less tied to direct material conditions and more to contextual factors,
+    such as institutional distance in dense urban settings.'
 - tipo: preprint
   ano: 2026
   titulo: 'Political Instability and Bureaucratic Resilience: The Protective Role of Performance-based
@@ -294,7 +329,7 @@ publicacoes:
 - tipo: capitulo
   ano: 2024
   titulo: Transparência, Accountability e Ética
-  autores: PEIXOTO, VITOR; QUINTANILHA, F.
+  autores: PEIXOTO, Vitor; QUINTANILHA, Felipe
   veiculo: Princípios da Democracia
   detalhe: p. 87-115
   doi: ''
@@ -303,9 +338,37 @@ publicacoes:
   publicar: true
   organizadores: José Mario Brasiliense Carneiro; Gustavo Adolfo Pedrosa Daltro Santos; Raphael Borella;
     Eder dos Santos Brito
-  editora: Konrad Adenauer Stiftung
+  editora: Oficina Municipal; Fundação Konrad Adenauer
   cidade: São Paulo
   isbn: '9788589739078'
+  edicao: '2'
+  pagina: peixoto-quintanilha-2024-transparencia-accountability-etica
+  palavras_chave:
+  - accountability
+  - transparência pública
+  - ética
+  - Lei de Acesso à Informação
+  - democracia
+  resumo: O capítulo oferece um panorama das diversas concepções de accountability, suas dimensões, usos,
+    funções e desafios na vida dos sistemas políticos reais. Parte do problema clássico do controle dos
+    representantes pelos representados, que exige transparência na prestação de contas e capacidade dos
+    cidadãos de avaliar e julgar os resultados. Primeiro apresenta o conceito segundo autores clássicos,
+    com suas dimensões vertical, horizontal e societal; em seguida, enfatiza a transparência pública e
+    os mecanismos institucionais de avaliação de governos, com experiências internacionais e o marco legal
+    brasileiro, como a Lei de Acesso à Informação (Lei nº 12.527/2011); por fim, discute os desafios de
+    prevenir, detectar e punir condutas éticas danosas à democracia e os riscos inerentes às atividades
+    de fiscalizar e divulgar informações públicas.
+  resumo_en: This chapter provides an overview of the many conceptions of accountability, its dimensions,
+    uses, functions and challenges in actual political systems. It starts from the classic problem of
+    how the represented control their representatives, which requires transparent reporting by officials
+    and citizens able to assess and judge outcomes. It first presents the concept as defined by classic
+    authors, including its vertical, horizontal and societal dimensions; it then focuses on public transparency
+    and institutional mechanisms for evaluating governments, covering international experiences and Brazil's
+    legal framework, such as the Access to Information Law (Law 12,527/2011); finally, it discusses the
+    challenges of preventing, detecting and punishing unethical conduct that harms democracy, and the
+    risks inherent in oversight and in disclosing public information.
+  nota: Volume 1 da Série Cidadania e Política, 2ª edição revisada, publicada pela Oficina Municipal em
+    parceria com a Fundação Konrad Adenauer. Texto produzido em 2021.
 - tipo: artigo
   ano: 2023
   titulo: 'A impugnação do registro de candidatura no direito eleitoral brasileiro: uma análise para além
@@ -989,17 +1052,48 @@ publicacoes:
 - tipo: capitulo
   ano: 2018
   titulo: Representação política de mulheres nas eleições municipais de 2016
-  autores: PEIXOTO, VITOR; TISSE DA SILVA, G.
+  autores: PEIXOTO, Vitor; SILVA, Gabriel Tisse da
   veiculo: 'Comportamento Político e Opinião Pública: estudos sobre Brasil e América Latina'
   detalhe: p. 77-90
-  doi: ''
-  url: ''
+  doi: 10.5281/zenodo.22645267
+  url: https://doi.org/10.5281/zenodo.22645267
   fonte: lattes
   publicar: true
-  organizadores: Luciana Fernandes Veiga;Ednaldo Aparecido Ribeiro;Éder Rodrigo Gimenes
+  organizadores: Luciana Fernandes Veiga; Ednaldo Aparecido Ribeiro; Éder Rodrigo Gimenes
   editora: CPOP
   cidade: Curitiba
   isbn: '9788552992028'
+  pagina: peixoto-silva-2018-representacao-mulheres-2016
+  palavras_chave:
+  - representação política
+  - mulheres
+  - cotas de gênero
+  - eleições municipais
+  - financiamento de campanha
+  resumo: 'O capítulo analisa a sub-representação eleitoral feminina no poder local brasileiro como produto
+    de obstáculos institucionais cumulativos. A primeira parte descreve duas décadas de eleições municipais
+    proporcionais (1996-2016) com dados do TSE: as candidaturas femininas cresceram após a legislação
+    de cotas de gênero, mas poucas mulheres se elegem, e grande parte das candidaturas femininas teve
+    zero votos. A segunda parte classifica as candidaturas de 2016 pelo desempenho em relação ao quociente
+    eleitoral, das candidaturas fantasmas aos puxadores de votos, e estima um modelo logístico ordinal:
+    ser mulher reduz em 68% as chances de transição entre as posições, enquanto cada 1% a mais de despesa
+    aumenta essas chances em 0,5%. A interação entre sexo e despesa é positiva e a interação entre cor
+    e despesa é negativa: os gastos das mulheres têm efeito maior que os dos homens. Os autores concluem
+    que o financiamento de campanha pode ser o mecanismo institucional mais eficaz de obstáculo às mulheres
+    nas arenas de poder local.'
+  resumo_en: 'This chapter analyses women''s electoral under-representation in Brazilian local government
+    as the product of cumulative institutional barriers. The first part describes two decades of municipal
+    proportional elections (1996-2016) using Superior Electoral Court (TSE) data: female candidacies grew
+    after the gender quota legislation, but few women are elected, and many female candidacies received
+    zero votes. The second part classifies 2016 candidacies by their performance relative to the electoral
+    quotient, from ghost candidacies to vote-pullers, and estimates an ordinal logistic model: being a
+    woman reduces the odds of moving up between positions by 68%, while each 1% increase in campaign spending
+    raises those odds by 0.5%. The interaction between sex and spending is positive and the interaction
+    between race and spending is negative: women''s spending has a larger effect than men''s. The authors
+    conclude that campaign finance may be the most effective institutional barrier to women in local arenas
+    of power.'
+  nota: Texto originalmente apresentado no IV Workshop sobre Comportamento Político e Opinião Pública
+    (2017). E-book de acesso aberto; o capítulo está depositado no Zenodo.
 - tipo: evento
   ano: 2018
   titulo: Uma Análise Socioeconômica e Caracterização Familiar dos Pescadores Artesanais dos Municípios

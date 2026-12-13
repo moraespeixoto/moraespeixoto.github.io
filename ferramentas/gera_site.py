@@ -984,7 +984,7 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     paginas = re.search(r"p\.\s*(\d+)\s*-\s*(\d+)", str(pub.get("detalhe") or ""))
     numero = re.search(r"n\.\s*(\w+)", str(pub.get("detalhe") or ""))
     pdf = str(pub.get("pdf") or "").strip()
-    pdf_abs = pdf if pdf.startswith("http") or not base else f"{base}/{pdf}"
+    pdf_abs = "" if not pdf else (pdf if pdf.startswith("http") or not base else f"{base}/{pdf}")
     endereco = f"{base}/{pub['pagina']}.html" if base else ""
     resumo = str(pub.get("resumo") or "").strip()
     chaves = pub.get("palavras_chave") or []
@@ -1067,6 +1067,10 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     botoes = []
     if pdf:
         botoes.append(f'<a class="vp-btn vp-btn-laranja" href="{e(pdf)}"{fora(pdf)}>Baixar o PDF</a>')
+    url_pub = str(pub.get("url") or "").strip()
+    if not pdf and url_pub and "doi.org" not in url_pub:
+        rotulo = "Página do livro" if pub.get("tipo") == "capitulo" else "Acessar o texto"
+        botoes.append(f'<a class="vp-btn vp-btn-laranja" href="{e(url_pub)}"{fora(url_pub)}>{rotulo}</a>')
     if doi:
         botoes.append(f'<a class="vp-ext" href="https://doi.org/{e(doi)}"{fora("https://doi.org/")}>doi:{e(doi)}</a>')
     resumo_html = paragrafos(resumo) if resumo else ""
