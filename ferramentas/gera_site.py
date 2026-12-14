@@ -993,10 +993,14 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     meta = [("citation_title", pub.get("titulo"))]
     meta += [("citation_author", a) for a in autores_cit]
     capitulo = pub.get("tipo") == "capitulo"
+    evento = pub.get("tipo") == "evento"
+    nome_evento = pub.get("evento") or pub.get("veiculo")
     livro = pub.get("livro") or pub.get("veiculo")
     meta += [("citation_publication_date", str(pub.get("ano") or "")),
-             ("citation_inbook_title" if capitulo else "citation_journal_title",
-              livro if capitulo else (pub.get("periodico") or pub.get("veiculo"))),
+             ("citation_inbook_title" if capitulo else
+              "citation_conference_title" if evento else "citation_journal_title",
+              livro if capitulo else nome_evento if evento else
+              (pub.get("periodico") or pub.get("veiculo"))),
              ("citation_isbn", pub.get("isbn") or ""),
              ("citation_publisher", pub.get("editora") or ""),
              ("citation_volume", volume.group(1) if volume else ""),
@@ -1027,6 +1031,11 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
                                      "name": pub.get("periodico") or pub.get("veiculo")}}})}
     if not capitulo and not volume:
         ld["isPartOf"]["isPartOf"] = ld["isPartOf"]["isPartOf"]["isPartOf"]
+    if evento:
+        del ld["isPartOf"]
+        ld["recordedAt"] = {"@type": "Event", "name": nome_evento,
+                            "location": pub.get("cidade") or None,
+                            "startDate": pub.get("data_evento") or None}
     if paginas:
         ld["pageStart"], ld["pageEnd"] = paginas.group(1), paginas.group(2)
     if doi:
@@ -1060,6 +1069,10 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
         if paginas:
             cit += f". p. {e(paginas.group(1))}-{e(paginas.group(2))}"
         cit += "."
+    elif evento:
+        cit += f". {e(pub.get('titulo'))}. In: <em>{e(nome_evento)}</em>"
+        cit += f", {e(pub['cidade'])}" if pub.get("cidade") else ""
+        cit += f", {e(pub.get('ano'))}."
     else:
         cit += f". {e(pub.get('titulo'))}. <em>{e(pub.get('periodico') or pub.get('veiculo'))}</em>"
         if volume:
@@ -1079,6 +1092,8 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
     if not pdf and url_pub and "doi.org" not in url_pub:
         rotulo = "Página do livro" if pub.get("tipo") == "capitulo" else "Acessar o texto"
         botoes.append(f'<a class="vp-btn vp-btn-laranja" href="{e(url_pub)}"{fora(url_pub)}>{rotulo}</a>')
+    for rep_ in pub.get("repositorios") or []:
+        botoes.append(f'<a class="vp-ext" href="{e(rep_["url"])}"{fora(rep_["url"])}>{e(rep_["nome"])}</a>')
     if doi:
         botoes.append(f'<a class="vp-ext" href="https://doi.org/{e(doi)}"{fora("https://doi.org/")}>doi:{e(doi)}</a>')
     resumo_html = paragrafos(resumo) if resumo else ""
@@ -1089,6 +1104,8 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
                    f'{e("; ".join(chaves))}</p>') if chaves else ""
     nota = (f'<div class="vp-artigo-nota">{paragrafos(str(pub["nota"]))}</div>'
             if pub.get("nota") else "")
+    # [texto](endereco) na nota vira link (o texto ja passou por e())
+    nota = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', nota)
     detalhe = e(pub.get("detalhe"))
     if capitulo:
         linha_fonte = "In: " + (f"{e(pub['organizadores'])} (org.), " if pub.get("organizadores") else "")
@@ -1097,12 +1114,16 @@ def pagina_artigo(perfil: dict, pub: dict) -> tuple[str, str, str]:
         linha_fonte += f", {detalhe}" if detalhe else ""
         if pub.get("isbn"):
             linha_fonte += f" · ISBN {e(pub['isbn'])}"
+    elif evento:
+        linha_fonte = f"<em>{e(nome_evento)}</em>"
+        linha_fonte += "".join(f", {e(x)}" for x in (pub.get("sessao"), pub.get("cidade"),
+                                                      pub.get("data_texto")) if x)
     else:
         linha_fonte = (f"<em>{e(pub.get('periodico') or pub.get('veiculo'))}</em>"
                        + (f", {detalhe}" if detalhe else ""))
     corpo = f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
-<span class="vp-kicker">{"Capítulo de livro" if capitulo else "Artigo"} · {e(pub.get("ano"))}</span>
+<span class="vp-kicker">{"Capítulo de livro" if capitulo else "Trabalho em evento" if evento else "Artigo"} · {e(pub.get("ano"))}</span>
 <h1>{e(pub.get("titulo"))}</h1>
 <p class="vp-lead">{autores_html("; ".join(autores))}</p>
 <p class="vp-veiculo">{linha_fonte}</p>
