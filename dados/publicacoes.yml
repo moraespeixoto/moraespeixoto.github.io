@@ -1658,14 +1658,59 @@ publicacoes:
   publicar: true
 - tipo: evento
   ano: 2007
-  titulo: 'Uma Disputa em Três Tempos: Análise das Bases Municipais das Eleições Presidenciais de 2006'
-  autores: NICOLAU, Jairo M.; PEIXOTO, VITOR
-  veiculo: 31 Encontro Anual da ANPOCS
+  titulo: 'Uma disputa em três tempos: uma análise das bases municipais das eleições presidenciais de
+    2006'
+  autores: NICOLAU, Jairo; PEIXOTO, Vitor
+  veiculo: XXXI Encontro Anual da ANPOCS
   detalhe: ''
-  doi: ''
-  url: http://201.48.149.89/anpocs/arquivos/15_10_2007_10_46_27.pdf
+  doi: 10.5281/zenodo.25169153
+  url: https://doi.org/10.5281/zenodo.25169153
   fonte: lattes
   publicar: true
+  evento: XXXI Encontro Anual da ANPOCS
+  sessao: ST 24 “Partidos e Sistemas Partidários”
+  cidade: Caxambu
+  data_texto: 22 a 26 de outubro de 2007
+  data_evento: '2007-10-22'
+  pdf: pdf/NICOLAU-PEIXOTO-2007-disputa-em-tres-tempos-ANPOCS.pdf
+  pagina: nicolau-peixoto-2007-disputa-tres-tempos
+  repositorios:
+  - nome: Biblioteca Digital do TSE
+    url: https://bibliotecadigital.tse.jus.br/items/cfc36394-2fc2-40eb-a89a-2f7fd757f289
+  palavras_chave:
+  - eleição presidencial de 2006
+  - Bolsa Família
+  - geografia do voto
+  - municípios
+  - Lula
+  resumo: O texto analisa a variação da votação para presidente entre os municípios brasileiros em 2006
+    e a compara com a eleição de 2002. São examinados o porte dos municípios, indicadores sociais (pobreza,
+    renda per capita, analfabetismo e esperança de vida), o partido que governava a prefeitura e os recursos
+    per capita do Programa Bolsa Família entre 2003 e 2006. O principal resultado é a existência de dois
+    padrões distintos na votação de Lula. Em 2002, seu desempenho crescia à medida que os indicadores
+    sociais melhoravam e se distribuía pelo território sem um claro padrão regional. Em 2006, Lula continuou
+    bem votado em todo o país, mas seus votos passaram a ser maiores nas cidades com menor desenvolvimento
+    social, com votação expressiva no Nordeste e no Norte e derrota nos dois turnos na Região Sul. Os
+    gastos do Bolsa Família se concentraram nos municípios mais pobres e se correlacionam positivamente
+    com a votação de Lula e negativamente com a de Alckmin. Em modelos de regressão linear com região,
+    renda per capita e Bolsa Família, que explicam cerca de 60% da variação, cada 100 reais per capita
+    do programa se associam, em média, a três pontos percentuais a mais para Lula no primeiro turno.
+  resumo_en: The paper analyses how the 2006 presidential vote varied across Brazilian municipalities
+    and compares it with the 2002 election. It examines municipal size, social indicators (poverty, per
+    capita income, illiteracy and life expectancy), the party holding the mayoralty, and per capita spending
+    of the Bolsa Família programme between 2003 and 2006. The main finding is that Lula's vote followed
+    two distinct patterns. In 2002 his performance improved as social indicators got better and was spread
+    across the country with no clear regional pattern. In 2006 Lula was still well supported nationwide,
+    but his vote became higher in less developed municipalities, with overwhelming support in the Northeast
+    and North and defeat in both rounds in the South. Bolsa Família spending was concentrated in the poorest
+    municipalities and is positively correlated with the vote for Lula and negatively with the vote for
+    Alckmin. In linear regression models with region, per capita income and Bolsa Família, which explain
+    about 60% of the variance, each 100 reais per capita of programme spending is associated, on average,
+    with three percentage points more for Lula in the first round.
+  nota: Trabalho apresentado no XXXI Encontro Anual da ANPOCS (Caxambu, 22 a 26 de outubro de 2007), no
+    ST 24 “Partidos e Sistemas Partidários”. O texto retoma questões tratadas em [As bases municipais
+    da votação de Lula em 2006](nicolau-peixoto-2007-bases-municipais-lula.html), publicado nos Cadernos
+    do Fórum Nacional (n. 6, 2007). Licença CC BY 4.0.
 - tipo: evento
   ano: 2006
   titulo: 'Inovação institucional e processo de decisório: a gênese da ANATEL, ANEEL e ANP'
