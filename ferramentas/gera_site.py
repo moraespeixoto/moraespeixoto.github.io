@@ -657,19 +657,9 @@ def pagina_publicacoes(perfil, pubs) -> str:
 <h2 class="vp-ano-titulo">{e(chave)}</h2>
 <ul class="vp-lista">{"".join(item_publicacao(p, com_ano=False) for p in lista)}</ul>
 </section>""")
-    n_doi = sum(1 for p in publicados if str(p.get("doi") or "").strip())
-    n_fora = len(pubs) - len(publicados)
-
-    # A contagem e a dos publicados, porque e o que a visao padrao mostra. Os
-    # preprints entram numa segunda frase, com o que os distingue: dizer "131
-    # registros" e mostrar 126 e o tipo de incoerencia que ninguem reporta e
-    # todo mundo nota.
-    lead = (f"{len(publicados)} publicações, {n_doi} com DOI. Cada item leva ao "
-            "texto — pelo DOI quando existe, pela página do periódico quando não.")
-    if n_fora:
-        lead += (f" Há ainda {n_fora} preprints, no filtro próprio: são textos "
-                 "depositados e ainda não avaliados por pares, e por isso ficam "
-                 "fora da contagem acima.")
+    # O texto de abertura descreve as areas da producao; fica em perfil.yml
+    # (campo publicacoes_apresentacao) para ser editado sem mexer no codigo.
+    lead = str(perfil.get("publicacoes_apresentacao") or "").strip()
 
     return cabecalho_pagina("Produção", "Publicações", lead) + f"""
 <div class="vp-wrap vp-secao vp-secao-pub">
