@@ -295,6 +295,17 @@ publicacoes:
   url: https://ssrn.com/abstract=7009639
   fonte: manual
   publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Staying put, leaving the fishery: place attachment without occupational succession in a fully
+    censused small-scale fishery'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SSRN
+  detalhe: ''
+  doi: 10.2139/ssrn.7570676
+  url: https://ssrn.com/abstract=7570676
+  fonte: manual
+  publicar: true
 - tipo: jornal
   ano: 2026
   titulo: 'Rio de Janeiro: a virada que as pesquisas não viram'
