@@ -407,13 +407,16 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 # blocos reutilizados
 # --------------------------------------------------------------------------- #
 
-def cabecalho_pagina(kicker: str, titulo: str, lead: str = "") -> str:
+def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "") -> str:
     linha_lead = f'<p class="vp-lead">{e(lead)}</p>' if lead else ""
+    texto = f"""<span class="vp-kicker">{e(kicker)}</span>
+<h1>{e(titulo)}</h1>
+{linha_lead}"""
+    if imagem:
+        texto = f'<div class="vp-hero-logo"><div>{texto}</div>\n{imagem}</div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
-<span class="vp-kicker">{e(kicker)}</span>
-<h1>{e(titulo)}</h1>
-{linha_lead}
+{texto}
 </div>
 </div>"""
 
@@ -917,6 +920,7 @@ def pagina_nerd(perfil, equipe) -> str:
         "Grupo de pesquisa",
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
         nucleo.get("resumo", ""),
+        imagem='<img src="nerd-logo.webp" width="828" height="741" alt="Logo do NERD">',
     ) + f"""
 <div class="vp-wrap vp-secao">
 <div class="vp-grade-2">

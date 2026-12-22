@@ -441,6 +441,14 @@ img { max-width: 100%; height: auto; }
 .vp-veiculo { font-size: 15px; color: var(--vp-fraco); margin: 0; }
 .vp-veiculo em { font-style: italic; }
 
+/* Logo ao lado do titulo (pagina do NERD) */
+.vp-hero-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: center; }
+.vp-hero-logo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 760px) {
+  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .vp-hero-logo img { max-width: 340px; }
+}
+
 /* Certificacao do grupo no diretorio do CNPq (pagina do NERD) */
 .vp-selo { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 18px 12px 14px; border: 1px solid var(--vp-borda); border-radius: 10px; background: var(--vp-card); color: var(--vp-teal-esc); text-decoration: none; }
 .vp-selo svg, .vp-selo img { flex: none; }
