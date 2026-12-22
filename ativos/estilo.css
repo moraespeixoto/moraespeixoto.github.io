@@ -468,13 +468,18 @@ img { max-width: 100%; height: auto; }
 .vp-veiculo { font-size: 15px; color: var(--vp-fraco); margin: 0; }
 .vp-veiculo em { font-style: italic; }
 
-/* Topo da pagina do NERD: faixa do registro no CNPq, titulo e logo vetorial. */
-.vp-registro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 44px; }
-.vp-registro img { display: block; flex: none; width: 104px; height: auto; }
-.vp-registro a img { width: 72px; }
-.vp-registro a { display: inline-flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--vp-texto); border-radius: 6px; }
+/* Topo da pagina do NERD, numa grade so: CNPq | selo na primeira linha, titulo |
+   logo na segunda. As marcas de cima tem a mesma altura; o selo e seu texto
+   ocupam a largura da logo; a logo vai do alto do titulo a base do resumo. */
+.vp-hero-logo { display: grid; grid-template-columns: minmax(0, 1fr) 236px; gap: 40px 72px; }
+/* Compensam a folga da entrelinha: a petala do alto alinha com o topo das
+   maiusculas do titulo, e a base da logo com a ultima linha do resumo. */
+.vp-hero-logo > div:not(.vp-registro) { display: flex; flex-direction: column; justify-content: space-between; margin-bottom: -.55em; }
+.vp-hero-logo > .vp-nerd { margin-top: 10px; }
+.vp-registro { display: contents; }
+.vp-registro img { display: block; flex: none; width: auto; height: 44px; }
+.vp-registro a { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--vp-texto); border-radius: 6px; }
 .vp-registro a:hover { color: var(--vp-teal-esc); }
-.vp-hero-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 64px; align-items: center; }
 .vp-nerd { --n-r: #1F4FB5; display: block; width: 100%; height: auto; fill: var(--vp-tinta); }
 .vp-nerd .n-traco { fill: none; stroke: var(--vp-tinta); }
 .vp-nerd .n-r { fill: var(--n-r); }
@@ -485,12 +490,11 @@ img { max-width: 100%; height: auto; }
   :root:not([data-tema="claro"]) .vp-registro img { filter: brightness(0) invert(1); opacity: .92; }
 }
 @media (max-width: 760px) {
-  .vp-registro { margin-bottom: 32px; }
-  .vp-registro img { width: 84px; }
-  .vp-registro a img { width: 58px; }
-  .vp-registro a { font-size: 14px; }
-  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .vp-nerd { max-width: 240px; }
+  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vp-registro { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .vp-registro img { height: 40px; }
+  .vp-registro a { flex: none; width: 176px; gap: 8px; font-size: 14px; }
+  .vp-hero-logo > .vp-nerd { max-width: 236px; margin-top: 0; }
 }
 
 .vp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
