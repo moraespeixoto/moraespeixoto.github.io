@@ -469,11 +469,20 @@ def item_publicacao(pub: dict, com_ano: bool = True) -> str:
     if veiculo or detalhe:
         junto = f"<em>{veiculo}</em>" if veiculo else ""
         if pub.get("tipo") == "capitulo" and veiculo:
-            org = f"{e(pub['organizadores'])} (org.), " if pub.get("organizadores") else ""
+            nomes = [n.strip() for n in str(pub.get("organizadores") or "").split(";") if n.strip()]
+            # Lista longa de organizadores vira "Primeiro et al."
+            nomes = f"{nomes[0]} et al." if len(nomes) > 4 else "; ".join(nomes)
+            org = f"{e(nomes)} (org.), " if nomes else ""
             junto = f"In: {org}{junto}" + (f", {e(pub['editora'])}" if pub.get("editora") else "")
         if detalhe:
             junto = f"{junto}, {detalhe}" if junto else detalhe
         linha_veiculo = f'<p class="vp-veiculo">{junto}</p>'
+    # Republicacao: diz onde o texto saiu primeiro, para nao parecer trabalho novo.
+    antes = pub.get("publicado_antes") or {}
+    if antes:
+        endereco = f"https://doi.org/{antes['doi']}"
+        linha_veiculo += (f'<p class="vp-veiculo">Publicado originalmente em <a href="{e(endereco)}"'
+                          f'{fora(endereco)}><em>{e(antes["periodico"])}</em>, {e(antes["ano"])}</a>.</p>')
 
     autores = autores_html(pub.get("autores"))
     linha_autores = f'<p class="vp-autores">{autores}</p>' if autores else ""
@@ -529,8 +538,10 @@ def pagina_inicio(perfil, pubs, projetos, equipe) -> str:
     destaques = [p for p in publicados if p.get("destaque")][:4]
     if not destaques:
         # Texto de jornal entra na lista de publicacoes, mas nao toma o lugar
-        # de artigo e capitulo entre os quatro destaques da home.
-        destaques = [p for p in publicados if p.get("tipo") not in ("relatorio", "jornal")][:4]
+        # de artigo e capitulo entre os quatro destaques da home. Republicacao
+        # tambem nao: o texto ja saiu antes, em outro veiculo.
+        destaques = [p for p in publicados if p.get("tipo") not in ("relatorio", "jornal")
+                     and not p.get("publicado_antes")][:4]
     lista_destaques = "".join(item_publicacao(p) for p in destaques)
 
     codigo_destaque = [c for c in publicaveis(projetos.get("codigo")) if c.get("destaque")]

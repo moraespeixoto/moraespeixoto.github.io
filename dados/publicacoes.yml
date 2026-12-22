@@ -191,6 +191,45 @@ publicacoes:
     voting, and employment has only a small effect on invalid voting for city council. The results suggest
     that electoral disengagement is less tied to direct material conditions and more to contextual factors,
     such as institutional distance in dense urban settings.'
+- tipo: capitulo
+  ano: 2026
+  titulo: Participação e avaliação de projetos de educação ambiental nos municípios limítrofes à bacia
+    petrolífera de Campos-RJ
+  autores: PEIXOTO, Vitor; BASTOS, Gisele; MARQUES, Larissa; OLIVEIRA, Lara Bernardo de
+  detalhe: p. 93-125
+  publicado_antes:
+    periodico: Revista Brasileira de Educação Ambiental
+    ano: 2022
+    doi: 10.34024/revbea.2022.v15.13950
+  veiculo: Ambiente, vida e participação na pesca artesanal
+  doi: ''
+  url: ''
+  fonte: manual
+  publicar: true
+  organizadores: Geraldo Márcio Timóteo; Gisele Braga Bastos; Francine Nogueira Lamy Garcia Pinho; Leandro
+    Garcia Pinho; Lívia de Oliveira Alves; Sérgio Arruda de Moura
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9786587726830'
+- tipo: capitulo
+  ano: 2026
+  titulo: Avaliação de serviços e equipamentos públicos em municípios limítrofes à Bacia de Campos
+  autores: PEIXOTO, Vitor; BASTOS, Gisele; MARQUES, Larissa; SANTOS, Géssica
+  detalhe: p. 283-295
+  publicado_antes:
+    periodico: Brazilian Journal of Development
+    ano: 2021
+    doi: 10.34117/bjdv7n3-239
+  veiculo: Ambiente, vida e participação na pesca artesanal
+  doi: ''
+  url: ''
+  fonte: manual
+  publicar: true
+  organizadores: Geraldo Márcio Timóteo; Gisele Braga Bastos; Francine Nogueira Lamy Garcia Pinho; Leandro
+    Garcia Pinho; Lívia de Oliveira Alves; Sérgio Arruda de Moura
+  editora: EdUENF
+  cidade: Campos dos Goytacazes
+  isbn: '9786587726830'
 - tipo: preprint
   ano: 2026
   titulo: 'Political Instability and Bureaucratic Resilience: The Protective Role of Performance-based
