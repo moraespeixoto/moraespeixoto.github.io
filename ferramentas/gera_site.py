@@ -896,6 +896,23 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
+    selo_html = ""
+    cert = nucleo.get("certificacao") or {}
+    if cert.get("titulo"):
+        if cert.get("selo"):
+            icone = f'<img src="{e(cert["selo"])}" height="44" alt="">'
+        else:
+            icone = ('<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">'
+                     '<circle cx="12" cy="12" r="11" fill="currentColor"/>'
+                     '<path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="var(--vp-card)" stroke-width="2.2"'
+                     ' stroke-linecap="round" stroke-linejoin="round"/></svg>')
+        miolo = (f'{icone}<span><strong>{e(cert["titulo"])}</strong>'
+                 f'<span>{e(cert.get("texto"))}</span></span>')
+        if cert.get("url"):
+            selo_html = f'<a class="vp-selo" href="{e(cert["url"])}"{fora(cert["url"])}>{miolo}</a>'
+        else:
+            selo_html = f'<div class="vp-selo">{miolo}</div>'
+
     return cabecalho_pagina(
         "Grupo de pesquisa",
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
@@ -906,6 +923,7 @@ def pagina_nerd(perfil, equipe) -> str:
 <div>
 <span class="vp-kicker">O núcleo</span>
 <h2>De onde vem e o que faz</h2>
+{selo_html}
 <div style="margin-top:18px">{paragrafos(nucleo.get("texto"))}</div>
 <figure class="vp-figura">
 <img src="nerd_diagrama_venn.webp" width="447" height="460" loading="lazy" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">

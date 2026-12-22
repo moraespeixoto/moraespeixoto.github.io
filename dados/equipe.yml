@@ -11,6 +11,14 @@ nucleo:
   nome: NERD
   nome_completo: Núcleo de Estudos em Representação e Democracia
   site: https://vpeixoto1981.gitlab.io/nerd_site/
+  # Situacao no Diretorio dos Grupos de Pesquisa do CNPq. `url`: espelho do
+  # grupo (dgp.cnpq.br/dgp/espelhogrupo/...). `selo`: imagem oficial em ativos/;
+  # sem ela, a pagina usa um icone neutro de verificacao.
+  certificacao:
+    titulo: Grupo certificado pela instituição
+    texto: Diretório dos Grupos de Pesquisa no Brasil — CNPq · UENF
+    url: http://dgp.cnpq.br/dgp/espelhogrupo/715953
+    selo: ""
   resumo: >
     Pesquisa sobre a evolução política e eleitoral dos municípios brasileiros — e
     sua relação com o desenvolvimento.
