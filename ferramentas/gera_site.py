@@ -414,7 +414,7 @@ def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "",
     texto = f"""{linha_kicker}<h1>{e(titulo)}</h1>
 {linha_lead}"""
     if imagem:
-        texto = f'{topo}\n<div class="vp-hero-logo"><div>{texto}</div>\n{imagem}</div>'
+        texto = f'<div class="vp-hero-logo">{topo}\n<div>{texto}</div>\n{imagem}</div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
 {texto}
