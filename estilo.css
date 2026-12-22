@@ -445,22 +445,14 @@ img { max-width: 100%; height: auto; }
 .vp-hero-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: center; }
 .vp-logo-img { display: block; width: 100%; height: auto; border-radius: 12px; }
 /* Marcas do CNPq, sem fundo: os SVGs sao vazados. No tema escuro viram brancas. */
-.vp-registro { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 22px; border-radius: 8px; font-weight: 600; line-height: 1.35; }
-.vp-registro img, .vp-assinatura img { display: block; flex: none; height: auto; }
-.vp-registro img[src^="selo"] { width: 118px; }
-.vp-registro img[src^="dgp"], .vp-assinatura img[src^="dgp"] { width: 186px; }
-.vp-registro img[src^="cnpq"], .vp-assinatura img[src^="cnpq"] { width: 128px; }
-.vp-registro img:not(:only-of-type) ~ span { flex-basis: 100%; font-size: 15px; }
-.vp-assinatura { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; border-radius: 8px; }
-:root[data-tema="escuro"] :is(.vp-registro, .vp-assinatura) img { filter: brightness(0) invert(1); opacity: .92; }
+.vp-registro-topo { display: block; width: fit-content; margin-bottom: 26px; border-radius: 8px; }
+.vp-registro-topo img { display: block; width: 146px; height: auto; }
+.vp-registro { display: inline-flex; align-items: center; gap: 16px; margin-top: 20px; border-radius: 8px; font-weight: 600; line-height: 1.35; }
+.vp-registro img { display: block; flex: none; width: 92px; height: auto; }
+.vp-registro span { text-wrap: balance; }
+:root[data-tema="escuro"] :is(.vp-registro, .vp-registro-topo) img { filter: brightness(0) invert(1); opacity: .92; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) :is(.vp-registro, .vp-assinatura) img { filter: brightness(0) invert(1); opacity: .92; }
-}
-@media (max-width: 1040px) {
-  .vp-registro { gap: 14px 4%; max-width: 480px; }
-  .vp-registro img[src^="selo"] { width: 25%; }
-  .vp-registro img[src^="dgp"] { width: 39%; }
-  .vp-registro img[src^="cnpq"] { width: 27%; }
+  :root:not([data-tema="claro"]) :is(.vp-registro, .vp-registro-topo) img { filter: brightness(0) invert(1); opacity: .92; }
 }
 @media (max-width: 760px) {
   .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }

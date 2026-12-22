@@ -408,13 +408,13 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 # --------------------------------------------------------------------------- #
 
 def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "",
-                     rodape: str = "") -> str:
+                     rodape: str = "", topo: str = "") -> str:
     linha_lead = f'<p class="vp-lead">{e(lead)}</p>' if lead else ""
     texto = f"""<span class="vp-kicker">{e(kicker)}</span>
 <h1>{e(titulo)}</h1>
 {linha_lead}"""
     if imagem:
-        texto = f'<div class="vp-hero-logo"><div>{texto}\n{rodape}</div>\n{imagem}</div>'
+        texto = f'<div class="vp-hero-logo"><div>{topo}{texto}\n{rodape}</div>\n{imagem}</div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
 {texto}
@@ -900,8 +900,8 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
-    # Marcas do registro no CNPq: em linha abaixo do nome ou sob a logo, conforme
-    # `posicao`. Um link por lugar, para nao repetir paradas de teclado.
+    # Marcas do registro no CNPq: no topo, acima do titulo, ou abaixo do
+    # nome, conforme `posicao`. Um link por lugar.
     cert = nucleo.get("certificacao") or {}
     destino = cert.get("url")
 
@@ -915,7 +915,7 @@ def pagina_nerd(perfil, equipe) -> str:
         if not destino:
             return f'<div class="{classe}">{miolo}</div>'
         if texto:
-            miolo += f' <span>{e(texto)} &rarr;</span>'
+            miolo += f' <span>{e(texto)}&nbsp;&rarr;</span>'
         return f'<a class="{classe}" href="{e(destino)}"{fora(destino)}>{miolo}</a>'
 
     return cabecalho_pagina(
@@ -923,8 +923,8 @@ def pagina_nerd(perfil, equipe) -> str:
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
         nucleo.get("resumo", ""),
         imagem='<div class="vp-logo"><img class="vp-logo-img" src="nerd-logo.webp" width="828"'
-               ' height="741" alt="Logo do NERD">\n'
-               f'{marcas_cnpq("logo", "vp-assinatura")}</div>',
+               ' height="741" alt="Logo do NERD"></div>',
+        topo=marcas_cnpq("topo", "vp-registro-topo"),
         rodape=marcas_cnpq("nome", "vp-registro", cert.get("texto") or ""),
     ) + f"""
 <div class="vp-wrap vp-secao">
