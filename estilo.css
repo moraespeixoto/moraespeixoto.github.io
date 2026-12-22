@@ -456,13 +456,15 @@ img { max-width: 100%; height: auto; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema="claro"]) :is(.vp-registro, .vp-assinatura) img { filter: brightness(0) invert(1); opacity: .92; }
 }
-@media (max-width: 760px) {
-  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .vp-logo { max-width: 360px; }
-  .vp-registro { gap: 14px 4%; }
+@media (max-width: 1040px) {
+  .vp-registro { gap: 14px 4%; max-width: 480px; }
   .vp-registro img[src^="selo"] { width: 25%; }
   .vp-registro img[src^="dgp"] { width: 39%; }
   .vp-registro img[src^="cnpq"] { width: 27%; }
+}
+@media (max-width: 760px) {
+  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vp-logo { max-width: 360px; }
 }
 
 .vp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
