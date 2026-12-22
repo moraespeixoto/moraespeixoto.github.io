@@ -441,24 +441,26 @@ img { max-width: 100%; height: auto; }
 .vp-veiculo { font-size: 15px; color: var(--vp-fraco); margin: 0; }
 .vp-veiculo em { font-style: italic; }
 
-/* Logo ao lado do titulo (pagina do NERD) */
+/* Logo ao lado do titulo e marcas do CNPq (pagina do NERD) */
 .vp-hero-logo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 48px; align-items: center; }
-.vp-hero-logo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.vp-logo-img { display: block; width: 100%; height: auto; border-radius: 12px; }
+/* Selo + link, abaixo do nome. O selo ja traz o proprio fundo branco. */
+.vp-registro { display: inline-flex; align-items: center; gap: 18px; margin-top: 12px; border-radius: 8px; font-weight: 600; line-height: 1.35; }
+.vp-registro img { display: block; flex: none; width: 132px; height: auto; }
+.vp-registro span { text-wrap: balance; }
+/* Diretorio e CNPq, na largura da logo. Fundo branco tambem no tema escuro:
+   as marcas foram feitas para fundo claro. */
+.vp-assinatura { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 12px; padding: 14px 20px; border: 1px solid var(--vp-borda2); border-radius: 12px; background: #fff; }
+.vp-assinatura:hover { border-color: var(--vp-teal); }
+.vp-assinatura img { display: block; flex: 0 1 auto; min-width: 0; height: auto; }
+.vp-assinatura img:first-child { width: 176px; }
+.vp-assinatura img:last-child { width: 118px; }
 @media (max-width: 760px) {
-  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .vp-hero-logo img { max-width: 340px; }
+  .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .vp-logo { max-width: 360px; }
+  .vp-registro { margin-top: 6px; gap: 14px; }
+  .vp-registro img { width: 116px; }
 }
-
-/* Certificacao do grupo no diretorio do CNPq (pagina do NERD) */
-.vp-selo { display: block; margin-top: 20px; border: 1px solid var(--vp-borda); border-radius: 12px; overflow: hidden; background: var(--vp-card); color: var(--vp-teal-esc); text-decoration: none; }
-/* Fundo sempre branco: as marcas sao para fundo claro, tambem no tema escuro. */
-.vp-selo-imgs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 14px 20px; padding: 16px 18px; background: #fff; }
-.vp-selo img { display: block; flex: none; height: auto; }
-.vp-selo img:nth-child(1) { width: 112px; }
-.vp-selo img:nth-child(2) { width: 176px; }
-.vp-selo img:nth-child(3) { width: 122px; }
-.vp-selo-texto { display: block; padding: 9px 18px; border-top: 1px solid var(--vp-borda); font-size: 14.5px; font-weight: 600; }
-.vp-selo:hover .vp-selo-texto { text-decoration: underline; }
 
 .vp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .vp-doi, .vp-ext {
