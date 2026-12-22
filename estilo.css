@@ -450,10 +450,15 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Certificacao do grupo no diretorio do CNPq (pagina do NERD) */
-.vp-selo { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 18px 12px 14px; border: 1px solid var(--vp-borda); border-radius: 10px; background: var(--vp-card); color: var(--vp-teal-esc); text-decoration: none; }
-.vp-selo svg, .vp-selo img { flex: none; }
-.vp-selo strong { display: block; line-height: 1.3; }
-.vp-selo span span { display: block; font-size: 14.5px; line-height: 1.4; color: var(--vp-fraco); }
+.vp-selo { display: block; margin-top: 20px; border: 1px solid var(--vp-borda); border-radius: 12px; overflow: hidden; background: var(--vp-card); color: var(--vp-teal-esc); text-decoration: none; }
+/* Fundo sempre branco: as marcas sao para fundo claro, tambem no tema escuro. */
+.vp-selo-imgs { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 14px 20px; padding: 16px 18px; background: #fff; }
+.vp-selo img { display: block; flex: none; height: auto; }
+.vp-selo img:nth-child(1) { width: 112px; }
+.vp-selo img:nth-child(2) { width: 176px; }
+.vp-selo img:nth-child(3) { width: 122px; }
+.vp-selo-texto { display: block; padding: 9px 18px; border-top: 1px solid var(--vp-borda); font-size: 14.5px; font-weight: 600; }
+.vp-selo:hover .vp-selo-texto { text-decoration: underline; }
 
 .vp-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .vp-doi, .vp-ext {

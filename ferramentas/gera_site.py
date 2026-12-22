@@ -901,18 +901,14 @@ def pagina_nerd(perfil, equipe) -> str:
 
     selo_html = ""
     cert = nucleo.get("certificacao") or {}
-    if cert.get("titulo"):
-        if cert.get("selo"):
-            icone = f'<img src="{e(cert["selo"])}" height="44" alt="">'
-        else:
-            icone = ('<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">'
-                     '<circle cx="12" cy="12" r="11" fill="currentColor"/>'
-                     '<path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="var(--vp-card)" stroke-width="2.2"'
-                     ' stroke-linecap="round" stroke-linejoin="round"/></svg>')
-        miolo = (f'{icone}<span><strong>{e(cert["titulo"])}</strong>'
-                 f'<span>{e(cert.get("texto"))}</span></span>')
+    if cert.get("imagens"):
+        figuras = "".join(
+            f'<img src="{e(x["arquivo"])}" width="{e(x["largura"])}" height="{e(x["altura"])}" alt="{e(x["alt"])}">'
+            for x in cert["imagens"])
+        miolo = f'<span class="vp-selo-imgs">{figuras}</span>'
         if cert.get("url"):
-            selo_html = f'<a class="vp-selo" href="{e(cert["url"])}"{fora(cert["url"])}>{miolo}</a>'
+            selo_html = (f'<a class="vp-selo" href="{e(cert["url"])}"{fora(cert["url"])}>{miolo}'
+                         f'<span class="vp-selo-texto">{e(cert.get("texto"))} &rarr;</span></a>')
         else:
             selo_html = f'<div class="vp-selo">{miolo}</div>'
 
