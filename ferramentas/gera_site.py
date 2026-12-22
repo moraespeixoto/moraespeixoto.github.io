@@ -408,13 +408,15 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 # --------------------------------------------------------------------------- #
 
 def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "",
-                     topo: str = "") -> str:
+                     rodape: str = "", sigla: str = "") -> str:
     linha_lead = f'<p class="vp-lead">{e(lead)}</p>' if lead else ""
+    # Sigla que a logo ao lado ja mostra: fica so para buscador e leitor de tela.
+    oculta = f'<span class="vp-oculto">{e(sigla)} — </span>' if sigla else ""
     linha_kicker = f'<span class="vp-kicker">{e(kicker)}</span>\n' if kicker else ""
-    texto = f"""{linha_kicker}<h1>{e(titulo)}</h1>
+    texto = f"""{linha_kicker}<h1>{oculta}{e(titulo)}</h1>
 {linha_lead}"""
     if imagem:
-        texto = f'<div class="vp-hero-logo">{topo}\n<div>{texto}</div>\n{imagem}</div>'
+        texto = f'<div class="vp-hero-logo">{imagem}\n<div>{texto}\n{rodape}</div></div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
 {texto}
@@ -907,24 +909,24 @@ def pagina_nerd(perfil, equipe) -> str:
     logo = (Path(__file__).resolve().parent.parent / "dados" / "nerd-logo.svg"
             ).read_text(encoding="utf-8").strip()
 
-    # Faixa do registro no CNPq: a marca a esquerda e o selo a direita, que
-    # leva ao espelho do grupo no diretorio.
+    # Faixa do registro no CNPq: a marca e o selo, que leva ao espelho do
+    # grupo no diretorio.
     cert = nucleo.get("certificacao") or {}
-    topo = ""
+    registro = ""
     if cert.get("url"):
         m = cert.get("marca") or {}
-        topo = (f'<div class="vp-registro"><img src="{e(m.get("arquivo"))}" width="{e(m.get("largura"))}"'
-                f' height="{e(m.get("altura"))}" alt="{e(m.get("alt"))}">'
-                f'<a href="{e(cert["url"])}"{fora(cert["url"])} title="{e(cert.get("dica"))}">'
-                '<img src="selo-certificado.svg" width="176" height="138" alt="">'
-                f'{e(cert.get("texto"))}</a></div>')
+        registro = (f'<div class="vp-registro"><img src="{e(m.get("arquivo"))}" width="{e(m.get("largura"))}"'
+                    f' height="{e(m.get("altura"))}" alt="{e(m.get("alt"))}">'
+                    f'<a href="{e(cert["url"])}"{fora(cert["url"])} title="{e(cert.get("dica"))}">'
+                    '<img src="selo-certificado.svg" width="176" height="138" alt="">'
+                    f'{e(cert.get("texto"))}</a></div>')
 
     return cabecalho_pagina(
-        "" if topo else "Grupo de pesquisa",
-        f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
-        nucleo.get("resumo", ""),
+        "" if registro else "Grupo de pesquisa",
+        nucleo.get("nome_completo", ""),
         imagem=logo,
-        topo=topo,
+        rodape=registro,
+        sigla=nucleo.get("nome", "NERD"),
     ) + f"""
 <div class="vp-wrap vp-secao">
 <div class="vp-grade-2">
