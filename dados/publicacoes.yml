@@ -22,9 +22,9 @@ publicacoes:
     bibliométrica do PEA-Pescarte'
   autores: PEIXOTO, Vitor de Moraes
   veiculo: SocArXiv
-  detalhe: v1
-  doi: 10.31235/osf.io/kqy2t_v1
-  url: https://doi.org/10.31235/osf.io/kqy2t_v1
+  detalhe: v2, 02/09/2026
+  doi: 10.31235/osf.io/kqy2t_v2
+  url: https://osf.io/preprints/socarxiv/kqy2t_v2
   fonte: manual
   publicar: true
 - tipo: artigo
@@ -108,9 +108,9 @@ publicacoes:
   titulo: 'Da ocupação declarada à posição social: as decisões de medida do pacote ocupacoesBR'
   autores: PEIXOTO, Vitor de Moraes
   veiculo: SocArXiv
-  detalhe: v1, depositado em 04/09/2026
-  doi: 10.31235/osf.io/b29kg_v1
-  url: https://osf.io/preprints/socarxiv/b29kg_v1
+  detalhe: v2, 16/10/2026
+  doi: 10.31235/osf.io/b29kg
+  url: https://osf.io/preprints/socarxiv/b29kg_v2
   fonte: manual
   publicar: true
 - tipo: artigo
@@ -137,12 +137,53 @@ publicacoes:
   publicar: true
 - tipo: preprint
   ano: 2026
-  titulo: 'Os três corpos de uma eleição: eleitorado, candidaturas e eleitos no Brasil (1998-2026)'
+  titulo: 'Cotas, dinheiro e votos: a chance das candidatas na lista aberta brasileira'
   autores: PEIXOTO, Vitor de Moraes
   veiculo: SocArXiv
-  detalhe: v1, depositado em 05/09/2026
-  doi: 10.31235/osf.io/57xp6_v1
-  url: https://osf.io/preprints/socarxiv/57xp6_v1
+  detalhe: v1, depositado em 21/12/2026
+  doi: 10.31235/osf.io/6nsx3
+  url: https://osf.io/preprints/socarxiv/6nsx3_v1
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Proteção social, crédito e benefícios tributários: o voto presidencial nos municípios brasileiros
+    (1989–2026)'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v1, depositado em 19/12/2026
+  doi: 10.31235/osf.io/3d5kn
+  url: https://osf.io/preprints/socarxiv/3d5kn_v1
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Viradas nas eleições majoritárias brasileiras: quando o segundo turno não repete o primeiro'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v2, 09/12/2026
+  doi: 10.31235/osf.io/g9q4t
+  url: https://osf.io/preprints/socarxiv/g9q4t_v2
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: As duas faces da classe no recrutamento político brasileiro
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v1, depositado em 09/09/2026
+  doi: 10.31235/osf.io/muxf8_v1
+  url: https://osf.io/preprints/socarxiv/muxf8_v1
+  fonte: manual
+  publicar: true
+- tipo: preprint
+  ano: 2026
+  titulo: 'Os três corpos de uma eleição: população, candidaturas e eleitos no Brasil (1998–2026)'
+  autores: PEIXOTO, Vitor de Moraes
+  veiculo: SocArXiv
+  detalhe: v4, 09/12/2026
+  doi: 10.31235/osf.io/57xp6
+  url: https://osf.io/preprints/socarxiv/57xp6_v4
   fonte: manual
   publicar: true
 - tipo: capitulo
