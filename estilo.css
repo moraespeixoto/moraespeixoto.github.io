@@ -349,11 +349,38 @@ img { max-width: 100%; height: auto; }
 /* Diagrama do NERD: ilustracao de fundo claro, entao ganha moldura de cartao
    e cantos arredondados — no tema escuro deixa de ser um quadrado solto. */
 .vp-figura { margin: 26px 0 0; }
-.vp-figura img {
-  display: block; border-radius: 12px;
-  border: 1px solid var(--vp-borda); background: var(--vp-card);
-  padding: 10px; max-width: 420px; width: 100%;
+/* Diagrama das tres dimensoes do NERD (dados/nerd-diagrama.svg, embutido). */
+.vp-diagrama {
+  --d-p: #1E8A99; --d-c: #6B5BB0; --d-g: #3E83BD; --d-elo: #6C8794; --d-serie: #3B5560;
+  --d-1: #3A9E7C; --d-2: #2F9DB4; --d-3: #93A33A; --d-4: #4F69BE; --d-roxo: #5E4B94; --d-rosa: #C93A60; --d-ouro: #D2A21C;
+  --d-nucleo: #1C3540; --d-nucleo-ink: #FFFFFF;
+  display: block; width: 100%; max-width: 480px; height: auto;
 }
+:root[data-tema="escuro"] .vp-diagrama {
+  --d-p: #4FB3C1; --d-c: #A99BE0; --d-g: #7DB4E6; --d-elo: #8FB0C0; --d-serie: #B9D5DB;
+  --d-1: #58C29A; --d-2: #45B5CB; --d-3: #C3CF62; --d-4: #8397EE; --d-roxo: #B99AE0; --d-rosa: #F0718F; --d-ouro: #EBC24A;
+  --d-nucleo: #EAF5F7; --d-nucleo-ink: #142731;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .vp-diagrama {
+  --d-p: #4FB3C1; --d-c: #A99BE0; --d-g: #7DB4E6; --d-elo: #8FB0C0; --d-serie: #B9D5DB;
+  --d-1: #58C29A; --d-2: #45B5CB; --d-3: #C3CF62; --d-4: #8397EE; --d-roxo: #B99AE0; --d-rosa: #F0718F; --d-ouro: #EBC24A;
+  --d-nucleo: #EAF5F7; --d-nucleo-ink: #142731;
+  }
+}
+.d-hex { fill: var(--d); fill-opacity: .2; stroke: var(--d); stroke-width: 3; stroke-linejoin: round; }
+.d-p { --d: var(--d-p); } .d-c { --d: var(--d-c); } .d-g { --d: var(--d-g); }
+.d-grade { stroke: var(--d-p); stroke-opacity: .28; stroke-width: 1.5; }
+.d-serie { fill: none; stroke: var(--d-serie); stroke-width: 4; stroke-linejoin: round; }
+.d-p1 { fill: var(--d-g); fill-opacity: 1; } .d-p2, .d-p3 { fill: var(--d-2); } .d-p4, .d-p5 { fill: var(--d-4); } .d-p6 { fill: var(--d-roxo); }
+.d-curva { fill: var(--d); fill-opacity: .3; stroke: var(--d); stroke-width: 3; stroke-linejoin: round; }
+.d-c1 { --d: var(--d-4); } .d-c2 { --d: var(--d-rosa); } .d-c3 { --d: var(--d-ouro); }
+.d-eixo { stroke: var(--d-serie); stroke-width: 1.5; }
+.d-elo { stroke: var(--d-elo); stroke-width: 2; }
+.d-g1 { fill: var(--d-1); } .d-g2 { fill: var(--d-2); } .d-g3 { fill: var(--d-3); } .d-g4 { fill: var(--d-4); }
+.d-nucleo { fill: var(--d-nucleo); }
+.d-rotulo { fill: var(--vp-tinta); font-family: var(--vp-serifa); font-size: 30px; font-weight: 600; text-anchor: middle; }
+.d-rotulo .d-nerd { fill: var(--d-nucleo-ink); font-size: 24px; font-weight: 700; }
 
 .vp-card {
   background: var(--vp-card);
