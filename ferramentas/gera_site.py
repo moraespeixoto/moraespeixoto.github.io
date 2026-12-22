@@ -407,13 +407,14 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 # blocos reutilizados
 # --------------------------------------------------------------------------- #
 
-def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "") -> str:
+def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "",
+                     rodape: str = "", topo: str = "") -> str:
     linha_lead = f'<p class="vp-lead">{e(lead)}</p>' if lead else ""
     texto = f"""<span class="vp-kicker">{e(kicker)}</span>
 <h1>{e(titulo)}</h1>
 {linha_lead}"""
     if imagem:
-        texto = f'<div class="vp-hero-logo"><div>{texto}</div>\n{imagem}</div>'
+        texto = f'<div class="vp-hero-logo"><div>{topo}{texto}\n{rodape}</div>\n{imagem}</div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
 {texto}
@@ -899,35 +900,38 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
-    selo_html = ""
+    # Marcas do registro no CNPq: no topo, acima do titulo, ou abaixo do
+    # nome, conforme `posicao`. Um link por lugar.
     cert = nucleo.get("certificacao") or {}
-    if cert.get("titulo"):
-        if cert.get("selo"):
-            icone = f'<img src="{e(cert["selo"])}" height="44" alt="">'
-        else:
-            icone = ('<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">'
-                     '<circle cx="12" cy="12" r="11" fill="currentColor"/>'
-                     '<path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="var(--vp-card)" stroke-width="2.2"'
-                     ' stroke-linecap="round" stroke-linejoin="round"/></svg>')
-        miolo = (f'{icone}<span><strong>{e(cert["titulo"])}</strong>'
-                 f'<span>{e(cert.get("texto"))}</span></span>')
-        if cert.get("url"):
-            selo_html = f'<a class="vp-selo" href="{e(cert["url"])}"{fora(cert["url"])}>{miolo}</a>'
-        else:
-            selo_html = f'<div class="vp-selo">{miolo}</div>'
+    destino = cert.get("url")
+
+    def marcas_cnpq(posicao: str, classe: str, texto: str = "") -> str:
+        miolo = "".join(
+            f'<img src="{e(x["arquivo"])}" width="{e(x["largura"])}"'
+            f' height="{e(x["altura"])}" alt="{e(x["alt"])}">'
+            for x in (cert.get("imagens") or []) if x.get("posicao") == posicao)
+        if not miolo:
+            return ""
+        if not destino:
+            return f'<div class="{classe}">{miolo}</div>'
+        if texto:
+            miolo += f' <span>{e(texto)}&nbsp;&rarr;</span>'
+        return f'<a class="{classe}" href="{e(destino)}"{fora(destino)}>{miolo}</a>'
 
     return cabecalho_pagina(
         "Grupo de pesquisa",
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
         nucleo.get("resumo", ""),
-        imagem='<img src="nerd-logo.webp" width="828" height="741" alt="Logo do NERD">',
+        imagem='<div class="vp-logo"><img class="vp-logo-img" src="nerd-logo.webp" width="828"'
+               ' height="741" alt="Logo do NERD"></div>',
+        topo=marcas_cnpq("topo", "vp-registro-topo"),
+        rodape=marcas_cnpq("nome", "vp-registro", cert.get("texto") or ""),
     ) + f"""
 <div class="vp-wrap vp-secao">
 <div class="vp-grade-2">
 <div>
 <span class="vp-kicker">O núcleo</span>
 <h2>De onde vem e o que faz</h2>
-{selo_html}
 <div style="margin-top:18px">{paragrafos(nucleo.get("texto"))}</div>
 <figure class="vp-figura">
 <img src="nerd_diagrama_venn.webp" width="447" height="460" loading="lazy" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
