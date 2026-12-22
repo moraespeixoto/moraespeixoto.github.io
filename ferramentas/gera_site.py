@@ -907,7 +907,7 @@ def pagina_nerd(perfil, equipe) -> str:
     logo = (Path(__file__).resolve().parent.parent / "dados" / "nerd-logo.svg"
             ).read_text(encoding="utf-8").strip()
 
-    # Faixa do registro no CNPq: a marca a esquerda e o visto a direita, que
+    # Faixa do registro no CNPq: a marca a esquerda e o selo a direita, que
     # leva ao espelho do grupo no diretorio.
     cert = nucleo.get("certificacao") or {}
     topo = ""
@@ -916,8 +916,7 @@ def pagina_nerd(perfil, equipe) -> str:
         topo = (f'<div class="vp-registro"><img src="{e(m.get("arquivo"))}" width="{e(m.get("largura"))}"'
                 f' height="{e(m.get("altura"))}" alt="{e(m.get("alt"))}">'
                 f'<a href="{e(cert["url"])}"{fora(cert["url"])} title="{e(cert.get("dica"))}">'
-                '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="12"/>'
-                '<path d="M6.8 12.4 10.5 16 17.4 8.6"/></svg>'
+                '<img src="selo-certificado.svg" width="176" height="138" alt="">'
                 f'{e(cert.get("texto"))}</a></div>')
 
     return cabecalho_pagina(
