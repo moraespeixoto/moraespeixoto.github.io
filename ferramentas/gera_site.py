@@ -431,7 +431,9 @@ def links_publicacao(pub: dict) -> str:
     if url:
         # Livro sem DOI aponta para a livraria, nao para o texto: "acessar"
         # prometia leitura onde ha uma pagina de compra.
-        if doi:
+        if pub.get("rotulo_url"):
+            rotulo = e(pub["rotulo_url"])
+        elif doi:
             rotulo = "texto integral"
         elif (pub.get("tipo") or "") == "livro":
             rotulo = "onde comprar"
@@ -953,7 +955,9 @@ def publicacoes_ld(perfil: dict, pubs: list) -> dict:
             obra["identifier"] = {"@type": "PropertyValue", "propertyID": "DOI", "value": doi}
             obra["url"] = f"https://doi.org/{doi}"
         elif p.get("url"):
-            obra["url"] = p["url"]
+            # Arquivo do proprio site: no JSON-LD o endereco vai completo.
+            local = "://" not in p["url"] and perfil.get("site_url")
+            obra["url"] = (str(perfil["site_url"]).rstrip("/") + "/" if local else "") + p["url"]
         obras.append({"@type": "ListItem", "position": i, "item": obra})
     return {"@context": "https://schema.org", "@type": "ItemList",
             "name": f"Publicações de {perfil.get('nome')}", "itemListElement": obras}

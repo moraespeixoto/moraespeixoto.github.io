@@ -203,7 +203,7 @@ publicacoes:
     doi: 10.34024/revbea.2022.v15.13950
   veiculo: Ambiente, vida e participação na pesca artesanal
   doi: ''
-  url: ''
+  url: pdf/TIMOTEO-et-al-2026-ambiente-vida-participacao-pesca-artesanal.pdf#page=93
   fonte: manual
   publicar: true
   organizadores: Geraldo Márcio Timóteo; Gisele Braga Bastos; Francine Nogueira Lamy Garcia Pinho; Leandro
@@ -211,6 +211,7 @@ publicacoes:
   editora: EdUENF
   cidade: Campos dos Goytacazes
   isbn: '9786587726830'
+  rotulo_url: baixar o livro (PDF, 16 MB)
 - tipo: capitulo
   ano: 2026
   titulo: Avaliação de serviços e equipamentos públicos em municípios limítrofes à Bacia de Campos
@@ -222,7 +223,7 @@ publicacoes:
     doi: 10.34117/bjdv7n3-239
   veiculo: Ambiente, vida e participação na pesca artesanal
   doi: ''
-  url: ''
+  url: pdf/TIMOTEO-et-al-2026-ambiente-vida-participacao-pesca-artesanal.pdf#page=283
   fonte: manual
   publicar: true
   organizadores: Geraldo Márcio Timóteo; Gisele Braga Bastos; Francine Nogueira Lamy Garcia Pinho; Leandro
@@ -230,6 +231,7 @@ publicacoes:
   editora: EdUENF
   cidade: Campos dos Goytacazes
   isbn: '9786587726830'
+  rotulo_url: baixar o livro (PDF, 16 MB)
 - tipo: preprint
   ano: 2026
   titulo: 'Political Instability and Bureaucratic Resilience: The Protective Role of Performance-based
