@@ -17,7 +17,7 @@ nucleo:
   certificacao:
     titulo: Grupo certificado pela instituição
     texto: Diretório dos Grupos de Pesquisa no Brasil — CNPq · UENF
-    url: ""
+    url: http://dgp.cnpq.br/dgp/espelhogrupo/715953
     selo: ""
   resumo: >
     Pesquisa sobre a evolução política e eleitoral dos municípios brasileiros — e
