@@ -408,13 +408,13 @@ def pagina(perfil: dict, arquivo: str, titulo: str, descricao: str,
 # --------------------------------------------------------------------------- #
 
 def cabecalho_pagina(kicker: str, titulo: str, lead: str = "", imagem: str = "",
-                     rodape: str = "", topo: str = "") -> str:
+                     topo: str = "") -> str:
     linha_lead = f'<p class="vp-lead">{e(lead)}</p>' if lead else ""
-    texto = f"""<span class="vp-kicker">{e(kicker)}</span>
-<h1>{e(titulo)}</h1>
+    linha_kicker = f'<span class="vp-kicker">{e(kicker)}</span>\n' if kicker else ""
+    texto = f"""{linha_kicker}<h1>{e(titulo)}</h1>
 {linha_lead}"""
     if imagem:
-        texto = f'<div class="vp-hero-logo"><div>{topo}{texto}\n{rodape}</div>\n{imagem}</div>'
+        texto = f'{topo}\n<div class="vp-hero-logo"><div>{texto}</div>\n{imagem}</div>'
     return f"""<div class="vp-hero">
 <div class="vp-wrap vp-secao">
 {texto}
@@ -904,32 +904,27 @@ def pagina_nerd(perfil, equipe) -> str:
     diagrama = (Path(__file__).resolve().parent.parent / "dados" / "nerd-diagrama.svg"
                 ).read_text(encoding="utf-8").strip()
 
-    # Marcas do registro no CNPq: no topo, acima do titulo, ou abaixo do
-    # nome, conforme `posicao`. Um link por lugar.
-    cert = nucleo.get("certificacao") or {}
-    destino = cert.get("url")
+    logo = (Path(__file__).resolve().parent.parent / "dados" / "nerd-logo.svg"
+            ).read_text(encoding="utf-8").strip()
 
-    def marcas_cnpq(posicao: str, classe: str, texto: str = "") -> str:
-        miolo = "".join(
-            f'<img src="{e(x["arquivo"])}" width="{e(x["largura"])}"'
-            f' height="{e(x["altura"])}" alt="{e(x["alt"])}">'
-            for x in (cert.get("imagens") or []) if x.get("posicao") == posicao)
-        if not miolo:
-            return ""
-        if not destino:
-            return f'<div class="{classe}">{miolo}</div>'
-        if texto:
-            miolo += f' <span>{e(texto)}&nbsp;&rarr;</span>'
-        return f'<a class="{classe}" href="{e(destino)}"{fora(destino)}>{miolo}</a>'
+    # Faixa do registro no CNPq: a marca a esquerda e o selo a direita, que
+    # leva ao espelho do grupo no diretorio.
+    cert = nucleo.get("certificacao") or {}
+    topo = ""
+    if cert.get("url"):
+        m = cert.get("marca") or {}
+        topo = (f'<div class="vp-registro"><img src="{e(m.get("arquivo"))}" width="{e(m.get("largura"))}"'
+                f' height="{e(m.get("altura"))}" alt="{e(m.get("alt"))}">'
+                f'<a href="{e(cert["url"])}"{fora(cert["url"])} title="{e(cert.get("dica"))}">'
+                '<img src="selo-certificado.svg" width="176" height="138" alt="">'
+                f'{e(cert.get("texto"))}</a></div>')
 
     return cabecalho_pagina(
-        "Grupo de pesquisa",
+        "" if topo else "Grupo de pesquisa",
         f'{nucleo.get("nome", "NERD")} — {nucleo.get("nome_completo", "")}',
         nucleo.get("resumo", ""),
-        imagem='<div class="vp-logo"><img class="vp-logo-img" src="nerd-logo.webp" width="828"'
-               ' height="741" alt="Logo do NERD"></div>',
-        topo=marcas_cnpq("topo", "vp-registro-topo"),
-        rodape=marcas_cnpq("nome", "vp-registro", cert.get("texto") or ""),
+        imagem=logo,
+        topo=topo,
     ) + f"""
 <div class="vp-wrap vp-secao">
 <div class="vp-grade-2">
