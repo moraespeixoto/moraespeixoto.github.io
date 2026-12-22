@@ -493,7 +493,7 @@ img { max-width: 100%; height: auto; }
   .vp-hero-logo { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .vp-registro { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .vp-registro img { height: 40px; }
-  .vp-registro a { flex: none; width: 178px; font-size: 14.5px; }
+  .vp-registro a { flex: none; width: 176px; gap: 8px; font-size: 14px; }
   .vp-hero-logo > .vp-nerd { max-width: 236px; margin-top: 0; }
 }
 
