@@ -900,6 +900,10 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
+    # Vai embutido no HTML para usar as fontes do site e trocar de cor com o tema.
+    diagrama = (Path(__file__).resolve().parent.parent / "dados" / "nerd-diagrama.svg"
+                ).read_text(encoding="utf-8").strip()
+
     # Marcas do registro no CNPq: no topo, acima do titulo, ou abaixo do
     # nome, conforme `posicao`. Um link por lugar.
     cert = nucleo.get("certificacao") or {}
@@ -934,7 +938,7 @@ def pagina_nerd(perfil, equipe) -> str:
 <h2>De onde vem e o que faz</h2>
 <div style="margin-top:18px">{paragrafos(nucleo.get("texto"))}</div>
 <figure class="vp-figura">
-<img src="nerd_diagrama_venn.webp" width="447" height="460" loading="lazy" alt="Diagrama do NERD: a interseção entre governos, comportamento eleitoral e partidos políticos">
+{diagrama}
 <figcaption class="vp-fraco" style="margin-top:8px">As três dimensões que o núcleo cruza.</figcaption>
 </figure>
 {site_nucleo}
