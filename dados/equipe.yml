@@ -12,15 +12,13 @@ nucleo:
   nome_completo: Núcleo de Estudos em Representação e Democracia
   site: https://vpeixoto1981.gitlab.io/nerd_site/
   # Situacao no Diretorio dos Grupos de Pesquisa do CNPq. `url`: espelho do
-  # grupo (dgp.cnpq.br/dgp/espelhogrupo/...). `imagens`: arquivos em ativos/,
-  # redesenhados em vetor a partir das imagens do site do CNPq (dez/2026).
-  # `posicao`: nome (abaixo do titulo, com o link) ou topo (acima do titulo).
+  # grupo (dgp.cnpq.br/dgp/espelhogrupo/...). `marca`: arquivo em ativos/,
+  # redesenhado em vetor a partir da imagem do site do CNPq (dez/2026).
   certificacao:
-    texto: Ver o grupo no diretório do CNPq
+    texto: Grupo de pesquisa certificado
+    dica: Certificado pela instituição. Ver o grupo no diretório do CNPq
     url: http://dgp.cnpq.br/dgp/espelhogrupo/715953
-    imagens:
-      - {arquivo: selo-certificado.svg, posicao: nome, largura: 176, altura: 138, alt: "Selo: grupo certificado pela instituição"}
-      - {arquivo: cnpq.svg, posicao: topo, largura: 146, altura: 76, alt: "CNPq — Conselho Nacional de Desenvolvimento Científico e Tecnológico"}
+    marca: {arquivo: cnpq.svg, largura: 146, altura: 50, alt: "CNPq — Conselho Nacional de Desenvolvimento Científico e Tecnológico"}
   resumo: >
     Pesquisa sobre a evolução política e eleitoral dos municípios brasileiros — e
     sua relação com o desenvolvimento.
