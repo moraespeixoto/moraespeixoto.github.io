@@ -900,9 +900,8 @@ def pagina_nerd(perfil, equipe) -> str:
                        f'href="{e(nucleo["site"])}"{fora(nucleo["site"])}>'
                        f'Site do núcleo &rarr;</a></p>')
 
-    # Marcas do registro no CNPq, separadas pelo que dizem: o selo atesta o
-    # grupo e fica junto do nome, com o link; as do diretorio e do CNPq assinam
-    # embaixo da logo. Um link por lugar, para nao repetir paradas de teclado.
+    # Marcas do registro no CNPq: em linha abaixo do nome ou sob a logo, conforme
+    # `posicao`. Um link por lugar, para nao repetir paradas de teclado.
     cert = nucleo.get("certificacao") or {}
     destino = cert.get("url")
 

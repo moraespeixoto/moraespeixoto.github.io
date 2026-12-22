@@ -14,14 +14,14 @@ nucleo:
   # Situacao no Diretorio dos Grupos de Pesquisa do CNPq. `url`: espelho do
   # grupo (dgp.cnpq.br/dgp/espelhogrupo/...). `imagens`: arquivos em ativos/,
   # redesenhados em vetor a partir das imagens do site do CNPq (dez/2026).
-  # `posicao`: nome (abaixo do titulo, com o link) ou logo (placa sob a logo).
+  # `posicao`: nome (abaixo do titulo, com o link) ou logo (sob a logo).
   certificacao:
     texto: Ver o grupo no diretório do CNPq
     url: http://dgp.cnpq.br/dgp/espelhogrupo/715953
     imagens:
       - {arquivo: selo-certificado.svg, posicao: nome, largura: 176, altura: 138, alt: "Selo: grupo certificado pela instituição"}
-      - {arquivo: dgp-lattes.svg, posicao: logo, largura: 196, altura: 61, alt: "Diretório dos Grupos de Pesquisa no Brasil — Lattes"}
-      - {arquivo: cnpq.svg, posicao: logo, largura: 146, altura: 76, alt: "CNPq — Conselho Nacional de Desenvolvimento Científico e Tecnológico"}
+      - {arquivo: dgp-lattes.svg, posicao: nome, largura: 196, altura: 61, alt: "Diretório dos Grupos de Pesquisa no Brasil — Lattes"}
+      - {arquivo: cnpq.svg, posicao: nome, largura: 146, altura: 76, alt: "CNPq — Conselho Nacional de Desenvolvimento Científico e Tecnológico"}
   resumo: >
     Pesquisa sobre a evolução política e eleitoral dos municípios brasileiros — e
     sua relação com o desenvolvimento.
